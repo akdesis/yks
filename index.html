@@ -28,179 +28,1199 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(420px,calc(100% - 32px
 .gs{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d9e0e8;border-radius:12px;padding:7px 8px 7px 15px;margin-bottom:7px}.gs b{flex:1;overflow-wrap:anywhere}.gs small{display:block;font-weight:400;font-size:15px;color:var(--mut)}.gs .isa{height:48px}.gs.y{background:var(--okbg);border-color:#b9dccb}.den{display:block;width:100%;color:var(--ink);margin-bottom:12px}.dort button{padding:0 6px;font-size:16px}
 [hidden]{display:none!important}
 .kart .nt{color:var(--ink)}.hi{width:100%;margin-top:6px;border:2px solid var(--ok);color:var(--ok)}.hi.y{border-color:var(--line);color:var(--ink);font-weight:500}
-</style></head><body><main id="m"><p>Yükleniyor.</p></main><div id="bil" role="status" hidden></div><script src="supabase.js"></script><script>const KONU0={"TYT Türkçe": ["Paragraf", "Sözcükte Anlam", "Söz Yorumu, Deyim ve Atasözü", "Cümlede Anlam", "Paragrafta Anlatım Teknikleri", "Paragrafta Düşünceyi Geliştirme Yolları", "Paragrafta Yapı", "Paragrafta Konu ve Ana Düşünce", "Paragrafta Yardımcı Düşünce", "Ses Bilgisi", "Yazım Kuralları", "Noktalama İşaretleri", "Sözcükte Yapı ve Ekler", "İsimler", "Sıfatlar", "Zamirler", "Zarflar", "Edat, Bağlaç, Ünlem", "Fiiller (Kip, Kişi, Yapı)", "Ek Fiil", "Fiilimsiler", "Fiilde Çatı", "Cümlenin Ögeleri", "Cümle Türleri", "Anlatım Bozuklukları"], "TYT Matematik": ["Problemler", "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran - Orantı", "Denklem Çözme", "Sayı Problemleri", "Kesir Problemleri", "Yaş Problemleri", "Hareket Problemleri", "İşçi Problemleri", "Yüzde Problemleri", "Kâr - Zarar Problemleri", "Karışım Problemleri", "Grafik Problemleri", "Rutin Olmayan Problemler", "Kümeler", "Kartezyen Çarpım", "Mantık", "Fonksiyonlar", "Polinomlar", "İkinci Dereceden Denklemler", "Permütasyon", "Kombinasyon", "Binom", "Olasılık", "Veri - İstatistik"], "TYT Geometri": ["Doğruda ve Üçgende Açılar", "Dik Üçgen ve Trigonometrik Bağıntılar", "İkizkenar ve Eşkenar Üçgen", "Açıortay", "Kenarortay", "Üçgende Eşlik ve Benzerlik", "Üçgende Alan", "Açı - Kenar Bağıntıları", "Çokgenler", "Dörtgenler", "Yamuk", "Paralelkenar", "Eşkenar Dörtgen - Deltoid", "Dikdörtgen - Kare", "Çember ve Daire", "Analitik Geometri (Nokta ve Doğru)", "Katı Cisimler"], "TYT Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Basınç", "Sıvıların Kaldırma Kuvveti", "Isı, Sıcaklık ve Genleşme", "Hareket ve Kuvvet", "Dinamik", "İş, Güç ve Enerji", "Elektrostatik", "Elektrik Akımı ve Devreler", "Manyetizma", "Dalgalar", "Optik"], "TYT Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları", "Mol Kavramı", "Kimyasal Tepkimeler ve Hesaplamalar", "Karışımlar", "Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"], "TYT Biyoloji": ["Canlıların Ortak Özellikleri", "Canlıların Temel Bileşenleri", "Hücre ve Organeller", "Hücre Zarından Madde Geçişi", "Canlıların Sınıflandırılması", "Mitoz ve Eşeysiz Üreme", "Mayoz ve Eşeyli Üreme", "Kalıtım", "Ekosistem Ekolojisi", "Güncel Çevre Sorunları"], "TYT Tarih": ["Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "İlk ve Orta Çağlarda Türk Dünyası", "İslam Medeniyetinin Doğuşu", "Türklerin İslamiyet'i Kabulü ve İlk Türk-İslam Devletleri", "Selçuklu Türkiyesi", "Beylikten Devlete Osmanlı", "Dünya Gücü Osmanlı", "Değişim Çağında Avrupa ve Osmanlı", "Uluslararası İlişkilerde Denge Stratejisi (1774-1914)", "XX. Yüzyıl Başlarında Osmanlı ve Dünya", "Millî Mücadele", "Atatürkçülük ve Türk İnkılabı"], "TYT Coğrafya": ["Doğa ve İnsan", "Dünya'nın Şekli ve Hareketleri", "Coğrafi Konum", "Harita Bilgisi", "İklim Bilgisi", "Yerin Şekillenmesi", "Türkiye'nin Yer Şekilleri", "Nüfus ve Yerleşme", "Göç", "Ekonomik Faaliyetler", "Bölgeler", "Uluslararası Ulaşım Hatları", "Doğal Afetler"], "TYT Felsefe": ["Felsefeyi Tanıma", "Bilgi Felsefesi", "Varlık Felsefesi", "Ahlak Felsefesi", "Sanat Felsefesi", "Din Felsefesi", "Siyaset Felsefesi", "Bilim Felsefesi", "Felsefe Tarihi"], "TYT Din Kültürü ve Ahlak Bilgisi": ["Bilgi ve İnanç", "İslam ve İbadet", "Ahlak ve Değerler", "Allah - İnsan İlişkisi", "Hz. Muhammed (s.a.v.)", "Vahiy ve Akıl", "İslam Düşüncesinde Yorumlar", "Din, Kültür ve Medeniyet", "Güncel Dinî Meseleler"], "AYT Matematik": ["Fonksiyonlar (İleri)", "Polinomlar", "İkinci Dereceden Denklem ve Eşitsizlikler", "Parabol", "Permütasyon - Kombinasyon - Olasılık", "Trigonometri", "Üstel ve Logaritmik Fonksiyonlar", "Diziler", "Limit ve Süreklilik", "Türev", "Türevin Uygulamaları", "İntegral", "Belirli İntegral ve Alan", "Karmaşık Sayılar"], "AYT Geometri": ["Üçgenler (Tekrar)", "Çokgenler ve Dörtgenler", "Çember ve Daire", "Analitik Geometri: Nokta ve Doğru", "Dönüşüm Geometrisi", "Çemberin Analitik İncelenmesi", "Katı Cisimler"], "AYT Fizik": ["Vektörler", "Kuvvet, Tork ve Denge", "Kütle Merkezi", "Basit Makineler", "Bağıl Hareket", "Newton'un Hareket Yasaları", "Bir Boyutta Sabit İvmeli Hareket", "Atışlar", "İş, Güç ve Enerji", "İtme ve Çizgisel Momentum", "Elektriksel Kuvvet ve Alan", "Elektriksel Potansiyel", "Düzgün Elektrik Alan ve Sığa", "Manyetizma ve Elektromanyetik İndüksiyon", "Alternatif Akım ve Transformatörler", "Çembersel Hareket", "Dönme ve Açısal Momentum", "Kütle Çekimi ve Kepler Yasaları", "Basit Harmonik Hareket", "Dalga Mekaniği", "Atom Fiziğine Giriş ve Radyoaktivite", "Modern Fizik", "Modern Fiziğin Teknolojideki Uygulamaları"], "AYT Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük", "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız", "Kimyasal Denge", "Asit - Baz Dengesi", "Çözünürlük Dengesi", "Kimya ve Elektrik", "Karbon Kimyasına Giriş", "Organik Bileşikler", "Enerji Kaynakları ve Bilimsel Gelişmeler"], "AYT Biyoloji": ["Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket Sistemi", "Sindirim Sistemi", "Dolaşım ve Bağışıklık Sistemi", "Solunum Sistemi", "Boşaltım Sistemi", "Üreme Sistemi ve Embriyonik Gelişim", "Komünite ve Popülasyon Ekolojisi", "Nükleik Asitler ve Genetik Şifre", "Protein Sentezi", "Biyoteknoloji ve Gen Mühendisliği", "Canlılık ve Enerji (ATP)", "Fotosentez", "Kemosentez", "Hücresel Solunum", "Bitki Biyolojisi", "Canlılar ve Çevre"], "AYT Türk Dili ve Edebiyatı": ["Güzel Sanatlar ve Edebiyat", "Şiir Bilgisi (Nazım Birimi, Ölçü, Uyak)", "Söz Sanatları", "Coşku ve Heyecanı Dile Getiren Metinler", "Olay Çevresinde Oluşan Metinler", "Öğretici Metinler", "İslamiyet Öncesi Türk Edebiyatı", "Geçiş Dönemi Türk Edebiyatı", "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat Edebiyatı", "Servet-i Fünun Edebiyatı", "Fecr-i Âti Edebiyatı", "Millî Edebiyat", "Cumhuriyet Dönemi Türk Edebiyatı", "Edebî Akımlar", "Dünya Edebiyatı"], "AYT Tarih": ["Tarih Bilimi ve İlk Çağ Uygarlıkları", "İlk Türk Devletleri", "İslam Tarihi ve Türk-İslam Devletleri", "Selçuklu ve Beylikler", "Osmanlı Kuruluş ve Yükselme", "Osmanlı Kültür ve Medeniyeti", "Osmanlı Duraklama-Gerileme-Dağılma", "En Uzun Yüzyıl (1800-1922)", "Millî Mücadele", "Atatürk Dönemi İç ve Dış Politika", "II. Dünya Savaşı", "Soğuk Savaş Dönemi", "Yumuşama Dönemi ve Sonrası", "Küreselleşen Dünya", "Türk Dünyası"], "AYT Coğrafya": ["Ekosistemlerin İşleyişi", "Nüfus Politikaları", "Türkiye'de Nüfus ve Yerleşme", "Ekonomik Faaliyetler ve Doğal Kaynaklar", "Türkiye Ekonomisi", "Türkiye'nin İşlevsel Bölgeleri", "Küresel Ticaret", "Bölgeler ve Ülkeler", "Jeopolitik Konum", "Çevre ve Toplum", "Doğal Afetler ve Çevre Sorunları", "Kültür Bölgeleri"], "AYT Felsefe Grubu": ["Felsefe (Tekrar)", "Mantığa Giriş", "Klasik Mantık", "Mantık ve Dil", "Sembolik Mantık", "Psikolojinin Temel Süreçleri", "Öğrenme, Bellek, Düşünme", "Ruh Sağlığının Temelleri", "Sosyolojiye Giriş", "Birey ve Toplum", "Toplumsal Yapı", "Toplumsal Değişme ve Gelişme", "Toplum ve Kültür", "Toplumsal Kurumlar"], "AYT Din Kültürü ve Ahlak Bilgisi": ["Dünya ve Ahiret", "Kur'an'a Göre Hz. Muhammed", "Kur'an'da Bazı Kavramlar", "İnançla İlgili Meseleler", "Yahudilik ve Hristiyanlık", "İslam ve Bilim", "Anadolu'da İslam", "İslam Düşüncesinde Tasavvufi Yorumlar", "Güncel Dinî Meseleler", "Hint ve Çin Dinleri"], "YDT Yabancı Dil": ["Kelime Bilgisi", "Dil Bilgisi", "Cloze Test", "Cümle Tamamlama", "Çeviri (Yabancı Dil - Türkçe)", "Çeviri (Türkçe - Yabancı Dil)", "Okuduğunu Anlama", "Diyalog Tamamlama", "Anlamca En Yakın Cümle", "Paragraf Tamamlama", "Anlam Bütünlüğünü Bozan Cümle"]};let KONU=KONU0,KOK={};// Program önerisi: yanlış ve boşları sayar, son denemeyi öne alır, etüt sayısı kadar çalışma getirir.
-const ETUT=40,SORU={TYT:{'TYT Türkçe':40,'TYT Tarih':5,'TYT Coğrafya':5,'TYT Felsefe':5,'TYT Din Kültürü ve Ahlak Bilgisi':5,'TYT Matematik':30,'TYT Geometri':10,'TYT Fizik':7,'TYT Kimya':7,'TYT Biyoloji':6},'AYT Sayısal':{'AYT Matematik':30,'AYT Geometri':10,'AYT Fizik':14,'AYT Kimya':13,'AYT Biyoloji':13},'AYT Eşit Ağırlık':{'AYT Matematik':30,'AYT Geometri':10,'AYT Türk Dili ve Edebiyatı':24,'AYT Tarih':10,'AYT Coğrafya':6},'AYT Sözel':{'AYT Türk Dili ve Edebiyatı':24,'AYT Tarih':21,'AYT Coğrafya':17,'AYT Felsefe Grubu':12,'AYT Din Kültürü ve Ahlak Bilgisi':6},YDT:{'YDT Yabancı Dil':80}};
-const NT=v=>v.d-v.y/4,toplamNet=x=>Object.values(x.sonuc).reduce((a,v)=>a+NT(v),0),nk=n=>String(Math.round(n*100)/100).replace('.',','),soruAd=(y,b)=>[y?y+' yanlış':'',b?b+' boş':''].filter(Boolean).join(', ');
-const AGIR=[1,.7,.5,.35,.25];
-function oncelik({denemeler,konular,bugun,gunEk,tarih}){
- const yeni=denemeler.filter(x=>x.gun>=gunEk(bugun,-120)&&x.gun<=gunEk(bugun,1)).sort((a,b)=>a.gun<b.gun?1:-1),son=(d,k)=>konular.find(x=>x.ders===d&&x.konu===k),K={},Z={},say={};
- for(const x of yeni){const g=x.tur.slice(0,3),i=say[g]??0;say[g]=i+1;if(i>4)continue;for(const[d,v]of Object.entries(x.sonuc)){const ko=Object.entries(x.konular[d]||{}).filter(([,q])=>q.y+q.b>0);let sy=0,sb=0;
-  for(const[k,q]of ko){sy+=q.y;sb+=q.b;const o=K[d+'|'+k]??={ders:d,konu:k,puan:0,l:[]};o.puan+=AGIR[i]*(1.25*q.y+q.b);o.l.push({gun:x.gun,i,...q})}
-  const z=Z[d]??={ders:d,puan:0,secili:0,l:[]};if(ko.length)z.secili++;const ky=Math.max(0,v.y-sy),kb=Math.max(0,v.b-sb);if(!ko.length)z.puan+=AGIR[i]*(1.25*ky+kb);z.l.push({gun:x.gun,i,y:v.y,b:v.b,secili:!!ko.length})}}
- const L=Object.values(K);for(const o of L){const s=son(o.ders,o.konu);o.son=s?.son;if(s&&s.son>o.l[0].gun)o.puan*=.5;o.net=1.25*o.l[0].y+o.l[0].b}
- L.sort((a,b)=>b.puan-a.puan||a.konu.localeCompare(b.konu,'tr'));
- for(const o of L){const z=Z[o.ders],m=[],q=o.l[0];
-  if(o.l.length>1)m.push(['Denemelerde tekrar ediyor',o.l.length===z.secili?`Son ${z.secili} denemenin hepsinde bu konuda yanlışın veya boşun var.`:`Son ${z.secili} denemeden ${o.l.length} tanesinde bu konuda yanlışın veya boşun var.`]);
-  m.push([(q.i?'Önceki bir denemede ':'Son denemede ')+(q.y+q.b)+' soru kaçtı',tarih(q.gun)+' denemesi: '+soruAd(q.y,q.b)+'.']);
-  const zz=z.l.find(x=>x.gun===q.gun);if(L.find(x=>x.ders===o.ders)===o&&zz&&zz.y+zz.b>q.y+q.b)m.push(['Bu derste en öne çıkan eksik',`O denemede ${o.ders} dersinde kaçan ${zz.y+zz.b} sorudan ${q.y+q.b} tanesi bu konudan.`]);
-  if(!o.son)m.push(['Programda daha önce yapılmadı','Bu konu, buradaki programında henüz işaretlenmedi.']);else if(o.son<=gunEk(bugun,-14))m.push(['Uzun süredir çalışılmadı','Programında en son yapıldığı gün: '+tarih(o.son)+'.']);
-  o.neden={m:m.slice(0,4),y:q.y,b:q.b,net:o.net}}
- return{L,Z:Object.values(Z).filter(z=>z.puan>0).sort((a,b)=>b.puan-a.puan),turler:[...new Set(yeni.map(x=>x.tur))]}}
-function programOner(g){const{etut,mevcut,hafta,bugun,gunEk,tarih,konular,gunluk=[]}=g,o0=oncelik(g),{Z,turler}=o0,her=(d,k)=>{const q=KOK[d+'|'+k]??k;return q==='Paragraf'&&gunluk.includes('Paragraf')||q==='Problemler'&&gunluk.includes('Problem')},L=o0.L.filter(o=>KONU[o.ders]?.includes(o.konu)&&(!her(o.ders,o.konu)||o.l[0].y+o.l[0].b>4)),kul={},ders={},cik=[];
- const nk0=(d,k)=>d+'|'+k;for(const c of mevcut)kul[nk0(c.ders,c.konu)]=(kul[nk0(c.ders,c.konu)]||0)+1;
- const eksik=new Set(L.map(o=>nk0(o.ders,o.konu))),ay=turler.find(t=>t!=='TYT'),liste=Object.keys({...SORU.TYT,...(ay?SORU[ay]:{})}),kn=(d,k)=>konular.find(x=>x.ders===d&&x.konu===k);
- const sirada=d=>{const a=(KONU[d]||[]).filter(k=>!kul[nk0(d,k)]&&!her(d,k));const y=a.find(k=>!kn(d,k)&&!eksik.has(nk0(d,k)));if(y)return{konu:y,yeni:true};const e=a.filter(k=>kn(d,k)).sort((p,q)=>kn(d,p).son<kn(d,q).son?-1:1)[0];return e?{konu:e,son:kn(d,e).son}:null};
- const sayisal=d=>/Matematik|Geometri|Fizik|Kimya/.test(d);
- for(let i=0;i<7;i++){const gun=gunEk(hafta,i);if(gun<bugun)continue;const var_=mevcut.filter(c=>c.gun===gun),bg=new Set(var_.map(c=>c.ders));let bos=etut[i]-var_.reduce((a,c)=>a+Math.max(1,Math.round(c.dk/ETUT)),0);
-  while(bos-->0){let en=null;const bak=tekrar=>{
-    for(const o of L){const n=kul[nk0(o.ders,o.konu)]||0;if(n>1||!tekrar&&bg.has(o.ders)||bg.has(nk0(o.ders,o.konu)))continue;const p=o.puan/(1+2*n);if(p>=.3&&(!en||p>en.p))en={p,ders:o.ders,konu:o.konu,neden:o.neden,soru:sayisal(o.ders)?20:30}}
-    for(const z of Z){if(!tekrar&&bg.has(z.ders))continue;const p=Math.min(z.puan,6)/3/(1+(ders[z.ders]||0));if(p>=.3&&(!en||p>en.p)){const s=sirada(z.ders);if(s){const q=z.l.find(x=>!x.secili);en={p,ders:z.ders,konu:s.konu,soru:s.yeni?null:sayisal(z.ders)?20:30,neden:{m:[['Bu derste kaçan soru var',tarih(q.gun)+' denemesi: '+soruAd(q.y,q.b)+'. Konusu seçilmediği için sıradaki konu önerildi.']]}}}}}};
-   bak(false);if(!en){const u=liste.filter(d=>!bg.has(d)).map(d=>({d,n:(ders[d]||0),s:sirada(d)})).filter(x=>x.s).sort((a,b)=>a.n-b.n||(SORU.TYT[b.d]||SORU[ay]?.[b.d]||0)-(SORU.TYT[a.d]||SORU[ay]?.[a.d]||0))[0];
-    if(u)en={ders:u.d,konu:u.s.konu,soru:u.s.yeni?null:sayisal(u.d)?20:30,neden:{m:[u.s.yeni?['Sıradaki konu','Bu konu, buradaki programında daha önce yapılmadı.']:['Tekrar zamanı','Programında en son yapıldığı gün: '+tarih(u.s.son)+'.']]}}}
-   if(!en)bak(true);if(!en)break;const a=nk0(en.ders,en.konu);kul[a]=(kul[a]||0)+1;ders[en.ders]=(ders[en.ders]||0)+1;bg.add(en.ders);bg.add(a);cik.push({gun,ders:en.ders,konu:en.konu,dk:ETUT,soru:en.soru,neden:en.neden})}}
- return cik}
-const SB=supabase.createClient(window.YKS_URL||'https://fvujwvmrksokcogamcjq.supabase.co','sb_publishable_a_4fCV5uJMQCKPPM2LAs4A_lpNJnzfx',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'yks-oturum'}});
-const RPC=async(n,p)=>{const r=await SB.rpc(n,p);if(r.error)throw r.error;return r.data},GIR=async(p,s)=>{const r=await SB.auth.signInWithPassword({email:p,password:s});if(r.error)throw{code:r.error.status===400?'giris':''}},CIK=()=>SB.auth.signOut({scope:'local'}).catch(()=>{}),OTURUM=async()=>!!(await SB.auth.getSession()).data.session;
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-(()=>{'use strict';
-const $=s=>document.querySelector(s),M=$('#m'),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const A={al:k=>{try{return localStorage.getItem('yks-'+k)}catch{return null}},koy:(k,v)=>{try{v==null?localStorage.removeItem('yks-'+k):localStorage.setItem('yks-'+k,v)}catch{}}};
-const gt=s=>new Date(s+'T12:00:00Z'),gs=d=>d.toISOString().slice(0,10),ek=(s,n)=>{const d=gt(s);d.setUTCDate(d.getUTCDate()+n);return gs(d)},pzt=s=>ek(s,-((gt(s).getUTCDay()+6)%7));
-const GK=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],GU=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-const gi=s=>(gt(s).getUTCDay()+6)%7,tr=s=>gt(s).getUTCDate()+' '+AY[gt(s).getUTCMonth()],ha=h=>{const b=gt(h),s=gt(ek(h,6));return b.getUTCMonth()===s.getUTCMonth()?b.getUTCDate()+' – '+tr(ek(h,6)):tr(h)+' – '+tr(ek(h,6))};
-const sa=d=>d<60?d+' dk':Math.floor(d/60)+' sa'+(d%60?' '+d%60+' dk':''),ay=c=>(c.konu?e(c.konu)+', ':'')+c.dk+' dk'+(c.soru?', '+c.soru+' soru':''),say=l=>l.filter(x=>x.yapildi).length,kg=k=>k.slice(0,5)+'-'+k.slice(5);
-let rol=null,kod=null,D=null,st={v:'liste'},bz=false,zn,hafta0='';
-const bugun=()=>gs(new Date(Date.now()-3600e3)); // İstanbul saati eksi 4: gün gece 04.00'te değişir
-const mesaj=x=>x?.code==='28000'?'Bu kod geçerli değil. Hocanızdan yeni kod isteyin.':x?.code==='42501'?'Bu hesabın hoca yetkisi yok.':x?.code==='54000'?'Bir güne en çok 5 program dışı çalışma yazılabilir.':x?.code==='P0002'?'Bu çalışma programdan kaldırılmış.':x?.code&&/^2[23]/.test(x.code)?'Yazılan bilgi uygun değil.':'İnternet bağlantısı kurulamadı. Tekrar deneyin.';
-function bil(t,geri){clearTimeout(zn);const b=$('#bil');b.innerHTML='<span>'+e(t)+'</span>'+(geri?'<button>Geri al</button>':'');b.hidden=false;if(geri)b.querySelector('button').onclick=()=>{b.hidden=true;geri()};zn=setTimeout(()=>b.hidden=true,geri?8000:4000)}
-const sor=(t,b='Evet')=>new Promise(r=>{const d=document.createElement('dialog');d.innerHTML='<p>'+e(t)+'</p><div class="iki"><button value="">Vazgeç</button><button class="ev">'+e(b)+'</button></div>';d.onclick=v=>{const x=v.target.closest('button');if(x)d.close(x.className)};d.onclose=()=>{d.remove();r(d.returnValue==='ev')};document.body.append(d);d.showModal()});
-async function is(f){if(bz)return false;bz=true;try{await f();return true}catch(x){if(x?.code==='28000'&&rol==='talebe'){cikis(mesaj(x));return false}bil(mesaj(x));return false}finally{bz=false}}
-async function yukle(){if(rol==='talebe'){D=await RPC('yr_programim',{p_kod:kod});A.koy('son',JSON.stringify(D))}
- else{const b=bugun(),h=st.h||pzt(b),a=[ek(h,-7),pzt(b),ek(b,-1)].sort()[0],s=[ek(h,13),ek(pzt(b),13)].sort()[1];D=await RPC('yr_oku',{p_bas:a<ek(s,-62)?ek(h,-7):a,p_son:s});D.bas=a<ek(s,-62)?ek(h,-7):a;D.son=s}}
-async function yenile(){if(!rol||bz||!D||['form','talebe','karne','etut','gun','dform','oner','tkon','tden','kduz','dis'].includes(st.v)||document.hidden)return;try{const s=await RPC('yr_surum',{});if(s===D.surum&&D.bugun===bugun()&&!D.eski&&(rol==='talebe'||D.bas<=ek(st.h||pzt(D.bugun),-7)&&D.son>=ek(st.h||pzt(D.bugun),6)))return;await yukle();ciz()}catch(x){if(x?.code==='28000'&&rol==='talebe')cikis(mesaj(x))}}
-function git(n,yeni=true){$('#bil').hidden=true;st={...n};yeni?history.pushState(st,''):history.replaceState(st,'');scrollTo(0,0);ciz()}
-addEventListener('popstate',v=>{if(rol&&v.state){if(st.v==='tkon'&&st.kir)konuKay(false);st=v.state;ciz();yenile()}});
-const T=()=>D.talebeler.find(t=>t.id===st.t),isl=(t,f)=>D.calismalar.filter(c=>c.talebe===t&&!c.disi&&f(c)),dis=(t,f)=>D.calismalar.filter(c=>c.talebe===t&&c.disi&&f(c)),nt=c=>c.nott?`<span class="nt">${e(c.nott)}</span>`:'';
-const serit=(h,g,l,sn)=>'<div class="gn">'+GK.map((a,i)=>{const d=ek(h,i),x=l.filter(c=>c.gun===d);return `<button data-g="${d}" class="${d===g?'on':''}" aria-pressed="${d===g}" aria-label="${GU[i]}, ${x.length} çalışma${sn?', '+say(x)+' yapıldı':''}">${a}<span>${sn&&x.length?say(x)+'/'+x.length:x.length}</span></button>`}).join('')+'</div>';
-const isler=()=>{const b=D.bugun,o=[];for(const t of D.talebeler.filter(t=>t.aktif)){const d=isl(t.id,c=>c.gun===ek(b,-1)),n=d.length-say(d);if(n)o.push({t:t.id,g:ek(b,-1),a:t.ad,y:'Dün '+n+' çalışması işaretlenmedi'});if(!isl(t.id,c=>c.gun===b).length)o.push({t:t.id,g:b,a:t.ad,y:'Bugün için program yazılmadı'})}return o};
-const DL=()=>D.denemeler.filter(x=>x.talebe===st.t),KL=()=>D.konular.filter(x=>x.talebe===st.t),TD=()=>(D.denemeler||[]).find(x=>x.id===st.i),onc=()=>oncelik({denemeler:DL(),konular:KL(),bugun:D.bugun,gunEk:ek,tarih:tr});
-const kalanlar=t=>{const h=pzt(D.bugun),v=isl(t,c=>c.gun>=h&&c.gun<ek(h,7)),g=new Set;return isl(t,c=>c.gun>=ek(h,-7)&&c.gun<h&&!c.yapildi).filter(c=>{const a=c.ders+'|'+c.konu;if(g.has(a)||v.some(q=>q.ders===c.ders&&q.konu===c.konu))return false;g.add(a);return true})};
-const GO=(g,m,h)=>g.l.map(x=>{let t=0,y=0;for(let i=0;i<7;i++){const d=ek(h,i),v=m.some(q=>q.gun===d&&q.ad===x.a);if(d>D.bugun)break;if(v||g.g[i]&&d>=x.b){t++;if(v)y++}}return{...x,t,y}});
-const kals=(x,a)=>{const v=x.sonuc[a],k=Object.values(x.konular[a]||{});return Math.max(0,v.y-k.reduce((t,q)=>t+q.y,0))+Math.max(0,v.b-k.reduce((t,q)=>t+q.b,0))},kalan=x=>Object.keys(x.sonuc).reduce((t,a)=>t+kals(x,a),0);
-const konuOzet=x=>{const l=Object.entries(x.konular).flatMap(([a,k])=>Object.entries(k).filter(([,q])=>q.y+q.b).map(([b,q])=>[a,b,q]));return '<h2>Talebenin seçtiği konular</h2>'+(l.length?l.map(([a,b,q])=>`<div class="ks"><span>${e(b)}<small>${e(a)}</small></span><i>${soruAd(q.y,q.b)}</i></div>`).join(''):'<p class="mut">Henüz seçmedi.</p>')};
-const dk0=x=>Object.keys(x.sonuc).sort().join(),tam=x=>Object.keys(x.sonuc).length===Object.keys(SORU[x.tur]).length;
-const cizgi=l=>{if(l.length<2)return '';const n=l.map(toplamNet),a=Math.min(...n),b=Math.max(...n),x=i=>24+i*(472/(l.length-1)),y=v=>b===a?60:84-(v-a)/(b-a)*50;return `<svg viewBox="0 0 520 112" class="czg" role="img" aria-label="Net gelişimi: ${n.map(nk).join(', ')}"><polyline points="${n.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${n.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="6"/><text x="${x(i)}" y="${y(v)-14}" text-anchor="${i?i===l.length-1?'end':'middle':'start'}">${nk(v)}</text>`).join('')}</svg>`};
-const nedenAc=c=>{const w=document.createElement('dialog'),n=c.neden;w.className='nd';w.innerHTML=`<h1>Neden ${e(c.konu||c.ders)}?</h1><p class="mut">${e(c.ders)}, ${c.dk} dk${c.soru?', '+c.soru+' soru':''}</p>${n.m.map((x,i)=>`<div class="sb"><i>${i+1}</i><div><b>${e(x[0])}</b><span>${e(x[1])}</span></div></div>`).join('')}${n.net?`<div class="kz"><b>${nk(n.net)} nete kadar kazandırabilir</b><span>${[n.y?n.y+' yanlış doğru olursa '+nk(n.y*1.25):'',n.b?n.b+' boş doğru olursa '+n.b:''].filter(Boolean).join(', ')} net eder. En iyi ihtimaldir.</span></div>`:''}<button class="ana">Kapat</button>`;w.onclick=v=>{if(v.target===w||v.target.closest('button'))w.close()};w.onclose=()=>w.remove();document.body.append(w);w.showModal()};
-const nets=()=>{let t=0,v=0;for(const r of M.querySelectorAll('.dr[data-d]')){const[a,b]=[...r.querySelectorAll('input')].map(i=>i.value.trim()),n=a===''&&b===''?null:+(a||0)-(+(b||0))/4;r.querySelector('u').textContent=n==null||isNaN(n)?'':nk(n).replace('-','−');if(n!=null&&!isNaN(n)){t+=n;v=1}}$('#tn').textContent=v?nk(t).replace('-','−'):''};
-async function konuKay(bit){const x=TD(),i=st.i;st.kir=false;return is(()=>rol==='hoca'?RPC('yr_hoca_konu',{p_id:i,p_konular:x.konular,p_bitti:bit}):RPC('yr_deneme_konu',{p_kod:kod,p_id:i,p_konular:x.konular,p_bitti:bit}))}
-let KD=null,DG={};const sade=x=>x.toLocaleLowerCase('tr').replace(/[ıİ]/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const kList=d=>{const r=(D.konuAyar||[]).filter(x=>x.ders===d);return(KONU0[d]||[]).map(k=>r.find(x=>x.kok===k)||{ders:d,kok:k,ad:k,diger:[],gizli:false}).concat(r.filter(x=>!x.kok))};
-function konuKur(){if(KD===D)return;KD=D;KONU={};DG={};KOK={};for(const d of Object.keys(KONU0)){const l=kList(d);KONU[d]=l.filter(x=>!x.gizli).map(x=>x.ad);for(const x of l){DG[d+'|'+x.ad]=x.diger;KOK[d+'|'+x.ad]=x.kok}}}
-function suz(){const i=$('#ka');if(!i)return;const q=sade(i.value.trim());let n=0;for(const r of M.querySelectorAll('.kr[data-ar]')){r.hidden=!!q&&!r.dataset.ar.includes(q);if(!r.hidden)n++}for(const h of M.querySelectorAll('h2'))h.hidden=!!q;$('#ky').hidden=n>0}
-const G={
-liste(){const b=D.bugun,h=pzt(b),ak=D.talebeler.filter(t=>t.aktif),ar=D.talebeler.filter(t=>!t.aktif),j=isler();
- return `<div class="ust"><h1>Talebeler</h1><button class="duz" data-a="cik">Çıkış</button></div><p class="mut">${tr(b)} ${GU[gi(b)]}</p>`+(j.length?`<button class="is" data-a="is" aria-expanded="${!!st.is}"><span>Bugün bakılacak ${j.length} iş var</span><span>${st.is?'Kapat':'Gör'}</span></button>`+(st.is?j.map(x=>`<button class="kart" data-a="ac" data-t="${x.t}" data-d="${x.g}"><div><b>${e(x.a)}</b><span>${x.y}</span></div></button>`).join('')+'<h2>Bütün talebeler</h2>':''):'')
- +(ak.length?ak.map(t=>{const g=isl(t.id,c=>c.gun===b),w=isl(t.id,c=>c.gun>=h&&c.gun<=b);return `<button class="kart" data-a="ac" data-t="${t.id}" data-d="${b}"><div><b>${e(t.ad)}</b><span>${g.length?'Bugün '+g.length+' çalışmadan '+say(g)+' tanesi yapıldı':'Bugün program yok'}</span></div><i>${w.length?'%'+Math.round(say(w)/w.length*100):''}</i></button>`}).join('')+'<p class="mut">Yüzde, bu hafta bugüne kadar yapılanı gösterir.</p>':'<p>Henüz talebe yok. Aşağıdan ekleyin.</p>')
- +(ar.length?`<button class="duz" data-a="ars">Arşiv (${ar.length})</button>`+(st.ar?ar.map(t=>`<div class="kart"><div><b>${e(t.ad)}</b><span>Kayıtları duruyor</span></div><button data-a="arsal" data-t="${t.id}">Geri al</button></div>`).join(''):''):'')
- +'<p style="margin-top:14px"><button class="duz" data-a="klis">Konu listesini düzenle</button></p><p><button class="duz" data-a="yedek">Yedek indir</button></p><div class="alt"><button class="ana" data-a="yeni">Talebe ekle</button></div>'},
-klis(){const d=st.d,l=kList(d),a=l.filter(x=>!x.gizli),z=l.filter(x=>x.gizli);return `<div class="ust"><h1>Konu listesi</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">Bütün talebeler için ortaktır.</p><label for="kd">Ders</label><select id="kd">${Object.keys(KONU0).map(x=>`<option ${x===d?'selected':''}>${e(x)}</option>`).join('')}</select><h2>${a.length} konu</h2>${a.map(x=>`<button class="kart" data-a="kduz" data-c="${e(x.ad)}"><div><b>${e(x.ad)}</b>${x.diger.length?`<span>Diğer adı: ${e(x.diger.join(', '))}</span>`:''}</div><i style="color:var(--blue)">Düzelt</i></button>`).join('')}${z.length?`<h2>Kaldırılanlar</h2>${z.map(x=>`<div class="kart"><div><b>${e(x.ad)}</b></div><button data-a="kgeri" data-c="${e(x.ad)}">Geri getir</button></div>`).join('')}`:''}<div class="alt"><button class="ana" data-a="kyeni">Konu ekle</button></div>`},
-kduz(){const x=st.x;return `<div class="ust"><h1>${st.eski?'Konuyu düzelt':'Konu ekle'}</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(st.d)}</p><label for="k1">Konunun adı</label><input id="k1" maxlength="90" autocomplete="off" value="${e(x.ad)}"><label for="k2">Yayınlardaki diğer adları (boş kalabilir)</label><input id="k2" maxlength="380" autocomplete="off" placeholder="Örneğin Üslü İfadeler, Üs Alma" value="${e(x.diger.join(', '))}"><p class="mut">Virgülle ayırın. Talebe hangisini ararsa arasın aynı konuyu bulur.</p><p class="hata" id="fh" role="alert"></p>${st.eski?'<button class="kir" data-a="kgiz">Listeden kaldır</button>':''}<div class="alt"><button class="ana" data-a="kkay">${st.eski?'Kaydet':'Ekle'}</button></div>`},
-prog(){const t=T(),l=isl(t.id,c=>c.gun>=st.h&&c.gun<=ek(st.h,6)),g=l.filter(c=>c.gun===st.g),ds=dis(t.id,c=>c.gun===st.g),gl=st.g<=D.bugun&&t.gunluk.g[gi(st.g)]?t.gunluk.l.filter(x=>x.b<=st.g):[],kl=st.h===pzt(D.bugun)?kalanlar(t.id):[];
- return `<div class="ust"><button class="duz" data-a="geri">Geri</button></div><h1>${e(t.ad)}</h1><div class="hf"><button data-a="hf" data-n="-7" aria-label="Önceki hafta">‹</button>${ha(st.h)}<button data-a="hf" data-n="7" aria-label="Sonraki hafta">›</button></div>${serit(st.h,st.g,l,st.h<=D.bugun)}<h2>${GU[gi(st.g)]}, ${g.length?g.length+' çalışma':'program yok'}</h2>`
- +g.map(c=>`<button class="kart" data-a="duz" data-i="${c.id}"><div><b>${e(c.ders)}</b><span>${ay(c)}</span>${nt(c)}</div><i class="${c.yapildi?'y':c.gun<D.bugun?'n':''}">${c.yapildi?'Yapıldı':c.gun<D.bugun?'Yapılmadı':''}</i></button>`).join('')+(g.length?'<p class="mut">Düzeltmek veya işaretlemek için çalışmaya dokunun.</p>':'')+(ds.length?'<h2>Program dışı</h2>'+ds.map(c=>`<div class="kart"><div><b>${e(c.ders)}</b><span>${ay(c)}</span></div><i>Talebe ekledi</i></div>`).join(''):'')+(gl.length?'<h2>Her günkü çalışma</h2>'+gl.map(x=>{const y=D.gunlukler.some(q=>q.talebe===t.id&&q.gun===st.g&&q.ad===x.a);return `<div class="gs ${y?'y':''}"><b>${e(x.a)}<small>${x.n} ${x.br}</small></b><button class="isa" data-a="hgis" data-c="${e(x.a)}" aria-pressed="${y}">${y?'Yapıldı':'İşaretle'}</button></div>`}).join(''):'')+(kl.length?`<button style="width:100%;margin-top:8px" data-a="kalan">Geçen haftadan kalan ${kl.length} çalışmayı al</button>`:'')
- +(!l.length&&st.h>=pzt(D.bugun)&&isl(t.id,c=>c.gun>=ek(st.h,-7)&&c.gun<st.h).length?'<button style="width:100%;margin-top:8px" data-a="kopya">Geçen haftayı kopyala</button>':'')+'<div class="iki dort"><button data-a="den">Denemeler</button><button data-a="kon">Konu takibi</button><button data-a="etut">Etüt düzeni</button><button data-a="gun">Her günkü çalışma</button><button data-a="bilgi">Kod ve bilgiler</button><button data-a="karne" '+(l.some(c=>c.gun<=D.bugun)?'':'disabled')+'>Veli karnesi</button></div><div class="alt"><div class="ikia"><button data-a="ekle">Çalışma ekle</button><button class="ana" data-a="oner" '+(ek(st.h,6)<D.bugun?'disabled':'')+'>Program öner</button></div></div>'},
-form(){const f=st.f,k=KONU[f.ders]||[];const gl=[];for(let i=0;i<14;i++)gl.push(ek(st.h,i));if(!gl.includes(f.gun))gl.unshift(f.gun);const dk=[20,30,40,60];if(!dk.includes(f.dk))dk.push(f.dk);
- return `<div class="ust"><h1>${st.i?'Çalışmayı düzelt':GU[gi(f.gun)]}</h1><button class="duz" data-a="geri">Vazgeç</button></div>`+(st.i&&f.g0<=D.bugun?`<button class="hi ${f.yap?'y':''}" data-a="his">${f.yap?'Yapıldı. Yapılmadı olarak değiştir':'Yapıldı olarak işaretle'}</button>`:'')+(st.i?`<label for="fg">Gün</label><select id="fg">${gl.map(d=>`<option value="${d}" ${d===f.gun?'selected':''}>${tr(d)} ${GU[gi(d)]}</option>`).join('')}</select>`:`<p class="mut">${tr(f.gun)}</p>`)
- +`<label for="fd">Ders</label><select id="fd"><option value="">Ders seçin</option>${Object.keys(KONU).concat(f.ders&&!KONU[f.ders]?[f.ders]:[]).map(d=>`<option ${d===f.ders?'selected':''}>${e(d)}</option>`).join('')}</select><label for="fk">Konu (boş kalabilir)</label><select id="fk" ${f.ders?'':'disabled'}><option value="">Konu seçin</option>${k.concat(f.konu&&!k.includes(f.konu)?[f.konu]:[]).map(x=>`<option ${x===f.konu?'selected':''}>${e(x)}</option>`).join('')}</select>
- <label>Süre (dakika)</label><div class="dk">${dk.map(n=>`<button data-a="dk" data-n="${n}" class="${n===f.dk?'on':''}" aria-pressed="${n===f.dk}">${n}</button>`).join('')}</div><label for="fs">Soru sayısı (boş kalabilir)</label><input id="fs" inputmode="numeric" maxlength="3" placeholder="Örneğin 20" value="${e(f.soru||'')}"><label for="fn">Kitap, sayfa veya not (boş kalabilir)</label><input id="fn" maxlength="120" autocomplete="off" placeholder="Örneğin mavi kitap, sayfa 40-45" value="${e(f.nott||'')}"><p class="hata" id="fh" role="alert"></p>${st.i?'<button class="kir" data-a="sil">Programdan kaldır</button>':''}<div class="alt"><button class="ana" data-a="kay">${st.i?'Kaydet':'Ekle'}</button></div>`},
-talebe(){const t=st.t&&T();return `<div class="ust"><h1>${t?'Kod ve bilgiler':'Talebe ekle'}</h1><button class="duz" data-a="geri">Geri</button></div><label for="ta">Adı soyadı</label><input id="ta" maxlength="60" autocomplete="off" value="${e(t?t.ad:'')}"><p class="hata" id="fh" role="alert"></p>`+(t?`<button class="ana" data-a="tkay">İsmi kaydet</button><h2>Giriş kodu</h2><div class="kod">${kg(t.kod)}</div><p class="mut">Talebe bu kodu telefonuna bir kez yazar, sonra hep açık kalır. Kodu yalnız kendisine verin.</p><div class="iki"><button data-a="gon">Kodu gönder</button><button data-a="ykod">Kodu yenile</button></div><button class="kir" data-a="ars1">Arşive kaldır</button>`:'<div class="alt"><button class="ana" data-a="tkay">Ekle</button></div>')},
-etut(){const t=st.e.reduce((a,b)=>a+b,0);return `<div class="ust"><h1>Haftalık etüt düzeni</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, bir etüt ${ETUT} dakika. Yalnız YKS için ayrılan etütleri yazın.</p>`+GU.map((g,i)=>`<div class="kr"><div><b>${g}</b><span>${st.e[i]?sa(st.e[i]*ETUT):'Etüt yok'}</span></div><button data-a="es" data-i="${i}" data-n="-1" aria-label="${g} azalt" ${st.e[i]?'':'disabled'}>−</button><em>${st.e[i]}</em><button data-a="es" data-i="${i}" data-n="1" aria-label="${g} artır" ${st.e[i]<8?'':'disabled'}>+</button></div>`).join('')+`<div class="ust"><b>Hafta toplamı</b><b>${t} etüt, ${sa(t*ETUT)}</b></div><div class="alt"><button class="ana" data-a="ekay">Kaydet</button></div>`},
-gun(){const o=st.l,g=T().gunluk,w=GO(g,D.gunlukler.filter(x=>x.talebe===st.t),pzt(D.bugun));return `<div class="ust"><h1>Her günkü çalışma</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}. Etütten ayrıdır, seçtiğiniz günlerde kendiliğinden gelir.</p><h2>Hangi günler</h2><div class="gn">${GK.map((a,i)=>`<button data-a="gg" data-i="${i}" class="${st.dg[i]?'on':''}" aria-pressed="${!!st.dg[i]}" aria-label="${GU[i]}">${a}<span>${st.dg[i]?'Var':'Yok'}</span></button>`).join('')}</div><h2>Ne kadar</h2>${o.map((x,i)=>`<div class="kr"><div><b>${e(x.a)}</b><span>${x.n?x.n+' '+x.br:'Kapalı'}</span></div><button data-a="gs" data-i="${i}" data-n="-1" aria-label="${e(x.a)} azalt" ${x.n?'':'disabled'}>−</button><em>${x.n}</em><button data-a="gs" data-i="${i}" data-n="1" aria-label="${e(x.a)} artır">+</button></div>`).join('')}${st.y?`<label for="ga">Adı</label><input id="ga" maxlength="30" autocomplete="off" placeholder="Örneğin Kelime"><label for="gb">Neyle sayılsın</label><select id="gb"><option>soru</option><option>dakika</option><option>sayfa</option></select><button style="width:100%;margin-top:10px" data-a="gek">Listeye ekle</button>`:'<button style="width:100%;margin-top:4px" data-a="gy">Başka ekle</button>'}<p class="hata" id="fh" role="alert"></p>${w.length?'<h2>Bu hafta</h2>'+w.map(x=>`<div class="ks"><span>${e(x.a)}, ${x.n} ${x.br}</span><i class="${x.t&&x.y===x.t?'y':''}">${x.t} günden ${x.y} gün</i></div>`).join(''):''}<div class="alt"><button class="ana" data-a="gkay">Kaydet</button></div>`},
-tnet(){const l=D.denemeler,tr0=[...new Set(l.map(x=>x.tur))];return `<div class="ust"><h1>Denemelerim</h1><button class="duz" data-a="geri">Geri</button></div>`+tr0.map(tu=>{const x=l.filter(q=>q.tur===tu);return `<h2>${tu}</h2>`+cizgi(x.filter(tam).slice(0,8).reverse())+x.slice(0,8).map(q=>`<div class="ks"><span>${tr(q.gun)}${q.yayin?', '+e(q.yayin):''}${tam(q)?'':', '+Object.keys(q.sonuc).length+' ders'}</span><i class="y">${nk(toplamNet(q)).replace('-','−')} net</i></div>`).join('')}).join('')},
-den(){const l=DL().slice().reverse(),o=onc().L.slice(0,5),tr0=[...new Set(l.map(x=>x.tur))];
- return `<div class="ust"><h1>Denemeler</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">${e(T().ad)}</p>`+(l.length?tr0.map(tu=>{const x=l.filter(q=>q.tur===tu);return `<h2>${tu}</h2>`+cizgi(x.filter(tam).slice(0,8).reverse())+(st.hep||x.length<=4?x:x.slice(0,4)).map((q,i)=>{const n=toplamNet(q),o1=x.slice(i+1).find(z=>dk0(z)===dk0(q)),f=o1?n-toplamNet(o1):null,k=kalan(q);return `<button class="kart" data-a="dac" data-i="${q.id}"><div><b>${nk(n)} net</b><span>${tr(q.gun)}${q.yayin?', '+e(q.yayin):''}${tam(q)?'':', '+Object.keys(q.sonuc).length+' ders'}${k&&!q.bitti?', konular bekleniyor':''}</span></div><i class="${f>0?'y':f<0?'n':''}">${f==null?'':(f>0?'+':'')+nk(f).replace('-','−')}</i></button>`}).join('')}).join('')+(l.length>4&&!st.hep?'<button class="duz" data-a="hep">Hepsini göster</button>':''):'<p>Henüz deneme yok. Aşağıdan ekleyin.</p>')
- +(o.length?'<h2>En çok net kazandıracak konular</h2>'+o.map((x,i)=>`<div class="kart"><div><b>${i+1}. ${e(x.konu)}</b><span>${e(x.ders)}, ${soruAd(x.l[0].y,x.l[0].b)}</span></div><i>+${nk(x.net)}</i></div>`).join('')+'<p class="mut">Sayı, yanlış ve boşların hepsi doğru olursa kazanılacak nettir. En iyi ihtimaldir.</p>':l.length?'<p class="mut" style="margin-top:14px">Talebe yanlış ve boşlarının konusunu seçince, en çok net kazandıracak konular burada çıkar.</p>':'')+'<div class="alt"><button class="ana" data-a="dyeni">Deneme ekle</button></div>'},
-dform(){const f=st.f,S=SORU[f.tur],x=st.i&&D.denemeler.find(q=>q.id===st.i),gl=[];return `<div class="ust"><h1>${st.i?'Deneme':'Deneme ekle'}</h1><button class="duz" data-a="geri">Vazgeç</button></div><div class="iki"><div><label for="dt">Tür</label><select id="dt" ${st.i?'disabled':''}>${Object.keys(SORU).map(t=>`<option ${t===f.tur?'selected':''}>${t}</option>`).join('')}</select></div><div><label for="dg">Tarih</label><input type="date" id="dg" value="${f.gun}" max="${D.bugun}" min="${ek(D.bugun,-390)}"></div></div><label for="dy">Yayın (boş kalabilir)</label><input id="dy" maxlength="40" autocomplete="off" value="${e(f.yayin||'')}" style="margin-bottom:14px"><div class="dr mut"><span>Ders</span><span>Doğru</span><span>Yanlış</span><span>Net</span></div>${Object.entries(S).map(([a,n],i)=>{const v=f.s[a]||{};return `<div class="dr" data-d="${e(a)}"><b>${e(a.replace(/^(TYT|AYT|YDT) /,''))}<small>${n} soru</small></b><input inputmode="numeric" maxlength="2" data-k="d" aria-label="${e(a)} doğru" value="${v.d??''}"><input inputmode="numeric" maxlength="2" data-k="y" aria-label="${e(a)} yanlış" value="${v.y??''}"><u></u></div>`}).join('')}<div class="ust"><b>Toplam net</b><b id="tn"></b></div><p class="mut">Boşu uygulama hesaplar. Girilmeyen ders sayılmaz.</p><p class="hata" id="fh" role="alert"></p>`
- +(x?konuOzet(x)+(kalan(x)?`<button style="width:100%;margin-top:8px" data-a="tden" data-i="${x.id}">Konuları ben gireyim</button>`:'')+'<button class="kir" data-a="dsil">Denemeyi kaldır</button>':'')+`<div class="alt"><button class="ana" data-a="dkay">Kaydet</button></div>`},
-oner(){const o=st.o,n=o.filter(x=>x.s).length,g=[...new Set(o.map(x=>x.gun))];return `<div class="ust"><h1>Program önerisi</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, ${ha(st.h)}</p>`+(o.length?'<p class="mut">İstemediğinizin işaretini kaldırın.</p>'+g.map(d=>{const l=o.filter(x=>x.gun===d);return `<h2>${GU[gi(d)]}, ${l.length} etüt</h2>`+l.map(x=>`<button class="kart ok ${x.s?'':'so'}" data-a="osec" data-i="${o.indexOf(x)}" aria-pressed="${x.s}"><p>${x.s?'✓':''}</p><div><b>${e(x.ders)}</b><span>${ay(x)}</span><span class="ne">${e(x.neden.y||x.neden.b?soruAd(x.neden.y,x.neden.b)+', '+nk(x.neden.net)+' nete kadar':x.neden.m[0][0])}</span></div></button>`).join('')}).join(''):`<p style="margin-top:16px">${T().etut.some(x=>x)?'Bu haftanın kalan etütleri dolu, eklenecek yer yok.':'Önce etüt düzenini girin, öneri ona göre dolar.'}</p>`+(T().etut.some(x=>x)?'':'<button data-a="etut">Etüt düzeni</button>'))+(o.length?`<div class="alt"><button class="ana" data-a="oek" ${n?'':'disabled'}>${n} çalışmayı programa ekle</button></div>`:'')},
-kon(){const k=KL(),d=st.d||'TYT Matematik',l=KONU[d]||[],b=x=>k.find(q=>q.ders===d&&q.konu===x),n=l.filter(b).length;return `<div class="ust"><h1>Konu takibi</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">${e(T().ad)}</p><label for="kd">Ders</label><select id="kd">${Object.keys(KONU).map(x=>`<option ${x===d?'selected':''}>${e(x)}</option>`).join('')}</select><h2>${l.length} konudan ${n} tanesi çalışıldı</h2><div class="cb"><i style="width:${l.length?n/l.length*100:0}%"></i></div>${l.map(x=>{const q=b(x);return `<div class="ks"><span>${e(x)}</span><i class="${q?'y':''}">${q?tr(q.son)+(q.adet>1?', '+q.adet+' kez':''):'Çalışılmadı'}</i></div>`}).join('')}<p class="mut">Talebe “Yaptım” dedikçe kendiliğinden dolar.</p>`},
-dis(){const f=st.f,k=KONU[f.ders]||[];return `<div class="ust"><h1>Ne çalıştın?</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${tr(f.gun)} ${GU[gi(f.gun)]}</p><label for="fd">Ders</label><select id="fd"><option value="">Ders seç</option>${Object.keys(KONU).map(d=>`<option ${d===f.ders?'selected':''}>${e(d)}</option>`).join('')}</select><label for="fk">Konu (boş kalabilir)</label><select id="fk" ${f.ders?'':'disabled'}><option value="">Konu seç</option>${k.map(x=>`<option ${x===f.konu?'selected':''}>${e(x)}</option>`).join('')}</select><label>Süre (dakika)</label><div class="dk">${[20,30,40,60].map(n=>`<button data-a="dk" data-n="${n}" class="${n===f.dk?'on':''}" aria-pressed="${n===f.dk}">${n}</button>`).join('')}</div><label for="fs">Soru sayısı (boş kalabilir)</label><input id="fs" inputmode="numeric" maxlength="3" value="${e(f.soru||'')}"><p class="hata" id="fh" role="alert"></p><div class="alt"><button class="ana" data-a="diskay">Ekle</button></div>`},
-tden(){const x=TD(),k=kalan(x);return `<div class="ust"><h1>${tr(x.gun)} denemesi</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">${rol==='hoca'?'Talebenin yanlış ve boş bıraktığı soruların konusunu seçin.':'Yanlış ve boş bıraktığın soruların konusunu seç. Programın buna göre hazırlanır.'}</p>${Object.entries(x.sonuc).filter(([,v])=>v.y+v.b).map(([a,v])=>{const q=kals(x,a);return `<button class="kart ${q?'':'y'}" data-a="tkon" data-d="${e(a)}"><div><b>${e(a)}</b><span>${soruAd(v.y,v.b)}</span></div><i class="${q?'':'y'}">${q?q+' kaldı':'Tamam'}</i></button>`}).join('')}<div class="alt"><button class="ana" data-a="tbit">${k&&rol==='talebe'?'Kalanı hatırlamıyorum, bitir':'Bitir'}</button></div>`},
-tkon(){const x=TD(),v=x.sonuc[st.d],t=st.k,K=x.konular[st.d]||{},s=Object.values(K).reduce((a,q)=>a+q[t],0),l0=KONU[st.d]||[],es=l0.filter(k=>D.denemeler.some(q=>q.id!==x.id&&q.talebe===x.talebe&&(q.konular[st.d]?.[k]?.y||q.konular[st.d]?.[k]?.b))),ek1=Object.keys(K).filter(k=>!l0.includes(k)),l=[...new Set([...es,...ek1,...l0])];return `<div class="ust"><h1>${e(st.d)}</h1><button class="duz" data-a="geri">Geri</button></div><div class="iki">${[['y','Yanlış'],['b','Boş']].map(([k,a])=>`<button data-a="tk" data-k="${k}" class="${t===k?'sec':''}" aria-pressed="${t===k}" ${v[k]?'':'disabled'}>${a} ${v[k]}</button>`).join('')}</div><p><b>${v[t]} ${t==='y'?'yanlışın':'boşun'} ${s} tanesi seçildi</b></p><label for="ka" style="margin-top:10px">Konu ara</label><input id="ka" autocomplete="off" placeholder="Birkaç harf yazın" value="${e(st.ara||'')}"><p id="ky" class="mut" hidden>Bu adla konu bulunamadı. ${rol==='hoca'?'Konu listesinden ekleyebilirsiniz.':'Hocana söyle, eklesin.'}</p><div style="height:10px"></div>${l.map((k,i)=>{const n=K[k]?.[t]||0;return (es.length?i===0?'<h2>Önceki denemelerde kaçanlar</h2>':i===es.length?'<h2>Diğer konular</h2>':'':'')+`<div class="kr" data-ar="${e(sade(k+'|'+(DG[st.d+'|'+k]||[]).join('|')))}"><div><b>${e(k)}</b>${DG[st.d+'|'+k]?.length?`<span>${e(DG[st.d+'|'+k].join(', '))}</span>`:''}</div><button data-a="ts" data-c="${e(k)}" data-n="-1" aria-label="${e(k)} azalt" ${n?'':'disabled'}>−</button><em class="${n?'v':''}">${n}</em><button data-a="ts" data-c="${e(k)}" data-n="1" aria-label="${e(k)} artır" ${s<v[t]?'':'disabled'}>+</button></div>`}).join('')}<div class="alt"><button class="ana" data-a="geri">Kaydet</button></div>`},
-karne(){return `<div class="ust"><h1>Veli karnesi</h1><button class="duz" data-a="geri">Geri</button></div><canvas id="kc" width="1080" height="1350" role="img" aria-label="Haftalık karne görüntüsü"></canvas><div class="alt"><button class="ana" data-a="pay">Gönder</button></div>`},
-prg(){const b=D.bugun,h=pzt(b),g=st.g>=h&&st.g<=ek(h,6)?st.g:b,tl=D.calismalar.filter(c=>!c.disi),l=tl.filter(c=>c.gun===g),dl=D.calismalar.filter(c=>c.disi&&c.gun===g),n=say(l),gl=D.gunluk?.g[gi(g)]?D.gunluk.l.filter(x=>x.b<=g):[],gv=x=>D.gunlukler.some(q=>q.gun===g&&q.ad===x.a);
- return (D.eski?'<p class="hata">İnternet yok, son görülen program gösteriliyor.</p>':'')+`<p class="mut">${tr(g)} ${GU[gi(g)]}</p><h1>${g===b?'Bugünkü programım':GU[gi(g)]+' programım'}</h1>${serit(h,g,tl,false)}`+(D.denemeler||[]).filter(x=>!x.bitti&&x.gun>=ek(b,-30)&&kalan(x)).map(x=>`<button class="is" data-a="tden" data-i="${x.id}"><span>${tr(x.gun)} denemesi: yanlış ve boşlarının konusunu seç</span><span>Aç</span></button>`).join('')+(gl.length?'<h2>Her günkü çalışma</h2>'+gl.map(x=>{const y=gv(x);return `<div class="gs ${y?'y':''}"><b>${e(x.a)}<small>${x.n} ${x.br}</small></b>${g<=b?`<button class="isa" data-a="gis" data-d="${g}" data-c="${e(x.a)}" aria-pressed="${y}" aria-label="${e(x.a)}: ${y?'yapıldı, geri almak için dokunun':'yaptım'}">${y?'Yapıldı':'Yaptım'}</button>`:''}</div>`}).join('')+(l.length?'<h2>Etütler</h2>':''):'')+(l.length?`<p style="margin-top:14px"><b>${l.length} çalışmadan ${n} tanesi yapıldı</b></p><div class="cb"><i style="width:${n/l.length*100}%"></i></div>`+l.map(c=>`<div class="kart ${c.yapildi?'y':''}"><div><b>${e(c.ders)}</b><span>${ay(c)}</span>${nt(c)}${c.neden?`<button class="ndn" data-a="neden" data-i="${c.id}">Neden bu?</button>`:''}</div>${g<=b?`<button class="isa" data-a="isa" data-i="${c.id}" aria-pressed="${c.yapildi}" aria-label="${e(c.ders)}: ${c.yapildi?'yapıldı, geri almak için dokunun':'yaptım'}">${c.yapildi?'Yapıldı':'Yaptım'}</button>`:''}</div>`).join('')+(g>b?'<p class="mut">Günü gelince işaretleyebilirsin.</p>':n?'<p class="mut">Yanlış bastıysan “Yapıldı”ya dokun, geri alınır.</p>':''):'<p style="margin-top:18px">Bu güne etüt yazılmamış.</p>')+(dl.length?'<h2>Program dışı</h2>'+dl.map(c=>`<div class="kart"><div><b>${e(c.ders)}</b><span>${ay(c)}</span></div><button data-a="dsl" data-i="${c.id}">Sil</button></div>`).join(''):'')+(g<=b&&dl.length<5?'<button style="width:100%;margin-top:6px" data-a="dis">Başka bir şey de çalıştım</button>':'')+`<p class="mut" style="margin-top:26px">${(D.denemeler||[]).length?'<button class="den" data-a="tnet">Denemelerim</button>':''}${e(D.ad)} <button class="duz" data-a="cik">Çıkış</button></p>`}};
-function ciz(){if(!rol)return giris();if(D)konuKur();if(rol==='talebe'){if(['tden','tkon'].includes(st.v)&&!TD()||!['prg','tden','tkon','tnet','dis'].includes(st.v))st={v:'prg',g:D.bugun};M.innerHTML=(G[st.v]||G.prg)()}else{if(['tden','tkon'].includes(st.v)&&!TD()||['prog','karne','etut','gun','den','dform','oner','kon'].includes(st.v)&&!T()||st.v==='talebe'&&st.t&&!T())st={v:'liste'};M.innerHTML=G[st.v]();if(st.v==='karne')karne($('#kc'));if(st.v==='dform')nets()}if(st.v==='tkon')suz()}
-function giris(m='',hoca=false){M.innerHTML=`<div style="padding-top:9vh"><h1>Akdeğirmen YKS</h1>`+(hoca?`<form id="gf"><p class="mut">E-posta ve şifreniz YKS Koçum ile aynıdır.</p><label for="g1">E-posta</label><input id="g1" type="email" autocomplete="username" required><label for="g2">Şifre</label><input id="g2" type="password" autocomplete="current-password" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Giriş yap</button></form><button class="duz" id="gh">Talebe girişi</button>`:`<form id="gf"><label for="g1">Hocanın verdiği kod</label><input id="g1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="ABCDE-FGHJK" style="font-size:22px;letter-spacing:2px" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Programımı aç</button></form><button class="duz" id="gh">Hoca girişi</button>`)+'</div>';
- $('#gh').onclick=()=>giris('',!hoca);$('#gf').onsubmit=async v=>{v.preventDefault();const b=$('#gf .ana');b.disabled=true;try{hoca?await hocaGir($('#g1').value.trim(),$('#g2').value):await kodGir($('#g1').value)}catch(x){const y=x?.code==='giris'?'E-posta veya şifre yanlış.':mesaj(x);if(x?.code==='42501')await CIK();rol=null;kod=null;b.disabled=false;$('#gf .hata').textContent=y}}}
-async function kodGir(k){k=k.toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length!==10)throw{code:'28000'};rol='talebe';kod=k;await yukle();A.koy('kod',k);git({v:'prg',g:D.bugun},false)}
-async function hocaGir(p,s){await GIR(p,s);rol='hoca';st={v:'liste'};await yukle();git({v:'liste'},false)}
-async function cikis(m=''){const h=rol==='hoca';rol=null;kod=null;D=null;A.koy('kod',null);A.koy('son',null);if(h)await CIK();giris(m,h)}
-function karneOz(){const h=st.h,s=ek(h,6)<D.bugun?ek(h,6):D.bugun,l=isl(st.t,c=>c.gun>=h&&c.gun<=s),d={};for(const c of l){const x=d[c.ders]??={a:c.ders,p:0,y:0,dk:0,s:0};x.p++;if(c.yapildi){x.y++;x.dk+=c.dk;x.s+=c.soru||0}}let r=Object.values(d).sort((a,b)=>b.p-a.p);if(r.length>8){const k=r.splice(7);r.push(k.reduce((a,b)=>({a:'Diğer dersler',p:a.p+b.p,y:a.y+b.y,dk:a.dk+b.dk,s:a.s+b.s})))}return{h,s,l,r}}
-function karne(k){const{h,s,l,r}=karneOz(),x=k.getContext('2d'),F='system-ui,Roboto,Arial,sans-serif',y=say(l),yz=l.length?Math.round(y/l.length*100):0;
- const t=(a,X,Y,b,w=400,c='#16263c',al='left',mx)=>{x.fillStyle=c;x.textAlign=al;do x.font=w+' '+b+'px '+F;while(mx&&x.measureText(a).width>mx&&--b>20);x.fillText(a,X,Y)},ku=(X,Y,W,H,c,R=16)=>{if(W<=0)return;x.fillStyle=c;x.beginPath();x.roundRect(X,Y,W,H,Math.min(R,W/2,H/2));x.fill()};
- x.fillStyle='#fff';x.fillRect(0,0,1080,1350);x.fillStyle='#1f4e87';x.fillRect(0,0,1080,200);t('Haftalık çalışma karnesi',60,82,38,600,'#d6e4f5');t(T().ad,60,150,54,700,'#fff','left',640);t(ha(h),1020,150,36,600,'#fff','right');
- t('%'+yz,60,335,112,700,'#1f4e87');t(l.length+' çalışmadan '+y+' tanesi yapıldı',350,290,42,700,'#16263c','left',670);t(s<ek(h,6)?tr(s)+' gününe kadar':'Haftanın tamamı',350,340,34,400,'#53657c');
- GK.forEach((a,i)=>{const d=ek(h,i),q=l.filter(c=>c.gun===d),X=60+i*139,n=say(q);t(a,X+63,440,32,600,'#53657c','center');ku(X,460,126,84,d>s||!q.length?'#eef2f6':n===q.length?'#d5ecdf':n?'#fff0c9':'#fbdedb');t(d>s||!q.length?'–':n+'/'+q.length,X+63,516,40,700,'#16263c','center')});
- let Y=625;const br=[60,560,790,1020];['Ders','Yapılan','Süre','Soru'].forEach((a,i)=>t(a,br[i],Y,30,600,'#53657c',i?'right':'left'));Y+=18;const sd=DL().filter(q=>tam(q)&&q.gun<=ek(h,6)).at(-1),gk=GO(T().gunluk,D.gunlukler.filter(q=>q.talebe===st.t),h).filter(q=>q.t),dd=dis(st.t,c=>c.gun>=h&&c.gun<=s),ek0=[...(sd?[['Son '+sd.tur+' denemesi, '+tr(sd.gun)+(sd.yayin?', '+sd.yayin:''),nk(toplamNet(sd)).replace('-','−')+' net']]:[]),...(dd.length?[['Program dışı',dd.length+' çalışma, '+sa(dd.reduce((a,c)=>a+c.dk,0))]]:[]),...gk.slice(0,4-!!sd-!!dd.length).map(q=>[q.a+', '+q.n+' '+q.br,q.t+' günden '+q.y+' gün'])],ad=Math.min(68,(ek0.length?500-ek0.length*50:540)/Math.max(r.length,1));const yb=Math.min(34,ad-8);for(const q of r){x.fillStyle='#dfe5ec';x.fillRect(60,Y,960,2);Y+=ad;const b=Y-ad/2+12;t(q.a,60,b,yb,600,'#16263c','left',340);t(q.y+'/'+q.p,560,b,yb,600,q.y===q.p?'#1d7a55':'#16263c','right');t(q.dk?sa(q.dk):'–',790,b,yb,400,'#16263c','right');t(q.s||'–',1020,b,yb,400,'#16263c','right')}
- x.fillStyle='#16263c';x.fillRect(60,Y,960,3);const td=r.reduce((a,b)=>a+b.dk,0),ts=r.reduce((a,b)=>a+b.s,0);t('Toplam',60,Y+50,36,700);t(y+'/'+l.length,560,Y+50,36,700,'#16263c','right');t(td?sa(td):'–',790,Y+50,36,700,'#16263c','right');t(ts||'–',1020,Y+50,36,700,'#16263c','right');
- ek0.forEach(([a,b],i)=>{const y0=Y+118+i*50;t(a,60,y0,32,400,'#16263c','left',650);t(b,1020,y0,32,700,'#1f4e87','right')});
- t('Süre ve soru, yapıldı denilen çalışmaların programdaki miktarıdır.',60,1262,28,400,'#53657c','left',960);t('Akdeğirmen Öğrenci Yurdu',60,1312,30,600,'#1f4e87')}
-const KY=(x,es,a,dg,gz,i)=>RPC('yr_konu_yaz',{p_id:i,p_ders:x.ders||st.d,p_kok:x.kok||null,p_eski:es,p_ad:a,p_diger:dg,p_gizli:gz});
-const U=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
-const oku=()=>{if($('#fg'))st.f.gun=$('#fg').value;st.f.ders=$('#fd').value;st.f.konu=$('#fk').value;st.f.soru=$('#fs').value.trim();if($('#fn'))st.f.nott=$('#fn').value.trim()};
-const yaz=(i,t,f)=>{const c=D.calismalar.find(c=>c.id===i);return RPC('yr_calisma_yaz',{p_talebe:t,p_liste:[{id:i,gun:f.gun,ders:f.ders,konu:f.konu,dk:f.dk,soru:f.soru?+f.soru:null,nott:f.nott||'',neden:c&&c.ders===f.ders&&c.konu===f.konu?c.neden||null:null}]})},toplu=async(l,m)=>{const t=st.t,id=l.map(x=>x.id);return is(()=>RPC('yr_calisma_yaz',{p_talebe:t,p_liste:l})).then(async o=>{if(!o)return false;await yukle().catch(()=>{});if(st.v==='oner')geri();else ciz();bil(m,async()=>{if(await is(()=>RPC('yr_calisma_sil',{p_idler:id,p_sil:true})))yenile()});return true})};
-const geri=()=>history.back(),dty=t=>RPC('yr_talebe_yaz',t);
-async function don(m,g){try{await yukle()}catch{}geri();bil(m,g)}
-const E={geri,async cik(){if(await sor(rol==='talebe'?'Çıkarsan tekrar girmek için kod gerekir. Çıkılsın mı?':'Çıkış yapılsın mı?','Çıkış yap'))cikis()},is(){git({...st,is:!st.is},false)},ars(){git({...st,ar:!st.ar},false)},
- async ac(b){git({v:'prog',t:b.dataset.t,g:b.dataset.d,h:pzt(b.dataset.d)});if(st.h!==pzt(D.bugun))yenile()},yeni(){git({v:'talebe',yid:U()});$('#ta').focus()},bilgi(){git({v:'talebe',t:st.t})},
- async hf(b){const n=+b.dataset.n,h=ek(st.h,n);if(h<ek(pzt(D.bugun),-56)||h>ek(pzt(D.bugun),84))return;const es=st;st={...st,h,g:ek(st.g,n)};if(await is(yukle))git(st,false);else{st=es}},
- ekle(){git({v:'form',t:st.t,h:st.h,yid:U(),f:{gun:st.g,ders:'',konu:'',dk:40,soru:''}})},duz(b){const c=D.calismalar.find(c=>c.id===b.dataset.i);if(c)git({v:'form',t:st.t,h:st.h,i:c.id,f:{gun:c.gun,ders:c.ders,konu:c.konu,dk:c.dk,soru:c.soru||'',nott:c.nott||'',g0:c.gun,yap:c.yapildi}})},
- dk(b){oku();st.f.dk=+b.dataset.n;ciz()},
- async kay(b){oku();const f=st.f,h=!f.ders?'Önce dersi seçin.':f.soru&&!(/^\d+$/.test(f.soru)&&+f.soru>=1&&+f.soru<=300)?'Soru sayısı 1 ile 300 arasında olmalı.':'';if(h){$('#fh').textContent=h;return}b.disabled=true;const yn=!st.i,i=st.i||st.yid;if(await is(()=>yaz(i,st.t,f)))await don(yn?'Programa eklendi':'Kaydedildi');else b.disabled=false},
- async sil(b){if(!await sor('Bu çalışma programdan kaldırılsın mı?','Kaldır'))return;const i=st.i;b.disabled=true;if(await is(()=>RPC('yr_calisma_sil',{p_idler:[i],p_sil:true})))await don('Programdan kaldırıldı',async()=>{if(await is(()=>RPC('yr_calisma_sil',{p_idler:[i],p_sil:false})))yenile()});else b.disabled=false},
- async tkay(b){const a=$('#ta').value.trim().replace(/\s+/g,' '),t=st.t&&T();if(a.length<2){$('#fh').textContent='Adını yazın.';return}if(D.talebeler.some(x=>x.id!==st.t&&x.ad.toLocaleLowerCase('tr')===a.toLocaleLowerCase('tr'))){$('#fh').textContent='Bu isimde bir talebe zaten var.';return}b.disabled=true;const id=st.t||st.yid;if(await is(async()=>{await dty({p_id:id,p_ad:a,p_aktif:t?t.aktif:true,p_yenikod:false});await yukle()})){git({v:'talebe',t:id},false);bil(t?'İsim kaydedildi':'Talebe eklendi. Kodunu gönderebilirsiniz.')}else b.disabled=false},
- async ykod(){const t=T();if(!await sor('Kod yenilenirse talebenin telefonu kapanır ve yeni kodu yazması gerekir. Yenilensin mi?','Yenile'))return;if(await is(async()=>{await dty({p_id:t.id,p_ad:t.ad,p_aktif:t.aktif,p_yenikod:true});await yukle()})){ciz();bil('Yeni kod hazır')}},
- async gon(){const t=T(),y='Akdeğirmen YKS programın hazır.\nAdres: '+(window.DEMO?'(site açılınca burada yazacak)':location.origin+location.pathname)+'\nGiriş kodun: '+kg(t.kod)+'\nKodu kimseyle paylaşma.';if(navigator.share)try{return await navigator.share({text:y})}catch(x){if(x.name==='AbortError')return}try{await navigator.clipboard.writeText(y);bil('Kopyalandı, WhatsApp’a yapıştırabilirsiniz.')}catch{bil('Kodu elle yazıp gönderin.')}},
- async ars1(){const t=T();if(!await sor(t.ad+' arşive kaldırılsın mı? Kayıtları silinmez, telefonundaki program kapanır.','Kaldır'))return;if(await is(async()=>{await dty({p_id:t.id,p_ad:t.ad,p_aktif:false,p_yenikod:false});await yukle()})){git({v:'liste'},false);bil('Arşive kaldırıldı')}},
- async arsal(b){const t=D.talebeler.find(t=>t.id===b.dataset.t);if(await is(async()=>{await dty({p_id:t.id,p_ad:t.ad,p_aktif:true,p_yenikod:false});await yukle()}))ciz()},
- gun(){const g=T().gunluk,l=g.l.map(x=>({...x}));for(const[a,br]of[['Paragraf','soru'],['Problem','soru'],['Geometri','soru'],['Kitap okuma','sayfa']])if(!l.some(x=>x.a===a))l.push({a,n:0,br});git({v:'gun',t:st.t,h:st.h,g:st.g,l,dg:g.g.slice()})},gg(b){st.dg[+b.dataset.i]=st.dg[+b.dataset.i]?0:1;const y=scrollY;ciz();scrollTo(0,y)},gs(b){const x=st.l[+b.dataset.i],y=scrollY;x.n=Math.min(200,Math.max(0,x.n+5*b.dataset.n));ciz();scrollTo(0,y)},gy(){st.y=true;ciz();$('#ga').focus()},
- gek(){const a=$('#ga').value.trim().replace(/\s+/g,' ');if(a.length<2)return $('#fh').textContent='Adını yazın.';if(st.l.some(x=>x.a.toLocaleLowerCase('tr')===a.toLocaleLowerCase('tr')))return $('#fh').textContent='Bu zaten listede.';st.l.push({a,n:10,br:$('#gb').value});st.y=false;ciz()},
- async gkay(b){const l=st.l.filter(x=>x.n),i=st.t,dg=st.dg;if(l.length>5)return $('#fh').textContent='En çok 5 çalışma olabilir.';if(l.length&&!dg.some(x=>x))return $('#fh').textContent='En az bir gün seçin.';const gl={g:dg,l:l.map(x=>({a:x.a,n:x.n,br:x.br,b:x.b||D.bugun}))};b.disabled=true;if(await is(()=>RPC('yr_gunluk_yaz',{p_id:i,p_gunluk:gl})))await don('Kaydedildi');else b.disabled=false},
- async gis(b){if(bz)return;const g=b.dataset.d,a=b.dataset.c,e0=D.gunlukler,y=!e0.some(q=>q.gun===g&&q.ad===a),k=scrollY;D.gunlukler=y?[...e0,{gun:g,ad:a}]:e0.filter(q=>q.gun!==g||q.ad!==a);ciz();scrollTo(0,k);if(!await is(()=>RPC('yr_gunluk_isaretle',{p_kod:kod,p_gun:g,p_ad:a,p_yapildi:y}))){if(D){D.gunlukler=e0;ciz()}}else if(D){D.eski=false;A.koy('son',JSON.stringify(D))}},tnet(){git({v:'tnet',g:st.g})},
- etut(){git({v:'etut',t:st.t,h:st.h,g:st.g,e:T().etut.slice()})},es(b){st.e[+b.dataset.i]+=+b.dataset.n;ciz()},async ekay(b){const i=st.t,x=st.e;b.disabled=true;if(await is(()=>RPC('yr_etut_yaz',{p_id:i,p_etut:x})))await don('Etüt düzeni kaydedildi');else b.disabled=false},
- den(){git({v:'den',t:st.t,h:st.h,g:st.g})},hep(){git({...st,hep:true},false)},kon(){git({v:'kon',t:st.t,h:st.h,g:st.g})},
- dyeni(){const l=DL(),a=l.at(-1);git({v:'dform',t:st.t,h:st.h,g:st.g,yid:U(),f:{tur:a?a.tur:'TYT',gun:D.bugun,s:{}}})},dac(b){const x=D.denemeler.find(q=>q.id===b.dataset.i);git({v:'dform',t:st.t,h:st.h,g:st.g,i:x.id,f:{tur:x.tur,gun:x.gun,yayin:x.yayin,s:structuredClone(x.sonuc)}})},
- async dkay(b){const f=st.f,S=SORU[f.tur],o={};let h='';f.gun=$('#dg').value;f.yayin=$('#dy').value.trim();for(const r of M.querySelectorAll('.dr[data-d]')){const a=r.dataset.d,[x,y]=[...r.querySelectorAll('input')].map(i=>i.value.trim());if(x===''&&y==='')continue;if(!/^\d*$/.test(x+y))h=h||a+': yalnız sayı yazın.';else if(+x+ +y>S[a])h=h||a+': doğru ve yanlış toplamı '+S[a]+' soruyu geçemez.';o[a]={d:+x,y:+y,b:S[a]-x-y}}if(!f.gun||f.gun>D.bugun||f.gun<ek(D.bugun,-390))h=h||'Tarihi kontrol edin.';if(!Object.keys(o).length)h=h||'En az bir dersin sonucunu yazın.';const q=st.i&&D.denemeler.find(q=>q.id===st.i);if(q)for(const a in q.konular){const t=Object.values(q.konular[a]),y=t.reduce((n,z)=>n+z.y,0),bo=t.reduce((n,z)=>n+z.b,0);if(y>(o[a]?.y||0)||bo>(o[a]?.b||0))h=h||a+': talebe '+soruAd(y,bo)+' için konu seçmiş, bundan az yazılamaz.'}if(h){$('#fh').textContent=h;return}b.disabled=true;const i=st.i||st.yid,t=st.t,yn=!st.i;if(await is(()=>RPC('yr_deneme_yaz',{p_id:i,p_talebe:t,p_gun:f.gun,p_tur:f.tur,p_sonuc:o,p_yayin:f.yayin})))await don(yn?'Deneme eklendi. Talebe konuları seçecek.':'Kaydedildi');else b.disabled=false},
- async dsil(b){if(!await sor('Bu deneme kaldırılsın mı?','Kaldır'))return;const i=st.i;b.disabled=true;if(await is(()=>RPC('yr_deneme_sil',{p_id:i,p_sil:true})))await don('Deneme kaldırıldı',async()=>{if(await is(()=>RPC('yr_deneme_sil',{p_id:i,p_sil:false})))yenile()});else b.disabled=false},
- oner(){const t=T();git({v:'oner',t:st.t,h:st.h,g:st.g,o:programOner({etut:t.etut,mevcut:isl(t.id,c=>c.gun>=st.h&&c.gun<=ek(st.h,6)),hafta:st.h,bugun:D.bugun,gunEk:ek,tarih:tr,denemeler:DL(),konular:KL(),gunluk:t.gunluk.l.map(x=>x.a)}).map(x=>({...x,id:U(),s:true}))})},osec(b){const y=scrollY,x=st.o[+b.dataset.i];x.s=!x.s;ciz();scrollTo(0,y)},
- async oek(b){const l=st.o.filter(x=>x.s).map(({s,...x})=>x);b.disabled=true;if(!await toplu(l,l.length+' çalışma programa eklendi'))b.disabled=false},
- async kopya(b){const l=isl(st.t,c=>c.gun>=ek(st.h,-7)&&c.gun<st.h).map(c=>({id:U(),gun:ek(c.gun,7),ders:c.ders,konu:c.konu,dk:c.dk,soru:c.soru,nott:c.nott||'',neden:null})).filter(c=>c.gun>=D.bugun);if(!l.length)return bil('Geçen haftadan bugünden sonrasına kopyalanacak çalışma yok.');b.disabled=true;if(!await toplu(l,l.length+' çalışma kopyalandı'))b.disabled=false},
- async his(b){const i=st.i,y=!st.f.yap;b.disabled=true;if(await is(()=>RPC('yr_hoca_isaretle',{p_id:i,p_yapildi:y})))await don(y?'Yapıldı olarak işaretlendi':'Yapılmadı olarak değiştirildi');else b.disabled=false},
- async hgis(b){const a=b.dataset.c,t=st.t,g=st.g,y=b.getAttribute('aria-pressed')!=='true',k=scrollY;b.disabled=true;if(await is(async()=>{await RPC('yr_hoca_gunluk',{p_talebe:t,p_gun:g,p_ad:a,p_yapildi:y});await yukle()}))ciz();else b.disabled=false;scrollTo(0,k)},
- async kalan(b){const h=pzt(D.bugun),n=6-gi(D.bugun)+1;let s=0;const l=kalanlar(st.t).map(c=>{const g=ek(c.gun,7);return{id:U(),gun:g>=D.bugun?g:ek(D.bugun,s++%n),ders:c.ders,konu:c.konu,dk:c.dk,soru:c.soru,nott:c.nott||'',neden:null}});b.disabled=true;if(!await toplu(l,l.length+' çalışma bu haftaya alındı'))b.disabled=false},
- async yedek(){let v;if(!await is(async()=>{v=await RPC('yr_yedek',{})}))return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v)],{type:'application/json'}));a.download='Akdegirmen_YKS_Yedek_'+D.bugun+'.json';a.click();bil('Yedek indirildi. Dosyayı kimseyle paylaşmayın.')},
- dis(){git({v:'dis',g:st.g,yid:U(),f:{gun:st.g>=pzt(D.bugun)&&st.g<=D.bugun?st.g:D.bugun,ders:'',konu:'',dk:30,soru:''}})},
- async diskay(b){oku();const f=st.f,i=st.yid,h=!f.ders?'Önce dersi seç.':f.soru&&!(/^\d+$/.test(f.soru)&&+f.soru>=1&&+f.soru<=300)?'Soru sayısı 1 ile 300 arasında olmalı.':'';if(h){$('#fh').textContent=h;return}b.disabled=true;if(await is(()=>RPC('yr_disi_yaz',{p_kod:kod,p_id:i,p_gun:f.gun,p_ders:f.ders,p_konu:f.konu,p_dk:f.dk,p_soru:f.soru?+f.soru:null})))await don('Eklendi');else b.disabled=false},
- async dsl(b){const i=b.dataset.i;if(!await sor('Bu çalışma silinsin mi?','Sil'))return;if(await is(async()=>{await RPC('yr_disi_sil',{p_kod:kod,p_id:i});await yukle()}))ciz()},
- tden(b){git({v:'tden',i:b.dataset.i,g:st.g,t:st.t,h:st.h})},tkon(b){const v=TD().sonuc[b.dataset.d];git({v:'tkon',t:st.t,h:st.h,i:st.i,d:b.dataset.d,k:v.y?'y':'b',g:st.g})},tk(b){st.k=b.dataset.k;ciz()},
- ts(b){const x=TD(),y=scrollY,k=(x.konular[st.d]??={})[b.dataset.c]??={y:0,b:0};k[st.k]+=+b.dataset.n;if(!k.y&&!k.b)delete x.konular[st.d][b.dataset.c];st.kir=true;ciz();scrollTo(0,y)},
- async tbit(b){const x=TD(),k=kalan(x);if(k&&!await sor(k+' sorunun konusu seçilmedi. Yine de bitirilsin mi?','Bitir'))return;b.disabled=true;if(await konuKay(true)){await yukle().catch(()=>{});geri();bil('Kaydedildi')}else b.disabled=false},
- neden(b){const c=D.calismalar.find(c=>c.id===b.dataset.i);if(c?.neden)nedenAc(c)},
- klis(){git({v:'klis',d:st.d||'TYT Matematik'})},kyeni(){git({v:'kduz',d:st.d,yid:U(),x:{ad:'',diger:[],kok:null}});$('#k1').focus()},kduz(b){const x=kList(st.d).find(x=>x.ad===b.dataset.c);git({v:'kduz',d:st.d,yid:x.id||U(),eski:x.ad,x:structuredClone(x)})},
- async kgeri(b){const x=kList(st.d).find(x=>x.ad===b.dataset.c);if(await is(async()=>{await KY(x,x.ad,x.ad,x.diger,false,x.id);await yukle()})){ciz();bil('Listeye geri geldi')}},
- async kgiz(b){const x=st.x,i=st.yid;if(!await sor(x.ad+' listeden kaldırılsın mı? Geçmiş kayıtları silinmez.','Kaldır'))return;b.disabled=true;if(await is(()=>KY(x,x.ad,x.ad,x.diger,true,i)))await don('Listeden kaldırıldı');else b.disabled=false},
- async kkay(b){const t=v=>v.trim().replace(/\s+/g,' '),a=t($('#k1').value),dg=[...new Set($('#k2').value.split(',').map(t).filter(Boolean))].filter(x=>sade(x)!==sade(a)),x=st.x,i=st.yid,es=st.eski||null;let h=a.length<2?'Konunun adını yazın.':dg.length>8?'En çok 8 diğer ad yazılabilir.':'';for(const o of kList(st.d)){if(o.ad===es)continue;for(const n of[a,...dg])if(!h&&[o.ad,...o.diger].some(z=>sade(z)===sade(n)))h='“'+n+'” zaten '+(sade(o.ad)===sade(n)?'listede var':o.ad+' konusunun diğer adı')+(o.gizli?', kaldırılanlar arasında.':'.')}if(h){$('#fh').textContent=h;return}b.disabled=true;if(await is(()=>KY({...x,ders:st.d},es,a,dg,false,i)))await don(es?'Kaydedildi':'Konu eklendi');else b.disabled=false},
- karne(){git({v:'karne',t:st.t,h:st.h,g:st.g})},
- async pay(){const k=$('#kc'),b=await new Promise(r=>k.toBlob(r,'image/png')),n='Karne '+ha(st.h).replace('–','-')+'.png',f=new File([b],n,{type:'image/png'});if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(x){if(x.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();bil('Karne indirildi, WhatsApp’tan gönderebilirsiniz.')},
- async isa(b){const c=D.calismalar.find(c=>c.id===b.dataset.i),y=!c.yapildi;if(bz)return;c.yapildi=y;ciz();if(!await is(()=>RPC('yr_isaretle',{p_kod:kod,p_id:c.id,p_yapildi:y}))&&rol){c.yapildi=!y;ciz()}else if(D){D.eski=false;A.koy('son',JSON.stringify(D))}}};
-M.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.g)return git({...st,g:b.dataset.g},false);const a=b.dataset.a;if(a)E[a](b)});
-M.addEventListener('input',v=>{if(v.target.id==='ka'){st.ara=v.target.value;return suz()}const h=$('#fh');if(h)h.textContent='';if(st.v==='dform'){nets();const r=v.target.closest('.dr');if(r)(st.f.s[r.dataset.d]??={})[v.target.dataset.k]=v.target.value.trim()}});
-M.addEventListener('change',v=>{if(v.target.id==='dt'){st.f.tur=v.target.value;st.f.gun=$('#dg').value;st.f.yayin=$('#dy').value;ciz()}if(v.target.id==='dg')st.f.gun=v.target.value;if(v.target.id==='kd')git({...st,d:v.target.value},false);if(v.target.id==='fd'){oku();st.f.konu='';ciz()}});
-addEventListener('visibilitychange',yenile);setInterval(yenile,window.YKS_SURE||45000);
-window.YKS={async basla(){const m=location.hash.match(/^#k=([A-Za-z0-9-]+)$/);if(m)history.replaceState(null,'',location.pathname);const k=m?m[1]:A.al('kod');
- if(k)try{return await kodGir(k)}catch(x){if(x?.code!=='28000'&&A.al('son')){try{D=JSON.parse(A.al('son'));if(pzt(D.bugun)===pzt(bugun())){D.bugun=bugun();D.eski=true;return git({v:'prg',g:D.bugun},false)}}catch{}}rol=null;kod=null;if(x?.code==='28000')A.koy('kod',null);return giris(mesaj(x))}
- if(await OTURUM()){rol='hoca';st={v:'liste'};try{await yukle();return git({v:'liste'},false)}catch(x){if(x?.code==='42501'){await CIK();rol=null;return giris(mesaj(x),true)}rol=null;M.innerHTML='<h1>Akdeğirmen YKS</h1><p class="hata">'+mesaj(x)+'</p><button class="ana" onclick="location.reload()">Tekrar dene</button>';return}}giris()},
- async demo(r,k){bz=false;$('#bil').hidden=true;D=null;if(r==='hoca'){rol='hoca';kod=null;st={v:'liste'};await yukle();git({v:'liste'},false)}else await kodGir(k)}};
+</style></head><body><main id="m"><p>Yükleniyor.</p></main><div id="bil" role="status" hidden></div><script src="supabase.js"></script><script>if (!Array.prototype.at) Object.defineProperty(Array.prototype, "at", { value(i) {
+  i = Math.trunc(i) || 0;
+  return this[i < 0 ? this.length + i : i];
+}, configurable: true, writable: true });
+if (!window.structuredClone) window.structuredClone = (x) => x === void 0 ? x : JSON.parse(JSON.stringify(x));
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+  this.moveTo(x + r, y);
+  this.arcTo(x + w, y, x + w, y + h, r);
+  this.arcTo(x + w, y + h, x, y + h, r);
+  this.arcTo(x, y + h, x, y, r);
+  this.arcTo(x, y, x + w, y, r);
+  this.closePath();
+};
+const KONU0 = { "TYT Türkçe": ["Paragraf", "Sözcükte Anlam", "Söz Yorumu, Deyim ve Atasözü", "Cümlede Anlam", "Paragrafta Anlatım Teknikleri", "Paragrafta Düşünceyi Geliştirme Yolları", "Paragrafta Yapı", "Paragrafta Konu ve Ana Düşünce", "Paragrafta Yardımcı Düşünce", "Ses Bilgisi", "Yazım Kuralları", "Noktalama İşaretleri", "Sözcükte Yapı ve Ekler", "İsimler", "Sıfatlar", "Zamirler", "Zarflar", "Edat, Bağlaç, Ünlem", "Fiiller (Kip, Kişi, Yapı)", "Ek Fiil", "Fiilimsiler", "Fiilde Çatı", "Cümlenin Ögeleri", "Cümle Türleri", "Anlatım Bozuklukları"], "TYT Matematik": ["Problemler", "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran - Orantı", "Denklem Çözme", "Sayı Problemleri", "Kesir Problemleri", "Yaş Problemleri", "Hareket Problemleri", "İşçi Problemleri", "Yüzde Problemleri", "Kâr - Zarar Problemleri", "Karışım Problemleri", "Grafik Problemleri", "Rutin Olmayan Problemler", "Kümeler", "Kartezyen Çarpım", "Mantık", "Fonksiyonlar", "Polinomlar", "İkinci Dereceden Denklemler", "Permütasyon", "Kombinasyon", "Binom", "Olasılık", "Veri - İstatistik"], "TYT Geometri": ["Doğruda ve Üçgende Açılar", "Dik Üçgen ve Trigonometrik Bağıntılar", "İkizkenar ve Eşkenar Üçgen", "Açıortay", "Kenarortay", "Üçgende Eşlik ve Benzerlik", "Üçgende Alan", "Açı - Kenar Bağıntıları", "Çokgenler", "Dörtgenler", "Yamuk", "Paralelkenar", "Eşkenar Dörtgen - Deltoid", "Dikdörtgen - Kare", "Çember ve Daire", "Analitik Geometri (Nokta ve Doğru)", "Katı Cisimler"], "TYT Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Basınç", "Sıvıların Kaldırma Kuvveti", "Isı, Sıcaklık ve Genleşme", "Hareket ve Kuvvet", "Dinamik", "İş, Güç ve Enerji", "Elektrostatik", "Elektrik Akımı ve Devreler", "Manyetizma", "Dalgalar", "Optik"], "TYT Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları", "Mol Kavramı", "Kimyasal Tepkimeler ve Hesaplamalar", "Karışımlar", "Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"], "TYT Biyoloji": ["Canlıların Ortak Özellikleri", "Canlıların Temel Bileşenleri", "Hücre ve Organeller", "Hücre Zarından Madde Geçişi", "Canlıların Sınıflandırılması", "Mitoz ve Eşeysiz Üreme", "Mayoz ve Eşeyli Üreme", "Kalıtım", "Ekosistem Ekolojisi", "Güncel Çevre Sorunları"], "TYT Tarih": ["Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "İlk ve Orta Çağlarda Türk Dünyası", "İslam Medeniyetinin Doğuşu", "Türklerin İslamiyet'i Kabulü ve İlk Türk-İslam Devletleri", "Selçuklu Türkiyesi", "Beylikten Devlete Osmanlı", "Dünya Gücü Osmanlı", "Değişim Çağında Avrupa ve Osmanlı", "Uluslararası İlişkilerde Denge Stratejisi (1774-1914)", "XX. Yüzyıl Başlarında Osmanlı ve Dünya", "Millî Mücadele", "Atatürkçülük ve Türk İnkılabı"], "TYT Coğrafya": ["Doğa ve İnsan", "Dünya'nın Şekli ve Hareketleri", "Coğrafi Konum", "Harita Bilgisi", "İklim Bilgisi", "Yerin Şekillenmesi", "Türkiye'nin Yer Şekilleri", "Nüfus ve Yerleşme", "Göç", "Ekonomik Faaliyetler", "Bölgeler", "Uluslararası Ulaşım Hatları", "Doğal Afetler"], "TYT Felsefe": ["Felsefeyi Tanıma", "Bilgi Felsefesi", "Varlık Felsefesi", "Ahlak Felsefesi", "Sanat Felsefesi", "Din Felsefesi", "Siyaset Felsefesi", "Bilim Felsefesi", "Felsefe Tarihi"], "TYT Din Kültürü ve Ahlak Bilgisi": ["Bilgi ve İnanç", "İslam ve İbadet", "Ahlak ve Değerler", "Allah - İnsan İlişkisi", "Hz. Muhammed (s.a.v.)", "Vahiy ve Akıl", "İslam Düşüncesinde Yorumlar", "Din, Kültür ve Medeniyet", "Güncel Dinî Meseleler"], "AYT Matematik": ["Fonksiyonlar (İleri)", "Polinomlar", "İkinci Dereceden Denklem ve Eşitsizlikler", "Parabol", "Permütasyon - Kombinasyon - Olasılık", "Trigonometri", "Üstel ve Logaritmik Fonksiyonlar", "Diziler", "Limit ve Süreklilik", "Türev", "Türevin Uygulamaları", "İntegral", "Belirli İntegral ve Alan", "Karmaşık Sayılar"], "AYT Geometri": ["Üçgenler (Tekrar)", "Çokgenler ve Dörtgenler", "Çember ve Daire", "Analitik Geometri: Nokta ve Doğru", "Dönüşüm Geometrisi", "Çemberin Analitik İncelenmesi", "Katı Cisimler"], "AYT Fizik": ["Vektörler", "Kuvvet, Tork ve Denge", "Kütle Merkezi", "Basit Makineler", "Bağıl Hareket", "Newton'un Hareket Yasaları", "Bir Boyutta Sabit İvmeli Hareket", "Atışlar", "İş, Güç ve Enerji", "İtme ve Çizgisel Momentum", "Elektriksel Kuvvet ve Alan", "Elektriksel Potansiyel", "Düzgün Elektrik Alan ve Sığa", "Manyetizma ve Elektromanyetik İndüksiyon", "Alternatif Akım ve Transformatörler", "Çembersel Hareket", "Dönme ve Açısal Momentum", "Kütle Çekimi ve Kepler Yasaları", "Basit Harmonik Hareket", "Dalga Mekaniği", "Atom Fiziğine Giriş ve Radyoaktivite", "Modern Fizik", "Modern Fiziğin Teknolojideki Uygulamaları"], "AYT Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük", "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız", "Kimyasal Denge", "Asit - Baz Dengesi", "Çözünürlük Dengesi", "Kimya ve Elektrik", "Karbon Kimyasına Giriş", "Organik Bileşikler", "Enerji Kaynakları ve Bilimsel Gelişmeler"], "AYT Biyoloji": ["Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket Sistemi", "Sindirim Sistemi", "Dolaşım ve Bağışıklık Sistemi", "Solunum Sistemi", "Boşaltım Sistemi", "Üreme Sistemi ve Embriyonik Gelişim", "Komünite ve Popülasyon Ekolojisi", "Nükleik Asitler ve Genetik Şifre", "Protein Sentezi", "Biyoteknoloji ve Gen Mühendisliği", "Canlılık ve Enerji (ATP)", "Fotosentez", "Kemosentez", "Hücresel Solunum", "Bitki Biyolojisi", "Canlılar ve Çevre"], "AYT Türk Dili ve Edebiyatı": ["Güzel Sanatlar ve Edebiyat", "Şiir Bilgisi (Nazım Birimi, Ölçü, Uyak)", "Söz Sanatları", "Coşku ve Heyecanı Dile Getiren Metinler", "Olay Çevresinde Oluşan Metinler", "Öğretici Metinler", "İslamiyet Öncesi Türk Edebiyatı", "Geçiş Dönemi Türk Edebiyatı", "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat Edebiyatı", "Servet-i Fünun Edebiyatı", "Fecr-i Âti Edebiyatı", "Millî Edebiyat", "Cumhuriyet Dönemi Türk Edebiyatı", "Edebî Akımlar", "Dünya Edebiyatı"], "AYT Tarih": ["Tarih Bilimi ve İlk Çağ Uygarlıkları", "İlk Türk Devletleri", "İslam Tarihi ve Türk-İslam Devletleri", "Selçuklu ve Beylikler", "Osmanlı Kuruluş ve Yükselme", "Osmanlı Kültür ve Medeniyeti", "Osmanlı Duraklama-Gerileme-Dağılma", "En Uzun Yüzyıl (1800-1922)", "Millî Mücadele", "Atatürk Dönemi İç ve Dış Politika", "II. Dünya Savaşı", "Soğuk Savaş Dönemi", "Yumuşama Dönemi ve Sonrası", "Küreselleşen Dünya", "Türk Dünyası"], "AYT Coğrafya": ["Ekosistemlerin İşleyişi", "Nüfus Politikaları", "Türkiye'de Nüfus ve Yerleşme", "Ekonomik Faaliyetler ve Doğal Kaynaklar", "Türkiye Ekonomisi", "Türkiye'nin İşlevsel Bölgeleri", "Küresel Ticaret", "Bölgeler ve Ülkeler", "Jeopolitik Konum", "Çevre ve Toplum", "Doğal Afetler ve Çevre Sorunları", "Kültür Bölgeleri"], "AYT Felsefe Grubu": ["Felsefe (Tekrar)", "Mantığa Giriş", "Klasik Mantık", "Mantık ve Dil", "Sembolik Mantık", "Psikolojinin Temel Süreçleri", "Öğrenme, Bellek, Düşünme", "Ruh Sağlığının Temelleri", "Sosyolojiye Giriş", "Birey ve Toplum", "Toplumsal Yapı", "Toplumsal Değişme ve Gelişme", "Toplum ve Kültür", "Toplumsal Kurumlar"], "AYT Din Kültürü ve Ahlak Bilgisi": ["Dünya ve Ahiret", "Kur'an'a Göre Hz. Muhammed", "Kur'an'da Bazı Kavramlar", "İnançla İlgili Meseleler", "Yahudilik ve Hristiyanlık", "İslam ve Bilim", "Anadolu'da İslam", "İslam Düşüncesinde Tasavvufi Yorumlar", "Güncel Dinî Meseleler", "Hint ve Çin Dinleri"], "YDT Yabancı Dil": ["Kelime Bilgisi", "Dil Bilgisi", "Cloze Test", "Cümle Tamamlama", "Çeviri (Yabancı Dil - Türkçe)", "Çeviri (Türkçe - Yabancı Dil)", "Okuduğunu Anlama", "Diyalog Tamamlama", "Anlamca En Yakın Cümle", "Paragraf Tamamlama", "Anlam Bütünlüğünü Bozan Cümle"] };
+let KONU = KONU0, KOK = {};
+const ETUT = 40, SORU = { TYT: { "TYT Türkçe": 40, "TYT Tarih": 5, "TYT Coğrafya": 5, "TYT Felsefe": 5, "TYT Din Kültürü ve Ahlak Bilgisi": 5, "TYT Matematik": 30, "TYT Geometri": 10, "TYT Fizik": 7, "TYT Kimya": 7, "TYT Biyoloji": 6 }, "AYT Sayısal": { "AYT Matematik": 30, "AYT Geometri": 10, "AYT Fizik": 14, "AYT Kimya": 13, "AYT Biyoloji": 13 }, "AYT Eşit Ağırlık": { "AYT Matematik": 30, "AYT Geometri": 10, "AYT Türk Dili ve Edebiyatı": 24, "AYT Tarih": 10, "AYT Coğrafya": 6 }, "AYT Sözel": { "AYT Türk Dili ve Edebiyatı": 24, "AYT Tarih": 21, "AYT Coğrafya": 17, "AYT Felsefe Grubu": 12, "AYT Din Kültürü ve Ahlak Bilgisi": 6 }, YDT: { "YDT Yabancı Dil": 80 } };
+const NT = (v) => v.d - v.y / 4, toplamNet = (x) => Object.values(x.sonuc).reduce((a, v) => a + NT(v), 0), nk = (n) => String(Math.round(n * 100) / 100).replace(".", ","), soruAd = (y, b) => [y ? y + " yanlış" : "", b ? b + " boş" : ""].filter(Boolean).join(", ");
+const AGIR = [1, 0.7, 0.5, 0.35, 0.25];
+function oncelik({ denemeler, konular, bugun, gunEk, tarih }) {
+  var _a, _b, _c, _d;
+  const yeni = denemeler.filter((x) => x.gun >= gunEk(bugun, -120) && x.gun <= gunEk(bugun, 1)).sort((a, b) => a.gun < b.gun ? 1 : -1), son = (d, k) => konular.find((x) => x.ders === d && x.konu === k), K = {}, Z = {}, say = {};
+  for (const x of yeni) {
+    const g = x.tur.slice(0, 3), i = (_a = say[g]) != null ? _a : 0;
+    say[g] = i + 1;
+    if (i > 4) continue;
+    for (const [d, v] of Object.entries(x.sonuc)) {
+      const ko = Object.entries(x.konular[d] || {}).filter(([, q]) => q.y + q.b > 0);
+      let sy = 0, sb = 0;
+      for (const [k, q] of ko) {
+        sy += q.y;
+        sb += q.b;
+        const o = (_c = K[_b = d + "|" + k]) != null ? _c : K[_b] = { ders: d, konu: k, puan: 0, l: [] };
+        o.puan += AGIR[i] * (1.25 * q.y + q.b);
+        o.l.push({ gun: x.gun, i, ...q });
+      }
+      const z = (_d = Z[d]) != null ? _d : Z[d] = { ders: d, puan: 0, secili: 0, l: [] };
+      if (ko.length) z.secili++;
+      const ky = Math.max(0, v.y - sy), kb = Math.max(0, v.b - sb);
+      if (!ko.length) z.puan += AGIR[i] * (1.25 * ky + kb);
+      z.l.push({ gun: x.gun, i, y: v.y, b: v.b, secili: !!ko.length });
+    }
+  }
+  const L = Object.values(K);
+  for (const o of L) {
+    const s = son(o.ders, o.konu);
+    o.son = s == null ? void 0 : s.son;
+    if (s && s.son > o.l[0].gun) o.puan *= 0.5;
+    o.net = 1.25 * o.l[0].y + o.l[0].b;
+  }
+  L.sort((a, b) => b.puan - a.puan || a.konu.localeCompare(b.konu, "tr"));
+  for (const o of L) {
+    const z = Z[o.ders], m = [], q = o.l[0];
+    if (o.l.length > 1) m.push(["Denemelerde tekrar ediyor", o.l.length === z.secili ? `Son ${z.secili} denemenin hepsinde bu konuda yanlışın veya boşun var.` : `Son ${z.secili} denemeden ${o.l.length} tanesinde bu konuda yanlışın veya boşun var.`]);
+    m.push([(q.i ? "Önceki bir denemede " : "Son denemede ") + (q.y + q.b) + " soru kaçtı", tarih(q.gun) + " denemesi: " + soruAd(q.y, q.b) + "."]);
+    const zz = z.l.find((x) => x.gun === q.gun);
+    if (L.find((x) => x.ders === o.ders) === o && zz && zz.y + zz.b > q.y + q.b) m.push(["Bu derste en öne çıkan eksik", `O denemede ${o.ders} dersinde kaçan ${zz.y + zz.b} sorudan ${q.y + q.b} tanesi bu konudan.`]);
+    if (!o.son) m.push(["Programda daha önce yapılmadı", "Bu konu, buradaki programında henüz işaretlenmedi."]);
+    else if (o.son <= gunEk(bugun, -14)) m.push(["Uzun süredir çalışılmadı", "Programında en son yapıldığı gün: " + tarih(o.son) + "."]);
+    o.neden = { m: m.slice(0, 4), y: q.y, b: q.b, net: o.net };
+  }
+  return { L, Z: Object.values(Z).filter((z) => z.puan > 0).sort((a, b) => b.puan - a.puan), turler: [...new Set(yeni.map((x) => x.tur))] };
+}
+function programOner(g) {
+  const { etut, mevcut, hafta, bugun, gunEk, tarih, konular, gunluk = [] } = g, o0 = oncelik(g), { Z, turler } = o0, her = (d, k) => {
+    var _a;
+    const q = (_a = KOK[d + "|" + k]) != null ? _a : k;
+    return q === "Paragraf" && gunluk.includes("Paragraf") || q === "Problemler" && gunluk.includes("Problem");
+  }, L = o0.L.filter((o) => {
+    var _a;
+    return ((_a = KONU[o.ders]) == null ? void 0 : _a.includes(o.konu)) && (!her(o.ders, o.konu) || o.l[0].y + o.l[0].b > 4);
+  }), kul = {}, ders = {}, cik = [];
+  const nk0 = (d, k) => d + "|" + k;
+  for (const c of mevcut) kul[nk0(c.ders, c.konu)] = (kul[nk0(c.ders, c.konu)] || 0) + 1;
+  const eksik = new Set(L.map((o) => nk0(o.ders, o.konu))), ay = turler.find((t) => t !== "TYT"), liste = Object.keys({ ...SORU.TYT, ...ay ? SORU[ay] : {} }), kn = (d, k) => konular.find((x) => x.ders === d && x.konu === k);
+  const sirada = (d) => {
+    const a = (KONU[d] || []).filter((k) => !kul[nk0(d, k)] && !her(d, k));
+    const y = a.find((k) => !kn(d, k) && !eksik.has(nk0(d, k)));
+    if (y) return { konu: y, yeni: true };
+    const e = a.filter((k) => kn(d, k)).sort((p, q) => kn(d, p).son < kn(d, q).son ? -1 : 1)[0];
+    return e ? { konu: e, son: kn(d, e).son } : null;
+  };
+  const sayisal = (d) => /Matematik|Geometri|Fizik|Kimya/.test(d);
+  for (let i = 0; i < 7; i++) {
+    const gun = gunEk(hafta, i);
+    if (gun < bugun) continue;
+    const var_ = mevcut.filter((c) => c.gun === gun), bg = new Set(var_.map((c) => c.ders));
+    let bos = etut[i] - var_.reduce((a, c) => a + Math.max(1, Math.round(c.dk / ETUT)), 0);
+    while (bos-- > 0) {
+      let en = null;
+      const bak = (tekrar) => {
+        for (const o of L) {
+          const n = kul[nk0(o.ders, o.konu)] || 0;
+          if (n > 1 || !tekrar && bg.has(o.ders) || bg.has(nk0(o.ders, o.konu))) continue;
+          const p = o.puan / (1 + 2 * n);
+          if (p >= 0.3 && (!en || p > en.p)) en = { p, ders: o.ders, konu: o.konu, neden: o.neden, soru: sayisal(o.ders) ? 20 : 30 };
+        }
+        for (const z of Z) {
+          if (!tekrar && bg.has(z.ders)) continue;
+          const p = Math.min(z.puan, 6) / 3 / (1 + (ders[z.ders] || 0));
+          if (p >= 0.3 && (!en || p > en.p)) {
+            const s = sirada(z.ders);
+            if (s) {
+              const q = z.l.find((x) => !x.secili);
+              en = { p, ders: z.ders, konu: s.konu, soru: s.yeni ? null : sayisal(z.ders) ? 20 : 30, neden: { m: [["Bu derste kaçan soru var", tarih(q.gun) + " denemesi: " + soruAd(q.y, q.b) + ". Konusu seçilmediği için sıradaki konu önerildi."]] } };
+            }
+          }
+        }
+      };
+      bak(false);
+      if (!en) {
+        const u = liste.filter((d) => !bg.has(d)).map((d) => ({ d, n: ders[d] || 0, s: sirada(d) })).filter((x) => x.s).sort((a2, b) => {
+          var _a, _b;
+          return a2.n - b.n || (SORU.TYT[b.d] || ((_a = SORU[ay]) == null ? void 0 : _a[b.d]) || 0) - (SORU.TYT[a2.d] || ((_b = SORU[ay]) == null ? void 0 : _b[a2.d]) || 0);
+        })[0];
+        if (u) en = { ders: u.d, konu: u.s.konu, soru: u.s.yeni ? null : sayisal(u.d) ? 20 : 30, neden: { m: [u.s.yeni ? ["Sıradaki konu", "Bu konu, buradaki programında daha önce yapılmadı."] : ["Tekrar zamanı", "Programında en son yapıldığı gün: " + tarih(u.s.son) + "."]] } };
+      }
+      if (!en) bak(true);
+      if (!en) break;
+      const a = nk0(en.ders, en.konu);
+      kul[a] = (kul[a] || 0) + 1;
+      ders[en.ders] = (ders[en.ders] || 0) + 1;
+      bg.add(en.ders);
+      bg.add(a);
+      cik.push({ gun, ders: en.ders, konu: en.konu, dk: ETUT, soru: en.soru, neden: en.neden });
+    }
+  }
+  return cik;
+}
+const SB = supabase.createClient(window.YKS_URL || "https://fvujwvmrksokcogamcjq.supabase.co", "sb_publishable_a_4fCV5uJMQCKPPM2LAs4A_lpNJnzfx", { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "yks-oturum" } });
+const RPC = async (n, p) => {
+  const r = await SB.rpc(n, p);
+  if (r.error) throw r.error;
+  return r.data;
+}, GIR = async (p, s) => {
+  const r = await SB.auth.signInWithPassword({ email: p, password: s });
+  if (r.error) throw { code: r.error.status === 400 ? "giris" : "" };
+}, CIK = () => SB.auth.signOut({ scope: "local" }).catch(() => {
+}), OTURUM = async () => !!(await SB.auth.getSession()).data.session;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {
+});
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s), M = $("#m"), e = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const A = { al: (k) => {
+    try {
+      return localStorage.getItem("yks-" + k);
+    } catch {
+      return null;
+    }
+  }, koy: (k, v) => {
+    try {
+      v == null ? localStorage.removeItem("yks-" + k) : localStorage.setItem("yks-" + k, v);
+    } catch {
+    }
+  } };
+  const gt = (s) => /* @__PURE__ */ new Date(s + "T12:00:00Z"), gs = (d) => d.toISOString().slice(0, 10), ek = (s, n) => {
+    const d = gt(s);
+    d.setUTCDate(d.getUTCDate() + n);
+    return gs(d);
+  }, pzt = (s) => ek(s, -((gt(s).getUTCDay() + 6) % 7));
+  const GK = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"], GU = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"], AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const gi = (s) => (gt(s).getUTCDay() + 6) % 7, tr = (s) => gt(s).getUTCDate() + " " + AY[gt(s).getUTCMonth()], ha = (h) => {
+    const b = gt(h), s = gt(ek(h, 6));
+    return b.getUTCMonth() === s.getUTCMonth() ? b.getUTCDate() + " – " + tr(ek(h, 6)) : tr(h) + " – " + tr(ek(h, 6));
+  };
+  const sa = (d) => d < 60 ? d + " dk" : Math.floor(d / 60) + " sa" + (d % 60 ? " " + d % 60 + " dk" : ""), ay = (c) => (c.konu ? e(c.konu) + ", " : "") + c.dk + " dk" + (c.soru ? ", " + c.soru + " soru" : ""), say = (l) => l.filter((x) => x.yapildi).length, kg = (k) => k.slice(0, 5) + "-" + k.slice(5);
+  let rol = null, kod = null, D = null, st = { v: "liste" }, bz = false, zn, hafta0 = "";
+  const bugun = () => gs(new Date(Date.now() - 36e5));
+  const mesaj = (x) => (x == null ? void 0 : x.code) === "28000" ? "Bu kod geçerli değil. Hocanızdan yeni kod isteyin." : (x == null ? void 0 : x.code) === "42501" ? "Bu hesabın hoca yetkisi yok." : (x == null ? void 0 : x.code) === "54000" ? "Bir güne en çok 5 program dışı çalışma yazılabilir." : (x == null ? void 0 : x.code) === "P0002" ? "Bu çalışma programdan kaldırılmış." : (x == null ? void 0 : x.code) && /^2[23]/.test(x.code) ? "Yazılan bilgi uygun değil." : "İnternet bağlantısı kurulamadı. Tekrar deneyin.";
+  function bil(t, geri2) {
+    clearTimeout(zn);
+    const b = $("#bil");
+    b.innerHTML = "<span>" + e(t) + "</span>" + (geri2 ? "<button>Geri al</button>" : "");
+    b.hidden = false;
+    if (geri2) b.querySelector("button").onclick = () => {
+      b.hidden = true;
+      geri2();
+    };
+    zn = setTimeout(() => b.hidden = true, geri2 ? 8e3 : 4e3);
+  }
+  const sor = (t, b = "Evet") => new Promise((r) => {
+    const d = document.createElement("dialog");
+    d.innerHTML = "<p>" + e(t) + '</p><div class="iki"><button value="">Vazgeç</button><button class="ev">' + e(b) + "</button></div>";
+    d.onclick = (v) => {
+      const x = v.target.closest("button");
+      if (x) d.close(x.className);
+    };
+    d.onclose = () => {
+      d.remove();
+      r(d.returnValue === "ev");
+    };
+    document.body.append(d);
+    d.showModal();
+  });
+  async function is(f) {
+    if (bz) return false;
+    bz = true;
+    try {
+      await f();
+      return true;
+    } catch (x) {
+      if ((x == null ? void 0 : x.code) === "28000" && rol === "talebe") {
+        cikis(mesaj(x));
+        return false;
+      }
+      bil(mesaj(x));
+      return false;
+    } finally {
+      bz = false;
+    }
+  }
+  async function yukle() {
+    if (rol === "talebe") {
+      D = await RPC("yr_programim", { p_kod: kod });
+      A.koy("son", JSON.stringify(D));
+    } else {
+      const b = bugun(), h = st.h || pzt(b), a = [ek(h, -7), pzt(b), ek(b, -1)].sort()[0], s = [ek(h, 13), ek(pzt(b), 13)].sort()[1];
+      D = await RPC("yr_oku", { p_bas: a < ek(s, -62) ? ek(h, -7) : a, p_son: s });
+      D.bas = a < ek(s, -62) ? ek(h, -7) : a;
+      D.son = s;
+    }
+  }
+  async function yenile() {
+    if (!rol || bz || !D || ["form", "talebe", "karne", "etut", "gun", "dform", "oner", "tkon", "tden", "kduz", "dis"].includes(st.v) || document.hidden) return;
+    try {
+      const s = await RPC("yr_surum", {});
+      if (s === D.surum && D.bugun === bugun() && !D.eski && (rol === "talebe" || D.bas <= ek(st.h || pzt(D.bugun), -7) && D.son >= ek(st.h || pzt(D.bugun), 6))) return;
+      await yukle();
+      ciz();
+    } catch (x) {
+      if ((x == null ? void 0 : x.code) === "28000" && rol === "talebe") cikis(mesaj(x));
+    }
+  }
+  function git(n, yeni = true) {
+    $("#bil").hidden = true;
+    st = { ...n };
+    yeni ? history.pushState(st, "") : history.replaceState(st, "");
+    scrollTo(0, 0);
+    ciz();
+  }
+  addEventListener("popstate", (v) => {
+    if (rol && v.state) {
+      if (st.v === "tkon" && st.kir) konuKay(false);
+      st = v.state;
+      ciz();
+      yenile();
+    }
+  });
+  const T = () => D.talebeler.find((t) => t.id === st.t), isl = (t, f) => D.calismalar.filter((c) => c.talebe === t && !c.disi && f(c)), dis = (t, f) => D.calismalar.filter((c) => c.talebe === t && c.disi && f(c)), nt = (c) => c.nott ? `<span class="nt">${e(c.nott)}</span>` : "";
+  const serit = (h, g, l, sn) => '<div class="gn">' + GK.map((a, i) => {
+    const d = ek(h, i), x = l.filter((c) => c.gun === d);
+    return `<button data-g="${d}" class="${d === g ? "on" : ""}" aria-pressed="${d === g}" aria-label="${GU[i]}, ${x.length} çalışma${sn ? ", " + say(x) + " yapıldı" : ""}">${a}<span>${sn && x.length ? say(x) + "/" + x.length : x.length}</span></button>`;
+  }).join("") + "</div>";
+  const isler = () => {
+    const b = D.bugun, o = [];
+    for (const t of D.talebeler.filter((t2) => t2.aktif)) {
+      const d = isl(t.id, (c) => c.gun === ek(b, -1)), n = d.length - say(d);
+      if (n) o.push({ t: t.id, g: ek(b, -1), a: t.ad, y: "Dün " + n + " çalışması işaretlenmedi" });
+      if (!isl(t.id, (c) => c.gun === b).length) o.push({ t: t.id, g: b, a: t.ad, y: "Bugün için program yazılmadı" });
+    }
+    return o;
+  };
+  const DL = () => D.denemeler.filter((x) => x.talebe === st.t), KL = () => D.konular.filter((x) => x.talebe === st.t), TD = () => (D.denemeler || []).find((x) => x.id === st.i), onc = () => oncelik({ denemeler: DL(), konular: KL(), bugun: D.bugun, gunEk: ek, tarih: tr });
+  const kalanlar = (t) => {
+    const h = pzt(D.bugun), v = isl(t, (c) => c.gun >= h && c.gun < ek(h, 7)), g = /* @__PURE__ */ new Set();
+    return isl(t, (c) => c.gun >= ek(h, -7) && c.gun < h && !c.yapildi).filter((c) => {
+      const a = c.ders + "|" + c.konu;
+      if (g.has(a) || v.some((q) => q.ders === c.ders && q.konu === c.konu)) return false;
+      g.add(a);
+      return true;
+    });
+  };
+  const GO = (g, m, h) => g.l.map((x) => {
+    let t = 0, y = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = ek(h, i), v = m.some((q) => q.gun === d && q.ad === x.a);
+      if (d > D.bugun) break;
+      if (v || g.g[i] && d >= x.b) {
+        t++;
+        if (v) y++;
+      }
+    }
+    return { ...x, t, y };
+  });
+  const kals = (x, a) => {
+    const v = x.sonuc[a], k = Object.values(x.konular[a] || {});
+    return Math.max(0, v.y - k.reduce((t, q) => t + q.y, 0)) + Math.max(0, v.b - k.reduce((t, q) => t + q.b, 0));
+  }, kalan = (x) => Object.keys(x.sonuc).reduce((t, a) => t + kals(x, a), 0);
+  const konuOzet = (x) => {
+    const l = Object.entries(x.konular).flatMap(([a, k]) => Object.entries(k).filter(([, q]) => q.y + q.b).map(([b, q]) => [a, b, q]));
+    return "<h2>Talebenin seçtiği konular</h2>" + (l.length ? l.map(([a, b, q]) => `<div class="ks"><span>${e(b)}<small>${e(a)}</small></span><i>${soruAd(q.y, q.b)}</i></div>`).join("") : '<p class="mut">Henüz seçmedi.</p>');
+  };
+  const dk0 = (x) => Object.keys(x.sonuc).sort().join(), tam = (x) => Object.keys(x.sonuc).length === Object.keys(SORU[x.tur]).length;
+  const cizgi = (l) => {
+    if (l.length < 2) return "";
+    const n = l.map(toplamNet), a = Math.min(...n), b = Math.max(...n), x = (i) => 24 + i * (472 / (l.length - 1)), y = (v) => b === a ? 60 : 84 - (v - a) / (b - a) * 50;
+    return `<svg viewBox="0 0 520 112" class="czg" role="img" aria-label="Net gelişimi: ${n.map(nk).join(", ")}"><polyline points="${n.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>${n.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="6"/><text x="${x(i)}" y="${y(v) - 14}" text-anchor="${i ? i === l.length - 1 ? "end" : "middle" : "start"}">${nk(v)}</text>`).join("")}</svg>`;
+  };
+  const nedenAc = (c) => {
+    const w = document.createElement("dialog"), n = c.neden;
+    w.className = "nd";
+    w.innerHTML = `<h1>Neden ${e(c.konu || c.ders)}?</h1><p class="mut">${e(c.ders)}, ${c.dk} dk${c.soru ? ", " + c.soru + " soru" : ""}</p>${n.m.map((x, i) => `<div class="sb"><i>${i + 1}</i><div><b>${e(x[0])}</b><span>${e(x[1])}</span></div></div>`).join("")}${n.net ? `<div class="kz"><b>${nk(n.net)} nete kadar kazandırabilir</b><span>${[n.y ? n.y + " yanlış doğru olursa " + nk(n.y * 1.25) : "", n.b ? n.b + " boş doğru olursa " + n.b : ""].filter(Boolean).join(", ")} net eder. En iyi ihtimaldir.</span></div>` : ""}<button class="ana">Kapat</button>`;
+    w.onclick = (v) => {
+      if (v.target === w || v.target.closest("button")) w.close();
+    };
+    w.onclose = () => w.remove();
+    document.body.append(w);
+    w.showModal();
+  };
+  const nets = () => {
+    let t = 0, v = 0;
+    for (const r of M.querySelectorAll(".dr[data-d]")) {
+      const [a, b] = [...r.querySelectorAll("input")].map((i) => i.value.trim()), n = a === "" && b === "" ? null : +(a || 0) - +(b || 0) / 4;
+      r.querySelector("u").textContent = n == null || isNaN(n) ? "" : nk(n).replace("-", "−");
+      if (n != null && !isNaN(n)) {
+        t += n;
+        v = 1;
+      }
+    }
+    $("#tn").textContent = v ? nk(t).replace("-", "−") : "";
+  };
+  async function konuKay(bit) {
+    const x = TD(), i = st.i;
+    st.kir = false;
+    return is(() => rol === "hoca" ? RPC("yr_hoca_konu", { p_id: i, p_konular: x.konular, p_bitti: bit }) : RPC("yr_deneme_konu", { p_kod: kod, p_id: i, p_konular: x.konular, p_bitti: bit }));
+  }
+  let KD = null, DG = {};
+  const sade = (x) => x.toLocaleLowerCase("tr").replace(/[ıİ]/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const kList = (d) => {
+    const r = (D.konuAyar || []).filter((x) => x.ders === d);
+    return (KONU0[d] || []).map((k) => r.find((x) => x.kok === k) || { ders: d, kok: k, ad: k, diger: [], gizli: false }).concat(r.filter((x) => !x.kok));
+  };
+  function konuKur() {
+    if (KD === D) return;
+    KD = D;
+    KONU = {};
+    DG = {};
+    KOK = {};
+    for (const d of Object.keys(KONU0)) {
+      const l = kList(d);
+      KONU[d] = l.filter((x) => !x.gizli).map((x) => x.ad);
+      for (const x of l) {
+        DG[d + "|" + x.ad] = x.diger;
+        KOK[d + "|" + x.ad] = x.kok;
+      }
+    }
+  }
+  function suz() {
+    const i = $("#ka");
+    if (!i) return;
+    const q = sade(i.value.trim());
+    let n = 0;
+    for (const r of M.querySelectorAll(".kr[data-ar]")) {
+      r.hidden = !!q && !r.dataset.ar.includes(q);
+      if (!r.hidden) n++;
+    }
+    for (const h of M.querySelectorAll("h2")) h.hidden = !!q;
+    $("#ky").hidden = n > 0;
+  }
+  const G = {
+    liste() {
+      const b = D.bugun, h = pzt(b), ak = D.talebeler.filter((t) => t.aktif), ar = D.talebeler.filter((t) => !t.aktif), j = isler();
+      return `<div class="ust"><h1>Talebeler</h1><button class="duz" data-a="cik">Çıkış</button></div><p class="mut">${tr(b)} ${GU[gi(b)]}</p>` + (j.length ? `<button class="is" data-a="is" aria-expanded="${!!st.is}"><span>Bugün bakılacak ${j.length} iş var</span><span>${st.is ? "Kapat" : "Gör"}</span></button>` + (st.is ? j.map((x) => `<button class="kart" data-a="ac" data-t="${x.t}" data-d="${x.g}"><div><b>${e(x.a)}</b><span>${x.y}</span></div></button>`).join("") + "<h2>Bütün talebeler</h2>" : "") : "") + (ak.length ? ak.map((t) => {
+        const g = isl(t.id, (c) => c.gun === b), w = isl(t.id, (c) => c.gun >= h && c.gun <= b);
+        return `<button class="kart" data-a="ac" data-t="${t.id}" data-d="${b}"><div><b>${e(t.ad)}</b><span>${g.length ? "Bugün " + g.length + " çalışmadan " + say(g) + " tanesi yapıldı" : "Bugün program yok"}</span></div><i>${w.length ? "%" + Math.round(say(w) / w.length * 100) : ""}</i></button>`;
+      }).join("") + '<p class="mut">Yüzde, bu hafta bugüne kadar yapılanı gösterir.</p>' : "<p>Henüz talebe yok. Aşağıdan ekleyin.</p>") + (ar.length ? `<button class="duz" data-a="ars">Arşiv (${ar.length})</button>` + (st.ar ? ar.map((t) => `<div class="kart"><div><b>${e(t.ad)}</b><span>Kayıtları duruyor</span></div><button data-a="arsal" data-t="${t.id}">Geri al</button></div>`).join("") : "") : "") + '<p style="margin-top:14px"><button class="duz" data-a="klis">Konu listesini düzenle</button></p><p><button class="duz" data-a="yedek">Yedek indir</button></p><div class="alt"><button class="ana" data-a="yeni">Talebe ekle</button></div>';
+    },
+    klis() {
+      const d = st.d, l = kList(d), a = l.filter((x) => !x.gizli), z = l.filter((x) => x.gizli);
+      return `<div class="ust"><h1>Konu listesi</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">Bütün talebeler için ortaktır.</p><label for="kd">Ders</label><select id="kd">${Object.keys(KONU0).map((x) => `<option ${x === d ? "selected" : ""}>${e(x)}</option>`).join("")}</select><h2>${a.length} konu</h2>${a.map((x) => `<button class="kart" data-a="kduz" data-c="${e(x.ad)}"><div><b>${e(x.ad)}</b>${x.diger.length ? `<span>Diğer adı: ${e(x.diger.join(", "))}</span>` : ""}</div><i style="color:var(--blue)">Düzelt</i></button>`).join("")}${z.length ? `<h2>Kaldırılanlar</h2>${z.map((x) => `<div class="kart"><div><b>${e(x.ad)}</b></div><button data-a="kgeri" data-c="${e(x.ad)}">Geri getir</button></div>`).join("")}` : ""}<div class="alt"><button class="ana" data-a="kyeni">Konu ekle</button></div>`;
+    },
+    kduz() {
+      const x = st.x;
+      return `<div class="ust"><h1>${st.eski ? "Konuyu düzelt" : "Konu ekle"}</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(st.d)}</p><label for="k1">Konunun adı</label><input id="k1" maxlength="90" autocomplete="off" value="${e(x.ad)}"><label for="k2">Yayınlardaki diğer adları (boş kalabilir)</label><input id="k2" maxlength="380" autocomplete="off" placeholder="Örneğin Üslü İfadeler, Üs Alma" value="${e(x.diger.join(", "))}"><p class="mut">Virgülle ayırın. Talebe hangisini ararsa arasın aynı konuyu bulur.</p><p class="hata" id="fh" role="alert"></p>${st.eski ? '<button class="kir" data-a="kgiz">Listeden kaldır</button>' : ""}<div class="alt"><button class="ana" data-a="kkay">${st.eski ? "Kaydet" : "Ekle"}</button></div>`;
+    },
+    prog() {
+      const t = T(), l = isl(t.id, (c) => c.gun >= st.h && c.gun <= ek(st.h, 6)), g = l.filter((c) => c.gun === st.g), ds = dis(t.id, (c) => c.gun === st.g), gl = st.g <= D.bugun && t.gunluk.g[gi(st.g)] ? t.gunluk.l.filter((x) => x.b <= st.g) : [], kl = st.h === pzt(D.bugun) ? kalanlar(t.id) : [];
+      return `<div class="ust"><button class="duz" data-a="geri">Geri</button></div><h1>${e(t.ad)}</h1><div class="hf"><button data-a="hf" data-n="-7" aria-label="Önceki hafta">‹</button>${ha(st.h)}<button data-a="hf" data-n="7" aria-label="Sonraki hafta">›</button></div>${serit(st.h, st.g, l, st.h <= D.bugun)}<h2>${GU[gi(st.g)]}, ${g.length ? g.length + " çalışma" : "program yok"}</h2>` + g.map((c) => `<button class="kart" data-a="duz" data-i="${c.id}"><div><b>${e(c.ders)}</b><span>${ay(c)}</span>${nt(c)}</div><i class="${c.yapildi ? "y" : c.gun < D.bugun ? "n" : ""}">${c.yapildi ? "Yapıldı" : c.gun < D.bugun ? "Yapılmadı" : ""}</i></button>`).join("") + (g.length ? '<p class="mut">Düzeltmek veya işaretlemek için çalışmaya dokunun.</p>' : "") + (ds.length ? "<h2>Program dışı</h2>" + ds.map((c) => `<div class="kart"><div><b>${e(c.ders)}</b><span>${ay(c)}</span></div><i>Talebe ekledi</i></div>`).join("") : "") + (gl.length ? "<h2>Her günkü çalışma</h2>" + gl.map((x) => {
+        const y = D.gunlukler.some((q) => q.talebe === t.id && q.gun === st.g && q.ad === x.a);
+        return `<div class="gs ${y ? "y" : ""}"><b>${e(x.a)}<small>${x.n} ${x.br}</small></b><button class="isa" data-a="hgis" data-c="${e(x.a)}" aria-pressed="${y}">${y ? "Yapıldı" : "İşaretle"}</button></div>`;
+      }).join("") : "") + (kl.length ? `<button style="width:100%;margin-top:8px" data-a="kalan">Geçen haftadan kalan ${kl.length} çalışmayı al</button>` : "") + (!l.length && st.h >= pzt(D.bugun) && isl(t.id, (c) => c.gun >= ek(st.h, -7) && c.gun < st.h).length ? '<button style="width:100%;margin-top:8px" data-a="kopya">Geçen haftayı kopyala</button>' : "") + '<div class="iki dort"><button data-a="den">Denemeler</button><button data-a="kon">Konu takibi</button><button data-a="etut">Etüt düzeni</button><button data-a="gun">Her günkü çalışma</button><button data-a="bilgi">Kod ve bilgiler</button><button data-a="karne" ' + (l.some((c) => c.gun <= D.bugun) ? "" : "disabled") + '>Veli karnesi</button></div><div class="alt"><div class="ikia"><button data-a="ekle">Çalışma ekle</button><button class="ana" data-a="oner" ' + (ek(st.h, 6) < D.bugun ? "disabled" : "") + ">Program öner</button></div></div>";
+    },
+    form() {
+      const f = st.f, k = KONU[f.ders] || [];
+      const gl = [];
+      for (let i = 0; i < 14; i++) gl.push(ek(st.h, i));
+      if (!gl.includes(f.gun)) gl.unshift(f.gun);
+      const dk = [20, 30, 40, 60];
+      if (!dk.includes(f.dk)) dk.push(f.dk);
+      return `<div class="ust"><h1>${st.i ? "Çalışmayı düzelt" : GU[gi(f.gun)]}</h1><button class="duz" data-a="geri">Vazgeç</button></div>` + (st.i && f.g0 <= D.bugun ? `<button class="hi ${f.yap ? "y" : ""}" data-a="his">${f.yap ? "Yapıldı. Yapılmadı olarak değiştir" : "Yapıldı olarak işaretle"}</button>` : "") + (st.i ? `<label for="fg">Gün</label><select id="fg">${gl.map((d) => `<option value="${d}" ${d === f.gun ? "selected" : ""}>${tr(d)} ${GU[gi(d)]}</option>`).join("")}</select>` : `<p class="mut">${tr(f.gun)}</p>`) + `<label for="fd">Ders</label><select id="fd"><option value="">Ders seçin</option>${Object.keys(KONU).concat(f.ders && !KONU[f.ders] ? [f.ders] : []).map((d) => `<option ${d === f.ders ? "selected" : ""}>${e(d)}</option>`).join("")}</select><label for="fk">Konu (boş kalabilir)</label><select id="fk" ${f.ders ? "" : "disabled"}><option value="">Konu seçin</option>${k.concat(f.konu && !k.includes(f.konu) ? [f.konu] : []).map((x) => `<option ${x === f.konu ? "selected" : ""}>${e(x)}</option>`).join("")}</select>
+ <label>Süre (dakika)</label><div class="dk">${dk.map((n) => `<button data-a="dk" data-n="${n}" class="${n === f.dk ? "on" : ""}" aria-pressed="${n === f.dk}">${n}</button>`).join("")}</div><label for="fs">Soru sayısı (boş kalabilir)</label><input id="fs" inputmode="numeric" maxlength="3" placeholder="Örneğin 20" value="${e(f.soru || "")}"><label for="fn">Kitap, sayfa veya not (boş kalabilir)</label><input id="fn" maxlength="120" autocomplete="off" placeholder="Örneğin mavi kitap, sayfa 40-45" value="${e(f.nott || "")}"><p class="hata" id="fh" role="alert"></p>${st.i ? '<button class="kir" data-a="sil">Programdan kaldır</button>' : ""}<div class="alt"><button class="ana" data-a="kay">${st.i ? "Kaydet" : "Ekle"}</button></div>`;
+    },
+    talebe() {
+      const t = st.t && T();
+      return `<div class="ust"><h1>${t ? "Kod ve bilgiler" : "Talebe ekle"}</h1><button class="duz" data-a="geri">Geri</button></div><label for="ta">Adı soyadı</label><input id="ta" maxlength="60" autocomplete="off" value="${e(t ? t.ad : "")}"><p class="hata" id="fh" role="alert"></p>` + (t ? `<button class="ana" data-a="tkay">İsmi kaydet</button><h2>Giriş kodu</h2><div class="kod">${kg(t.kod)}</div><p class="mut">Talebe bu kodu telefonuna bir kez yazar, sonra hep açık kalır. Kodu yalnız kendisine verin.</p><div class="iki"><button data-a="gon">Kodu gönder</button><button data-a="ykod">Kodu yenile</button></div><button class="kir" data-a="ars1">Arşive kaldır</button>` : '<div class="alt"><button class="ana" data-a="tkay">Ekle</button></div>');
+    },
+    etut() {
+      const t = st.e.reduce((a, b) => a + b, 0);
+      return `<div class="ust"><h1>Haftalık etüt düzeni</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, bir etüt ${ETUT} dakika. Yalnız YKS için ayrılan etütleri yazın.</p>` + GU.map((g, i) => `<div class="kr"><div><b>${g}</b><span>${st.e[i] ? sa(st.e[i] * ETUT) : "Etüt yok"}</span></div><button data-a="es" data-i="${i}" data-n="-1" aria-label="${g} azalt" ${st.e[i] ? "" : "disabled"}>−</button><em>${st.e[i]}</em><button data-a="es" data-i="${i}" data-n="1" aria-label="${g} artır" ${st.e[i] < 8 ? "" : "disabled"}>+</button></div>`).join("") + `<div class="ust"><b>Hafta toplamı</b><b>${t} etüt, ${sa(t * ETUT)}</b></div><div class="alt"><button class="ana" data-a="ekay">Kaydet</button></div>`;
+    },
+    gun() {
+      const o = st.l, g = T().gunluk, w = GO(g, D.gunlukler.filter((x) => x.talebe === st.t), pzt(D.bugun));
+      return `<div class="ust"><h1>Her günkü çalışma</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}. Etütten ayrıdır, seçtiğiniz günlerde kendiliğinden gelir.</p><h2>Hangi günler</h2><div class="gn">${GK.map((a, i) => `<button data-a="gg" data-i="${i}" class="${st.dg[i] ? "on" : ""}" aria-pressed="${!!st.dg[i]}" aria-label="${GU[i]}">${a}<span>${st.dg[i] ? "Var" : "Yok"}</span></button>`).join("")}</div><h2>Ne kadar</h2>${o.map((x, i) => `<div class="kr"><div><b>${e(x.a)}</b><span>${x.n ? x.n + " " + x.br : "Kapalı"}</span></div><button data-a="gs" data-i="${i}" data-n="-1" aria-label="${e(x.a)} azalt" ${x.n ? "" : "disabled"}>−</button><em>${x.n}</em><button data-a="gs" data-i="${i}" data-n="1" aria-label="${e(x.a)} artır">+</button></div>`).join("")}${st.y ? `<label for="ga">Adı</label><input id="ga" maxlength="30" autocomplete="off" placeholder="Örneğin Kelime"><label for="gb">Neyle sayılsın</label><select id="gb"><option>soru</option><option>dakika</option><option>sayfa</option></select><button style="width:100%;margin-top:10px" data-a="gek">Listeye ekle</button>` : '<button style="width:100%;margin-top:4px" data-a="gy">Başka ekle</button>'}<p class="hata" id="fh" role="alert"></p>${w.length ? "<h2>Bu hafta</h2>" + w.map((x) => `<div class="ks"><span>${e(x.a)}, ${x.n} ${x.br}</span><i class="${x.t && x.y === x.t ? "y" : ""}">${x.t} günden ${x.y} gün</i></div>`).join("") : ""}<div class="alt"><button class="ana" data-a="gkay">Kaydet</button></div>`;
+    },
+    tnet() {
+      const l = D.denemeler, tr0 = [...new Set(l.map((x) => x.tur))];
+      return `<div class="ust"><h1>Denemelerim</h1><button class="duz" data-a="geri">Geri</button></div>` + tr0.map((tu) => {
+        const x = l.filter((q) => q.tur === tu);
+        return `<h2>${tu}</h2>` + cizgi(x.filter(tam).slice(0, 8).reverse()) + x.slice(0, 8).map((q) => `<div class="ks"><span>${tr(q.gun)}${q.yayin ? ", " + e(q.yayin) : ""}${tam(q) ? "" : ", " + Object.keys(q.sonuc).length + " ders"}</span><i class="y">${nk(toplamNet(q)).replace("-", "−")} net</i></div>`).join("");
+      }).join("");
+    },
+    den() {
+      const l = DL().slice().reverse(), o = onc().L.slice(0, 5), tr0 = [...new Set(l.map((x) => x.tur))];
+      return `<div class="ust"><h1>Denemeler</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">${e(T().ad)}</p>` + (l.length ? tr0.map((tu) => {
+        const x = l.filter((q) => q.tur === tu);
+        return `<h2>${tu}</h2>` + cizgi(x.filter(tam).slice(0, 8).reverse()) + (st.hep || x.length <= 4 ? x : x.slice(0, 4)).map((q, i) => {
+          const n = toplamNet(q), o1 = x.slice(i + 1).find((z) => dk0(z) === dk0(q)), f = o1 ? n - toplamNet(o1) : null, k = kalan(q);
+          return `<button class="kart" data-a="dac" data-i="${q.id}"><div><b>${nk(n)} net</b><span>${tr(q.gun)}${q.yayin ? ", " + e(q.yayin) : ""}${tam(q) ? "" : ", " + Object.keys(q.sonuc).length + " ders"}${k && !q.bitti ? ", konular bekleniyor" : ""}</span></div><i class="${f > 0 ? "y" : f < 0 ? "n" : ""}">${f == null ? "" : (f > 0 ? "+" : "") + nk(f).replace("-", "−")}</i></button>`;
+        }).join("");
+      }).join("") + (l.length > 4 && !st.hep ? '<button class="duz" data-a="hep">Hepsini göster</button>' : "") : "<p>Henüz deneme yok. Aşağıdan ekleyin.</p>") + (o.length ? "<h2>En çok net kazandıracak konular</h2>" + o.map((x, i) => `<div class="kart"><div><b>${i + 1}. ${e(x.konu)}</b><span>${e(x.ders)}, ${soruAd(x.l[0].y, x.l[0].b)}</span></div><i>+${nk(x.net)}</i></div>`).join("") + '<p class="mut">Sayı, yanlış ve boşların hepsi doğru olursa kazanılacak nettir. En iyi ihtimaldir.</p>' : l.length ? '<p class="mut" style="margin-top:14px">Talebe yanlış ve boşlarının konusunu seçince, en çok net kazandıracak konular burada çıkar.</p>' : "") + '<div class="alt"><button class="ana" data-a="dyeni">Deneme ekle</button></div>';
+    },
+    dform() {
+      const f = st.f, S = SORU[f.tur], x = st.i && D.denemeler.find((q) => q.id === st.i), gl = [];
+      return `<div class="ust"><h1>${st.i ? "Deneme" : "Deneme ekle"}</h1><button class="duz" data-a="geri">Vazgeç</button></div><div class="iki"><div><label for="dt">Tür</label><select id="dt" ${st.i ? "disabled" : ""}>${Object.keys(SORU).map((t) => `<option ${t === f.tur ? "selected" : ""}>${t}</option>`).join("")}</select></div><div><label for="dg">Tarih</label><input type="date" id="dg" value="${f.gun}" max="${D.bugun}" min="${ek(D.bugun, -390)}"></div></div><label for="dy">Yayın (boş kalabilir)</label><input id="dy" maxlength="40" autocomplete="off" value="${e(f.yayin || "")}" style="margin-bottom:14px"><div class="dr mut"><span>Ders</span><span>Doğru</span><span>Yanlış</span><span>Net</span></div>${Object.entries(S).map(([a, n], i) => {
+        var _a, _b;
+        const v = f.s[a] || {};
+        return `<div class="dr" data-d="${e(a)}"><b>${e(a.replace(/^(TYT|AYT|YDT) /, ""))}<small>${n} soru</small></b><input inputmode="numeric" maxlength="2" data-k="d" aria-label="${e(a)} doğru" value="${(_a = v.d) != null ? _a : ""}"><input inputmode="numeric" maxlength="2" data-k="y" aria-label="${e(a)} yanlış" value="${(_b = v.y) != null ? _b : ""}"><u></u></div>`;
+      }).join("")}<div class="ust"><b>Toplam net</b><b id="tn"></b></div><p class="mut">Boşu uygulama hesaplar. Girilmeyen ders sayılmaz.</p><p class="hata" id="fh" role="alert"></p>` + (x ? konuOzet(x) + (kalan(x) ? `<button style="width:100%;margin-top:8px" data-a="tden" data-i="${x.id}">Konuları ben gireyim</button>` : "") + '<button class="kir" data-a="dsil">Denemeyi kaldır</button>' : "") + `<div class="alt"><button class="ana" data-a="dkay">Kaydet</button></div>`;
+    },
+    oner() {
+      const o = st.o, n = o.filter((x) => x.s).length, g = [...new Set(o.map((x) => x.gun))];
+      return `<div class="ust"><h1>Program önerisi</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, ${ha(st.h)}</p>` + (o.length ? '<p class="mut">İstemediğinizin işaretini kaldırın.</p>' + g.map((d) => {
+        const l = o.filter((x) => x.gun === d);
+        return `<h2>${GU[gi(d)]}, ${l.length} etüt</h2>` + l.map((x) => `<button class="kart ok ${x.s ? "" : "so"}" data-a="osec" data-i="${o.indexOf(x)}" aria-pressed="${x.s}"><p>${x.s ? "✓" : ""}</p><div><b>${e(x.ders)}</b><span>${ay(x)}</span><span class="ne">${e(x.neden.y || x.neden.b ? soruAd(x.neden.y, x.neden.b) + ", " + nk(x.neden.net) + " nete kadar" : x.neden.m[0][0])}</span></div></button>`).join("");
+      }).join("") : `<p style="margin-top:16px">${T().etut.some((x) => x) ? "Bu haftanın kalan etütleri dolu, eklenecek yer yok." : "Önce etüt düzenini girin, öneri ona göre dolar."}</p>` + (T().etut.some((x) => x) ? "" : '<button data-a="etut">Etüt düzeni</button>')) + (o.length ? `<div class="alt"><button class="ana" data-a="oek" ${n ? "" : "disabled"}>${n} çalışmayı programa ekle</button></div>` : "");
+    },
+    kon() {
+      const k = KL(), d = st.d || "TYT Matematik", l = KONU[d] || [], b = (x) => k.find((q) => q.ders === d && q.konu === x), n = l.filter(b).length;
+      return `<div class="ust"><h1>Konu takibi</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">${e(T().ad)}</p><label for="kd">Ders</label><select id="kd">${Object.keys(KONU).map((x) => `<option ${x === d ? "selected" : ""}>${e(x)}</option>`).join("")}</select><h2>${l.length} konudan ${n} tanesi çalışıldı</h2><div class="cb"><i style="width:${l.length ? n / l.length * 100 : 0}%"></i></div>${l.map((x) => {
+        const q = b(x);
+        return `<div class="ks"><span>${e(x)}</span><i class="${q ? "y" : ""}">${q ? tr(q.son) + (q.adet > 1 ? ", " + q.adet + " kez" : "") : "Çalışılmadı"}</i></div>`;
+      }).join("")}<p class="mut">Talebe “Yaptım” dedikçe kendiliğinden dolar.</p>`;
+    },
+    dis() {
+      const f = st.f, k = KONU[f.ders] || [];
+      return `<div class="ust"><h1>Ne çalıştın?</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${tr(f.gun)} ${GU[gi(f.gun)]}</p><label for="fd">Ders</label><select id="fd"><option value="">Ders seç</option>${Object.keys(KONU).map((d) => `<option ${d === f.ders ? "selected" : ""}>${e(d)}</option>`).join("")}</select><label for="fk">Konu (boş kalabilir)</label><select id="fk" ${f.ders ? "" : "disabled"}><option value="">Konu seç</option>${k.map((x) => `<option ${x === f.konu ? "selected" : ""}>${e(x)}</option>`).join("")}</select><label>Süre (dakika)</label><div class="dk">${[20, 30, 40, 60].map((n) => `<button data-a="dk" data-n="${n}" class="${n === f.dk ? "on" : ""}" aria-pressed="${n === f.dk}">${n}</button>`).join("")}</div><label for="fs">Soru sayısı (boş kalabilir)</label><input id="fs" inputmode="numeric" maxlength="3" value="${e(f.soru || "")}"><p class="hata" id="fh" role="alert"></p><div class="alt"><button class="ana" data-a="diskay">Ekle</button></div>`;
+    },
+    tden() {
+      const x = TD(), k = kalan(x);
+      return `<div class="ust"><h1>${tr(x.gun)} denemesi</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">${rol === "hoca" ? "Talebenin yanlış ve boş bıraktığı soruların konusunu seçin." : "Yanlış ve boş bıraktığın soruların konusunu seç. Programın buna göre hazırlanır."}</p>${Object.entries(x.sonuc).filter(([, v]) => v.y + v.b).map(([a, v]) => {
+        const q = kals(x, a);
+        return `<button class="kart ${q ? "" : "y"}" data-a="tkon" data-d="${e(a)}"><div><b>${e(a)}</b><span>${soruAd(v.y, v.b)}</span></div><i class="${q ? "" : "y"}">${q ? q + " kaldı" : "Tamam"}</i></button>`;
+      }).join("")}<div class="alt"><button class="ana" data-a="tbit">${k && rol === "talebe" ? "Kalanı hatırlamıyorum, bitir" : "Bitir"}</button></div>`;
+    },
+    tkon() {
+      const x = TD(), v = x.sonuc[st.d], t = st.k, K = x.konular[st.d] || {}, s = Object.values(K).reduce((a, q) => a + q[t], 0), l0 = KONU[st.d] || [], es = l0.filter((k) => D.denemeler.some((q) => {
+        var _a, _b, _c, _d;
+        return q.id !== x.id && q.talebe === x.talebe && (((_b = (_a = q.konular[st.d]) == null ? void 0 : _a[k]) == null ? void 0 : _b.y) || ((_d = (_c = q.konular[st.d]) == null ? void 0 : _c[k]) == null ? void 0 : _d.b));
+      })), ek1 = Object.keys(K).filter((k) => !l0.includes(k)), l = [.../* @__PURE__ */ new Set([...es, ...ek1, ...l0])];
+      return `<div class="ust"><h1>${e(st.d)}</h1><button class="duz" data-a="geri">Geri</button></div><div class="iki">${[["y", "Yanlış"], ["b", "Boş"]].map(([k, a]) => `<button data-a="tk" data-k="${k}" class="${t === k ? "sec" : ""}" aria-pressed="${t === k}" ${v[k] ? "" : "disabled"}>${a} ${v[k]}</button>`).join("")}</div><p><b>${v[t]} ${t === "y" ? "yanlışın" : "boşun"} ${s} tanesi seçildi</b></p><label for="ka" style="margin-top:10px">Konu ara</label><input id="ka" autocomplete="off" placeholder="Birkaç harf yazın" value="${e(st.ara || "")}"><p id="ky" class="mut" hidden>Bu adla konu bulunamadı. ${rol === "hoca" ? "Konu listesinden ekleyebilirsiniz." : "Hocana söyle, eklesin."}</p><div style="height:10px"></div>${l.map((k, i) => {
+        var _a, _b;
+        const n = ((_a = K[k]) == null ? void 0 : _a[t]) || 0;
+        return (es.length ? i === 0 ? "<h2>Önceki denemelerde kaçanlar</h2>" : i === es.length ? "<h2>Diğer konular</h2>" : "" : "") + `<div class="kr" data-ar="${e(sade(k + "|" + (DG[st.d + "|" + k] || []).join("|")))}"><div><b>${e(k)}</b>${((_b = DG[st.d + "|" + k]) == null ? void 0 : _b.length) ? `<span>${e(DG[st.d + "|" + k].join(", "))}</span>` : ""}</div><button data-a="ts" data-c="${e(k)}" data-n="-1" aria-label="${e(k)} azalt" ${n ? "" : "disabled"}>−</button><em class="${n ? "v" : ""}">${n}</em><button data-a="ts" data-c="${e(k)}" data-n="1" aria-label="${e(k)} artır" ${s < v[t] ? "" : "disabled"}>+</button></div>`;
+      }).join("")}<div class="alt"><button class="ana" data-a="geri">Kaydet</button></div>`;
+    },
+    karne() {
+      return `<div class="ust"><h1>Veli karnesi</h1><button class="duz" data-a="geri">Geri</button></div><canvas id="kc" width="1080" height="1350" role="img" aria-label="Haftalık karne görüntüsü"></canvas><div class="alt"><button class="ana" data-a="pay">Gönder</button></div>`;
+    },
+    prg() {
+      var _a;
+      const b = D.bugun, h = pzt(b), g = st.g >= h && st.g <= ek(h, 6) ? st.g : b, tl = D.calismalar.filter((c) => !c.disi), l = tl.filter((c) => c.gun === g), dl = D.calismalar.filter((c) => c.disi && c.gun === g), n = say(l), gl = ((_a = D.gunluk) == null ? void 0 : _a.g[gi(g)]) ? D.gunluk.l.filter((x) => x.b <= g) : [], gv = (x) => D.gunlukler.some((q) => q.gun === g && q.ad === x.a);
+      return (D.eski ? '<p class="hata">İnternet yok, son görülen program gösteriliyor.</p>' : "") + `<p class="mut">${tr(g)} ${GU[gi(g)]}</p><h1>${g === b ? "Bugünkü programım" : GU[gi(g)] + " programım"}</h1>${serit(h, g, tl, false)}` + (D.denemeler || []).filter((x) => !x.bitti && x.gun >= ek(b, -30) && kalan(x)).map((x) => `<button class="is" data-a="tden" data-i="${x.id}"><span>${tr(x.gun)} denemesi: yanlış ve boşlarının konusunu seç</span><span>Aç</span></button>`).join("") + (gl.length ? "<h2>Her günkü çalışma</h2>" + gl.map((x) => {
+        const y = gv(x);
+        return `<div class="gs ${y ? "y" : ""}"><b>${e(x.a)}<small>${x.n} ${x.br}</small></b>${g <= b ? `<button class="isa" data-a="gis" data-d="${g}" data-c="${e(x.a)}" aria-pressed="${y}" aria-label="${e(x.a)}: ${y ? "yapıldı, geri almak için dokunun" : "yaptım"}">${y ? "Yapıldı" : "Yaptım"}</button>` : ""}</div>`;
+      }).join("") + (l.length ? "<h2>Etütler</h2>" : "") : "") + (l.length ? `<p style="margin-top:14px"><b>${l.length} çalışmadan ${n} tanesi yapıldı</b></p><div class="cb"><i style="width:${n / l.length * 100}%"></i></div>` + l.map((c) => `<div class="kart ${c.yapildi ? "y" : ""}"><div><b>${e(c.ders)}</b><span>${ay(c)}</span>${nt(c)}${c.neden ? `<button class="ndn" data-a="neden" data-i="${c.id}">Neden bu?</button>` : ""}</div>${g <= b ? `<button class="isa" data-a="isa" data-i="${c.id}" aria-pressed="${c.yapildi}" aria-label="${e(c.ders)}: ${c.yapildi ? "yapıldı, geri almak için dokunun" : "yaptım"}">${c.yapildi ? "Yapıldı" : "Yaptım"}</button>` : ""}</div>`).join("") + (g > b ? '<p class="mut">Günü gelince işaretleyebilirsin.</p>' : n ? '<p class="mut">Yanlış bastıysan “Yapıldı”ya dokun, geri alınır.</p>' : "") : '<p style="margin-top:18px">Bu güne etüt yazılmamış.</p>') + (dl.length ? "<h2>Program dışı</h2>" + dl.map((c) => `<div class="kart"><div><b>${e(c.ders)}</b><span>${ay(c)}</span></div><button data-a="dsl" data-i="${c.id}">Sil</button></div>`).join("") : "") + (g <= b && dl.length < 5 ? '<button style="width:100%;margin-top:6px" data-a="dis">Başka bir şey de çalıştım</button>' : "") + `<p class="mut" style="margin-top:26px">${(D.denemeler || []).length ? '<button class="den" data-a="tnet">Denemelerim</button>' : ""}${e(D.ad)} <button class="duz" data-a="cik">Çıkış</button></p>`;
+    }
+  };
+  function ciz() {
+    if (!rol) return giris();
+    if (D) konuKur();
+    if (rol === "talebe") {
+      if (["tden", "tkon"].includes(st.v) && !TD() || !["prg", "tden", "tkon", "tnet", "dis"].includes(st.v)) st = { v: "prg", g: D.bugun };
+      M.innerHTML = (G[st.v] || G.prg)();
+    } else {
+      if (["tden", "tkon"].includes(st.v) && !TD() || ["prog", "karne", "etut", "gun", "den", "dform", "oner", "kon"].includes(st.v) && !T() || st.v === "talebe" && st.t && !T()) st = { v: "liste" };
+      M.innerHTML = G[st.v]();
+      if (st.v === "karne") karne($("#kc"));
+      if (st.v === "dform") nets();
+    }
+    if (st.v === "tkon") suz();
+  }
+  function giris(m = "", hoca = false) {
+    M.innerHTML = `<div style="padding-top:9vh"><h1>Akdeğirmen YKS</h1>` + (hoca ? `<form id="gf"><p class="mut">E-posta ve şifreniz YKS Koçum ile aynıdır.</p><label for="g1">E-posta</label><input id="g1" type="email" autocomplete="username" required><label for="g2">Şifre</label><input id="g2" type="password" autocomplete="current-password" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Giriş yap</button></form><button class="duz" id="gh">Talebe girişi</button>` : `<form id="gf"><label for="g1">Hocanın verdiği kod</label><input id="g1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="ABCDE-FGHJK" style="font-size:22px;letter-spacing:2px" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Programımı aç</button></form><button class="duz" id="gh">Hoca girişi</button>`) + "</div>";
+    $("#gh").onclick = () => giris("", !hoca);
+    $("#gf").onsubmit = async (v) => {
+      v.preventDefault();
+      const b = $("#gf .ana");
+      b.disabled = true;
+      try {
+        hoca ? await hocaGir($("#g1").value.trim(), $("#g2").value) : await kodGir($("#g1").value);
+      } catch (x) {
+        const y = (x == null ? void 0 : x.code) === "giris" ? "E-posta veya şifre yanlış." : mesaj(x);
+        if ((x == null ? void 0 : x.code) === "42501") await CIK();
+        rol = null;
+        kod = null;
+        b.disabled = false;
+        $("#gf .hata").textContent = y;
+      }
+    };
+  }
+  async function kodGir(k) {
+    k = k.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (k.length !== 10) throw { code: "28000" };
+    rol = "talebe";
+    kod = k;
+    await yukle();
+    A.koy("kod", k);
+    git({ v: "prg", g: D.bugun }, false);
+  }
+  async function hocaGir(p, s) {
+    await GIR(p, s);
+    rol = "hoca";
+    st = { v: "liste" };
+    await yukle();
+    git({ v: "liste" }, false);
+  }
+  async function cikis(m = "") {
+    const h = rol === "hoca";
+    rol = null;
+    kod = null;
+    D = null;
+    A.koy("kod", null);
+    A.koy("son", null);
+    if (h) await CIK();
+    giris(m, h);
+  }
+  function karneOz() {
+    var _a, _b;
+    const h = st.h, s = ek(h, 6) < D.bugun ? ek(h, 6) : D.bugun, l = isl(st.t, (c) => c.gun >= h && c.gun <= s), d = {};
+    for (const c of l) {
+      const x = (_b = d[_a = c.ders]) != null ? _b : d[_a] = { a: c.ders, p: 0, y: 0, dk: 0, s: 0 };
+      x.p++;
+      if (c.yapildi) {
+        x.y++;
+        x.dk += c.dk;
+        x.s += c.soru || 0;
+      }
+    }
+    let r = Object.values(d).sort((a, b) => b.p - a.p);
+    if (r.length > 8) {
+      const k = r.splice(7);
+      r.push(k.reduce((a, b) => ({ a: "Diğer dersler", p: a.p + b.p, y: a.y + b.y, dk: a.dk + b.dk, s: a.s + b.s })));
+    }
+    return { h, s, l, r };
+  }
+  function karne(k) {
+    const { h, s, l, r } = karneOz(), x = k.getContext("2d"), F = "system-ui,Roboto,Arial,sans-serif", y = say(l), yz = l.length ? Math.round(y / l.length * 100) : 0;
+    const t = (a, X, Y2, b, w = 400, c = "#16263c", al = "left", mx) => {
+      x.fillStyle = c;
+      x.textAlign = al;
+      do
+        x.font = w + " " + b + "px " + F;
+      while (mx && x.measureText(a).width > mx && --b > 20);
+      x.fillText(a, X, Y2);
+    }, ku = (X, Y2, W, H, c, R = 16) => {
+      if (W <= 0) return;
+      x.fillStyle = c;
+      x.beginPath();
+      x.roundRect(X, Y2, W, H, Math.min(R, W / 2, H / 2));
+      x.fill();
+    };
+    x.fillStyle = "#fff";
+    x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = "#1f4e87";
+    x.fillRect(0, 0, 1080, 200);
+    t("Haftalık çalışma karnesi", 60, 82, 38, 600, "#d6e4f5");
+    t(T().ad, 60, 150, 54, 700, "#fff", "left", 640);
+    t(ha(h), 1020, 150, 36, 600, "#fff", "right");
+    t("%" + yz, 60, 335, 112, 700, "#1f4e87");
+    t(l.length + " çalışmadan " + y + " tanesi yapıldı", 350, 290, 42, 700, "#16263c", "left", 670);
+    t(s < ek(h, 6) ? tr(s) + " gününe kadar" : "Haftanın tamamı", 350, 340, 34, 400, "#53657c");
+    GK.forEach((a, i) => {
+      const d = ek(h, i), q = l.filter((c) => c.gun === d), X = 60 + i * 139, n = say(q);
+      t(a, X + 63, 440, 32, 600, "#53657c", "center");
+      ku(X, 460, 126, 84, d > s || !q.length ? "#eef2f6" : n === q.length ? "#d5ecdf" : n ? "#fff0c9" : "#fbdedb");
+      t(d > s || !q.length ? "–" : n + "/" + q.length, X + 63, 516, 40, 700, "#16263c", "center");
+    });
+    let Y = 625;
+    const br = [60, 560, 790, 1020];
+    ["Ders", "Yapılan", "Süre", "Soru"].forEach((a, i) => t(a, br[i], Y, 30, 600, "#53657c", i ? "right" : "left"));
+    Y += 18;
+    const sd = DL().filter((q) => tam(q) && q.gun <= ek(h, 6)).at(-1), gk = GO(T().gunluk, D.gunlukler.filter((q) => q.talebe === st.t), h).filter((q) => q.t), dd = dis(st.t, (c) => c.gun >= h && c.gun <= s), ek0 = [...sd ? [["Son " + sd.tur + " denemesi, " + tr(sd.gun) + (sd.yayin ? ", " + sd.yayin : ""), nk(toplamNet(sd)).replace("-", "−") + " net"]] : [], ...dd.length ? [["Program dışı", dd.length + " çalışma, " + sa(dd.reduce((a, c) => a + c.dk, 0))]] : [], ...gk.slice(0, 4 - !!sd - !!dd.length).map((q) => [q.a + ", " + q.n + " " + q.br, q.t + " günden " + q.y + " gün"])], ad = Math.min(68, (ek0.length ? 500 - ek0.length * 50 : 540) / Math.max(r.length, 1));
+    const yb = Math.min(34, ad - 8);
+    for (const q of r) {
+      x.fillStyle = "#dfe5ec";
+      x.fillRect(60, Y, 960, 2);
+      Y += ad;
+      const b = Y - ad / 2 + 12;
+      t(q.a, 60, b, yb, 600, "#16263c", "left", 340);
+      t(q.y + "/" + q.p, 560, b, yb, 600, q.y === q.p ? "#1d7a55" : "#16263c", "right");
+      t(q.dk ? sa(q.dk) : "–", 790, b, yb, 400, "#16263c", "right");
+      t(q.s || "–", 1020, b, yb, 400, "#16263c", "right");
+    }
+    x.fillStyle = "#16263c";
+    x.fillRect(60, Y, 960, 3);
+    const td = r.reduce((a, b) => a + b.dk, 0), ts = r.reduce((a, b) => a + b.s, 0);
+    t("Toplam", 60, Y + 50, 36, 700);
+    t(y + "/" + l.length, 560, Y + 50, 36, 700, "#16263c", "right");
+    t(td ? sa(td) : "–", 790, Y + 50, 36, 700, "#16263c", "right");
+    t(ts || "–", 1020, Y + 50, 36, 700, "#16263c", "right");
+    ek0.forEach(([a, b], i) => {
+      const y0 = Y + 118 + i * 50;
+      t(a, 60, y0, 32, 400, "#16263c", "left", 650);
+      t(b, 1020, y0, 32, 700, "#1f4e87", "right");
+    });
+    t("Süre ve soru, yapıldı denilen çalışmaların programdaki miktarıdır.", 60, 1262, 28, 400, "#53657c", "left", 960);
+    t("Akdeğirmen Öğrenci Yurdu", 60, 1312, 30, 600, "#1f4e87");
+  }
+  const KY = (x, es, a, dg, gz, i) => RPC("yr_konu_yaz", { p_id: i, p_ders: x.ders || st.d, p_kok: x.kok || null, p_eski: es, p_ad: a, p_diger: dg, p_gizli: gz });
+  const U = () => {
+    var _a;
+    return ((_a = crypto.randomUUID) == null ? void 0 : _a.call(crypto)) || "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  };
+  const oku = () => {
+    if ($("#fg")) st.f.gun = $("#fg").value;
+    st.f.ders = $("#fd").value;
+    st.f.konu = $("#fk").value;
+    st.f.soru = $("#fs").value.trim();
+    if ($("#fn")) st.f.nott = $("#fn").value.trim();
+  };
+  const yaz = (i, t, f) => {
+    const c = D.calismalar.find((c2) => c2.id === i);
+    return RPC("yr_calisma_yaz", { p_talebe: t, p_liste: [{ id: i, gun: f.gun, ders: f.ders, konu: f.konu, dk: f.dk, soru: f.soru ? +f.soru : null, nott: f.nott || "", neden: c && c.ders === f.ders && c.konu === f.konu ? c.neden || null : null }] });
+  }, toplu = async (l, m) => {
+    const t = st.t, id = l.map((x) => x.id);
+    return is(() => RPC("yr_calisma_yaz", { p_talebe: t, p_liste: l })).then(async (o) => {
+      if (!o) return false;
+      await yukle().catch(() => {
+      });
+      if (st.v === "oner") geri();
+      else ciz();
+      bil(m, async () => {
+        if (await is(() => RPC("yr_calisma_sil", { p_idler: id, p_sil: true }))) yenile();
+      });
+      return true;
+    });
+  };
+  const geri = () => history.back(), dty = (t) => RPC("yr_talebe_yaz", t);
+  async function don(m, g) {
+    try {
+      await yukle();
+    } catch {
+    }
+    geri();
+    bil(m, g);
+  }
+  const E = {
+    geri,
+    async cik() {
+      if (await sor(rol === "talebe" ? "Çıkarsan tekrar girmek için kod gerekir. Çıkılsın mı?" : "Çıkış yapılsın mı?", "Çıkış yap")) cikis();
+    },
+    is() {
+      git({ ...st, is: !st.is }, false);
+    },
+    ars() {
+      git({ ...st, ar: !st.ar }, false);
+    },
+    async ac(b) {
+      git({ v: "prog", t: b.dataset.t, g: b.dataset.d, h: pzt(b.dataset.d) });
+      if (st.h !== pzt(D.bugun)) yenile();
+    },
+    yeni() {
+      git({ v: "talebe", yid: U() });
+      $("#ta").focus();
+    },
+    bilgi() {
+      git({ v: "talebe", t: st.t });
+    },
+    async hf(b) {
+      const n = +b.dataset.n, h = ek(st.h, n);
+      if (h < ek(pzt(D.bugun), -56) || h > ek(pzt(D.bugun), 84)) return;
+      const es = st;
+      st = { ...st, h, g: ek(st.g, n) };
+      if (await is(yukle)) git(st, false);
+      else {
+        st = es;
+      }
+    },
+    ekle() {
+      git({ v: "form", t: st.t, h: st.h, yid: U(), f: { gun: st.g, ders: "", konu: "", dk: 40, soru: "" } });
+    },
+    duz(b) {
+      const c = D.calismalar.find((c2) => c2.id === b.dataset.i);
+      if (c) git({ v: "form", t: st.t, h: st.h, i: c.id, f: { gun: c.gun, ders: c.ders, konu: c.konu, dk: c.dk, soru: c.soru || "", nott: c.nott || "", g0: c.gun, yap: c.yapildi } });
+    },
+    dk(b) {
+      oku();
+      st.f.dk = +b.dataset.n;
+      ciz();
+    },
+    async kay(b) {
+      oku();
+      const f = st.f, h = !f.ders ? "Önce dersi seçin." : f.soru && !(/^\d+$/.test(f.soru) && +f.soru >= 1 && +f.soru <= 300) ? "Soru sayısı 1 ile 300 arasında olmalı." : "";
+      if (h) {
+        $("#fh").textContent = h;
+        return;
+      }
+      b.disabled = true;
+      const yn = !st.i, i = st.i || st.yid;
+      if (await is(() => yaz(i, st.t, f))) await don(yn ? "Programa eklendi" : "Kaydedildi");
+      else b.disabled = false;
+    },
+    async sil(b) {
+      if (!await sor("Bu çalışma programdan kaldırılsın mı?", "Kaldır")) return;
+      const i = st.i;
+      b.disabled = true;
+      if (await is(() => RPC("yr_calisma_sil", { p_idler: [i], p_sil: true }))) await don("Programdan kaldırıldı", async () => {
+        if (await is(() => RPC("yr_calisma_sil", { p_idler: [i], p_sil: false }))) yenile();
+      });
+      else b.disabled = false;
+    },
+    async tkay(b) {
+      const a = $("#ta").value.trim().replace(/\s+/g, " "), t = st.t && T();
+      if (a.length < 2) {
+        $("#fh").textContent = "Adını yazın.";
+        return;
+      }
+      if (D.talebeler.some((x) => x.id !== st.t && x.ad.toLocaleLowerCase("tr") === a.toLocaleLowerCase("tr"))) {
+        $("#fh").textContent = "Bu isimde bir talebe zaten var.";
+        return;
+      }
+      b.disabled = true;
+      const id = st.t || st.yid;
+      if (await is(async () => {
+        await dty({ p_id: id, p_ad: a, p_aktif: t ? t.aktif : true, p_yenikod: false });
+        await yukle();
+      })) {
+        git({ v: "talebe", t: id }, false);
+        bil(t ? "İsim kaydedildi" : "Talebe eklendi. Kodunu gönderebilirsiniz.");
+      } else b.disabled = false;
+    },
+    async ykod() {
+      const t = T();
+      if (!await sor("Kod yenilenirse talebenin telefonu kapanır ve yeni kodu yazması gerekir. Yenilensin mi?", "Yenile")) return;
+      if (await is(async () => {
+        await dty({ p_id: t.id, p_ad: t.ad, p_aktif: t.aktif, p_yenikod: true });
+        await yukle();
+      })) {
+        ciz();
+        bil("Yeni kod hazır");
+      }
+    },
+    async gon() {
+      const t = T(), y = "Akdeğirmen YKS programın hazır.\nAdres: " + (window.DEMO ? "(site açılınca burada yazacak)" : location.origin + location.pathname) + "\nGiriş kodun: " + kg(t.kod) + "\nKodu kimseyle paylaşma.";
+      if (navigator.share) try {
+        return await navigator.share({ text: y });
+      } catch (x) {
+        if (x.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(y);
+        bil("Kopyalandı, WhatsApp’a yapıştırabilirsiniz.");
+      } catch {
+        bil("Kodu elle yazıp gönderin.");
+      }
+    },
+    async ars1() {
+      const t = T();
+      if (!await sor(t.ad + " arşive kaldırılsın mı? Kayıtları silinmez, telefonundaki program kapanır.", "Kaldır")) return;
+      if (await is(async () => {
+        await dty({ p_id: t.id, p_ad: t.ad, p_aktif: false, p_yenikod: false });
+        await yukle();
+      })) {
+        git({ v: "liste" }, false);
+        bil("Arşive kaldırıldı");
+      }
+    },
+    async arsal(b) {
+      const t = D.talebeler.find((t2) => t2.id === b.dataset.t);
+      if (await is(async () => {
+        await dty({ p_id: t.id, p_ad: t.ad, p_aktif: true, p_yenikod: false });
+        await yukle();
+      })) ciz();
+    },
+    gun() {
+      const g = T().gunluk, l = g.l.map((x) => ({ ...x }));
+      for (const [a, br] of [["Paragraf", "soru"], ["Problem", "soru"], ["Geometri", "soru"], ["Kitap okuma", "sayfa"]]) if (!l.some((x) => x.a === a)) l.push({ a, n: 0, br });
+      git({ v: "gun", t: st.t, h: st.h, g: st.g, l, dg: g.g.slice() });
+    },
+    gg(b) {
+      st.dg[+b.dataset.i] = st.dg[+b.dataset.i] ? 0 : 1;
+      const y = scrollY;
+      ciz();
+      scrollTo(0, y);
+    },
+    gs(b) {
+      const x = st.l[+b.dataset.i], y = scrollY;
+      x.n = Math.min(200, Math.max(0, x.n + 5 * b.dataset.n));
+      ciz();
+      scrollTo(0, y);
+    },
+    gy() {
+      st.y = true;
+      ciz();
+      $("#ga").focus();
+    },
+    gek() {
+      const a = $("#ga").value.trim().replace(/\s+/g, " ");
+      if (a.length < 2) return $("#fh").textContent = "Adını yazın.";
+      if (st.l.some((x) => x.a.toLocaleLowerCase("tr") === a.toLocaleLowerCase("tr"))) return $("#fh").textContent = "Bu zaten listede.";
+      st.l.push({ a, n: 10, br: $("#gb").value });
+      st.y = false;
+      ciz();
+    },
+    async gkay(b) {
+      const l = st.l.filter((x) => x.n), i = st.t, dg = st.dg;
+      if (l.length > 5) return $("#fh").textContent = "En çok 5 çalışma olabilir.";
+      if (l.length && !dg.some((x) => x)) return $("#fh").textContent = "En az bir gün seçin.";
+      const gl = { g: dg, l: l.map((x) => ({ a: x.a, n: x.n, br: x.br, b: x.b || D.bugun })) };
+      b.disabled = true;
+      if (await is(() => RPC("yr_gunluk_yaz", { p_id: i, p_gunluk: gl }))) await don("Kaydedildi");
+      else b.disabled = false;
+    },
+    async gis(b) {
+      if (bz) return;
+      const g = b.dataset.d, a = b.dataset.c, e0 = D.gunlukler, y = !e0.some((q) => q.gun === g && q.ad === a), k = scrollY;
+      D.gunlukler = y ? [...e0, { gun: g, ad: a }] : e0.filter((q) => q.gun !== g || q.ad !== a);
+      ciz();
+      scrollTo(0, k);
+      if (!await is(() => RPC("yr_gunluk_isaretle", { p_kod: kod, p_gun: g, p_ad: a, p_yapildi: y }))) {
+        if (D) {
+          D.gunlukler = e0;
+          ciz();
+        }
+      } else if (D) {
+        D.eski = false;
+        A.koy("son", JSON.stringify(D));
+      }
+    },
+    tnet() {
+      git({ v: "tnet", g: st.g });
+    },
+    etut() {
+      git({ v: "etut", t: st.t, h: st.h, g: st.g, e: T().etut.slice() });
+    },
+    es(b) {
+      st.e[+b.dataset.i] += +b.dataset.n;
+      ciz();
+    },
+    async ekay(b) {
+      const i = st.t, x = st.e;
+      b.disabled = true;
+      if (await is(() => RPC("yr_etut_yaz", { p_id: i, p_etut: x }))) await don("Etüt düzeni kaydedildi");
+      else b.disabled = false;
+    },
+    den() {
+      git({ v: "den", t: st.t, h: st.h, g: st.g });
+    },
+    hep() {
+      git({ ...st, hep: true }, false);
+    },
+    kon() {
+      git({ v: "kon", t: st.t, h: st.h, g: st.g });
+    },
+    dyeni() {
+      const l = DL(), a = l.at(-1);
+      git({ v: "dform", t: st.t, h: st.h, g: st.g, yid: U(), f: { tur: a ? a.tur : "TYT", gun: D.bugun, s: {} } });
+    },
+    dac(b) {
+      const x = D.denemeler.find((q) => q.id === b.dataset.i);
+      git({ v: "dform", t: st.t, h: st.h, g: st.g, i: x.id, f: { tur: x.tur, gun: x.gun, yayin: x.yayin, s: structuredClone(x.sonuc) } });
+    },
+    async dkay(b) {
+      var _a, _b;
+      const f = st.f, S = SORU[f.tur], o = {};
+      let h = "";
+      f.gun = $("#dg").value;
+      f.yayin = $("#dy").value.trim();
+      for (const r of M.querySelectorAll(".dr[data-d]")) {
+        const a = r.dataset.d, [x, y] = [...r.querySelectorAll("input")].map((i2) => i2.value.trim());
+        if (x === "" && y === "") continue;
+        if (!/^\d*$/.test(x + y)) h = h || a + ": yalnız sayı yazın.";
+        else if (+x + +y > S[a]) h = h || a + ": doğru ve yanlış toplamı " + S[a] + " soruyu geçemez.";
+        o[a] = { d: +x, y: +y, b: S[a] - x - y };
+      }
+      if (!f.gun || f.gun > D.bugun || f.gun < ek(D.bugun, -390)) h = h || "Tarihi kontrol edin.";
+      if (!Object.keys(o).length) h = h || "En az bir dersin sonucunu yazın.";
+      const q = st.i && D.denemeler.find((q2) => q2.id === st.i);
+      if (q) for (const a in q.konular) {
+        const t2 = Object.values(q.konular[a]), y = t2.reduce((n, z) => n + z.y, 0), bo = t2.reduce((n, z) => n + z.b, 0);
+        if (y > (((_a = o[a]) == null ? void 0 : _a.y) || 0) || bo > (((_b = o[a]) == null ? void 0 : _b.b) || 0)) h = h || a + ": talebe " + soruAd(y, bo) + " için konu seçmiş, bundan az yazılamaz.";
+      }
+      if (h) {
+        $("#fh").textContent = h;
+        return;
+      }
+      b.disabled = true;
+      const i = st.i || st.yid, t = st.t, yn = !st.i;
+      if (await is(() => RPC("yr_deneme_yaz", { p_id: i, p_talebe: t, p_gun: f.gun, p_tur: f.tur, p_sonuc: o, p_yayin: f.yayin }))) await don(yn ? "Deneme eklendi. Talebe konuları seçecek." : "Kaydedildi");
+      else b.disabled = false;
+    },
+    async dsil(b) {
+      if (!await sor("Bu deneme kaldırılsın mı?", "Kaldır")) return;
+      const i = st.i;
+      b.disabled = true;
+      if (await is(() => RPC("yr_deneme_sil", { p_id: i, p_sil: true }))) await don("Deneme kaldırıldı", async () => {
+        if (await is(() => RPC("yr_deneme_sil", { p_id: i, p_sil: false }))) yenile();
+      });
+      else b.disabled = false;
+    },
+    oner() {
+      const t = T();
+      git({ v: "oner", t: st.t, h: st.h, g: st.g, o: programOner({ etut: t.etut, mevcut: isl(t.id, (c) => c.gun >= st.h && c.gun <= ek(st.h, 6)), hafta: st.h, bugun: D.bugun, gunEk: ek, tarih: tr, denemeler: DL(), konular: KL(), gunluk: t.gunluk.l.map((x) => x.a) }).map((x) => ({ ...x, id: U(), s: true })) });
+    },
+    osec(b) {
+      const y = scrollY, x = st.o[+b.dataset.i];
+      x.s = !x.s;
+      ciz();
+      scrollTo(0, y);
+    },
+    async oek(b) {
+      const l = st.o.filter((x) => x.s).map(({ s, ...x }) => x);
+      b.disabled = true;
+      if (!await toplu(l, l.length + " çalışma programa eklendi")) b.disabled = false;
+    },
+    async kopya(b) {
+      const l = isl(st.t, (c) => c.gun >= ek(st.h, -7) && c.gun < st.h).map((c) => ({ id: U(), gun: ek(c.gun, 7), ders: c.ders, konu: c.konu, dk: c.dk, soru: c.soru, nott: c.nott || "", neden: null })).filter((c) => c.gun >= D.bugun);
+      if (!l.length) return bil("Geçen haftadan bugünden sonrasına kopyalanacak çalışma yok.");
+      b.disabled = true;
+      if (!await toplu(l, l.length + " çalışma kopyalandı")) b.disabled = false;
+    },
+    async his(b) {
+      const i = st.i, y = !st.f.yap;
+      b.disabled = true;
+      if (await is(() => RPC("yr_hoca_isaretle", { p_id: i, p_yapildi: y }))) await don(y ? "Yapıldı olarak işaretlendi" : "Yapılmadı olarak değiştirildi");
+      else b.disabled = false;
+    },
+    async hgis(b) {
+      const a = b.dataset.c, t = st.t, g = st.g, y = b.getAttribute("aria-pressed") !== "true", k = scrollY;
+      b.disabled = true;
+      if (await is(async () => {
+        await RPC("yr_hoca_gunluk", { p_talebe: t, p_gun: g, p_ad: a, p_yapildi: y });
+        await yukle();
+      })) ciz();
+      else b.disabled = false;
+      scrollTo(0, k);
+    },
+    async kalan(b) {
+      const h = pzt(D.bugun), n = 6 - gi(D.bugun) + 1;
+      let s = 0;
+      const l = kalanlar(st.t).map((c) => {
+        const g = ek(c.gun, 7);
+        return { id: U(), gun: g >= D.bugun ? g : ek(D.bugun, s++ % n), ders: c.ders, konu: c.konu, dk: c.dk, soru: c.soru, nott: c.nott || "", neden: null };
+      });
+      b.disabled = true;
+      if (!await toplu(l, l.length + " çalışma bu haftaya alındı")) b.disabled = false;
+    },
+    async yedek() {
+      let v;
+      if (!await is(async () => {
+        v = await RPC("yr_yedek", {});
+      })) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(v)], { type: "application/json" }));
+      a.download = "Akdegirmen_YKS_Yedek_" + D.bugun + ".json";
+      a.click();
+      bil("Yedek indirildi. Dosyayı kimseyle paylaşmayın.");
+    },
+    dis() {
+      git({ v: "dis", g: st.g, yid: U(), f: { gun: st.g >= pzt(D.bugun) && st.g <= D.bugun ? st.g : D.bugun, ders: "", konu: "", dk: 30, soru: "" } });
+    },
+    async diskay(b) {
+      oku();
+      const f = st.f, i = st.yid, h = !f.ders ? "Önce dersi seç." : f.soru && !(/^\d+$/.test(f.soru) && +f.soru >= 1 && +f.soru <= 300) ? "Soru sayısı 1 ile 300 arasında olmalı." : "";
+      if (h) {
+        $("#fh").textContent = h;
+        return;
+      }
+      b.disabled = true;
+      if (await is(() => RPC("yr_disi_yaz", { p_kod: kod, p_id: i, p_gun: f.gun, p_ders: f.ders, p_konu: f.konu, p_dk: f.dk, p_soru: f.soru ? +f.soru : null }))) await don("Eklendi");
+      else b.disabled = false;
+    },
+    async dsl(b) {
+      const i = b.dataset.i;
+      if (!await sor("Bu çalışma silinsin mi?", "Sil")) return;
+      if (await is(async () => {
+        await RPC("yr_disi_sil", { p_kod: kod, p_id: i });
+        await yukle();
+      })) ciz();
+    },
+    tden(b) {
+      git({ v: "tden", i: b.dataset.i, g: st.g, t: st.t, h: st.h });
+    },
+    tkon(b) {
+      const v = TD().sonuc[b.dataset.d];
+      git({ v: "tkon", t: st.t, h: st.h, i: st.i, d: b.dataset.d, k: v.y ? "y" : "b", g: st.g });
+    },
+    tk(b) {
+      st.k = b.dataset.k;
+      ciz();
+    },
+    ts(b) {
+      var _a, _b, _c, _d, _e, _f;
+      const x = TD(), y = scrollY, k = (_f = (_d = (_c = (_a = x.konular)[_b = st.d]) != null ? _c : _a[_b] = {})[_e = b.dataset.c]) != null ? _f : _d[_e] = { y: 0, b: 0 };
+      k[st.k] += +b.dataset.n;
+      if (!k.y && !k.b) delete x.konular[st.d][b.dataset.c];
+      st.kir = true;
+      ciz();
+      scrollTo(0, y);
+    },
+    async tbit(b) {
+      const x = TD(), k = kalan(x);
+      if (k && !await sor(k + " sorunun konusu seçilmedi. Yine de bitirilsin mi?", "Bitir")) return;
+      b.disabled = true;
+      if (await konuKay(true)) {
+        await yukle().catch(() => {
+        });
+        geri();
+        bil("Kaydedildi");
+      } else b.disabled = false;
+    },
+    neden(b) {
+      const c = D.calismalar.find((c2) => c2.id === b.dataset.i);
+      if (c == null ? void 0 : c.neden) nedenAc(c);
+    },
+    klis() {
+      git({ v: "klis", d: st.d || "TYT Matematik" });
+    },
+    kyeni() {
+      git({ v: "kduz", d: st.d, yid: U(), x: { ad: "", diger: [], kok: null } });
+      $("#k1").focus();
+    },
+    kduz(b) {
+      const x = kList(st.d).find((x2) => x2.ad === b.dataset.c);
+      git({ v: "kduz", d: st.d, yid: x.id || U(), eski: x.ad, x: structuredClone(x) });
+    },
+    async kgeri(b) {
+      const x = kList(st.d).find((x2) => x2.ad === b.dataset.c);
+      if (await is(async () => {
+        await KY(x, x.ad, x.ad, x.diger, false, x.id);
+        await yukle();
+      })) {
+        ciz();
+        bil("Listeye geri geldi");
+      }
+    },
+    async kgiz(b) {
+      const x = st.x, i = st.yid;
+      if (!await sor(x.ad + " listeden kaldırılsın mı? Geçmiş kayıtları silinmez.", "Kaldır")) return;
+      b.disabled = true;
+      if (await is(() => KY(x, x.ad, x.ad, x.diger, true, i))) await don("Listeden kaldırıldı");
+      else b.disabled = false;
+    },
+    async kkay(b) {
+      const t = (v) => v.trim().replace(/\s+/g, " "), a = t($("#k1").value), dg = [...new Set($("#k2").value.split(",").map(t).filter(Boolean))].filter((x2) => sade(x2) !== sade(a)), x = st.x, i = st.yid, es = st.eski || null;
+      let h = a.length < 2 ? "Konunun adını yazın." : dg.length > 8 ? "En çok 8 diğer ad yazılabilir." : "";
+      for (const o of kList(st.d)) {
+        if (o.ad === es) continue;
+        for (const n of [a, ...dg]) if (!h && [o.ad, ...o.diger].some((z) => sade(z) === sade(n))) h = "“" + n + "” zaten " + (sade(o.ad) === sade(n) ? "listede var" : o.ad + " konusunun diğer adı") + (o.gizli ? ", kaldırılanlar arasında." : ".");
+      }
+      if (h) {
+        $("#fh").textContent = h;
+        return;
+      }
+      b.disabled = true;
+      if (await is(() => KY({ ...x, ders: st.d }, es, a, dg, false, i))) await don(es ? "Kaydedildi" : "Konu eklendi");
+      else b.disabled = false;
+    },
+    karne() {
+      git({ v: "karne", t: st.t, h: st.h, g: st.g });
+    },
+    async pay() {
+      var _a;
+      const k = $("#kc"), b = await new Promise((r) => k.toBlob(r, "image/png")), n = "Karne " + ha(st.h).replace("–", "-") + ".png", f = new File([b], n, { type: "image/png" });
+      if ((_a = navigator.canShare) == null ? void 0 : _a.call(navigator, { files: [f] })) try {
+        return await navigator.share({ files: [f] });
+      } catch (x) {
+        if (x.name === "AbortError") return;
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = n;
+      a.click();
+      bil("Karne indirildi, WhatsApp’tan gönderebilirsiniz.");
+    },
+    async isa(b) {
+      const c = D.calismalar.find((c2) => c2.id === b.dataset.i), y = !c.yapildi;
+      if (bz) return;
+      c.yapildi = y;
+      ciz();
+      if (!await is(() => RPC("yr_isaretle", { p_kod: kod, p_id: c.id, p_yapildi: y })) && rol) {
+        c.yapildi = !y;
+        ciz();
+      } else if (D) {
+        D.eski = false;
+        A.koy("son", JSON.stringify(D));
+      }
+    }
+  };
+  M.addEventListener("click", (v) => {
+    const b = v.target.closest("button");
+    if (!b) return;
+    if (b.dataset.g) return git({ ...st, g: b.dataset.g }, false);
+    const a = b.dataset.a;
+    if (a) E[a](b);
+  });
+  M.addEventListener("input", (v) => {
+    var _a, _b, _c;
+    if (v.target.id === "ka") {
+      st.ara = v.target.value;
+      return suz();
+    }
+    const h = $("#fh");
+    if (h) h.textContent = "";
+    if (st.v === "dform") {
+      nets();
+      const r = v.target.closest(".dr");
+      if (r) ((_c = (_a = st.f.s)[_b = r.dataset.d]) != null ? _c : _a[_b] = {})[v.target.dataset.k] = v.target.value.trim();
+    }
+  });
+  M.addEventListener("change", (v) => {
+    if (v.target.id === "dt") {
+      st.f.tur = v.target.value;
+      st.f.gun = $("#dg").value;
+      st.f.yayin = $("#dy").value;
+      ciz();
+    }
+    if (v.target.id === "dg") st.f.gun = v.target.value;
+    if (v.target.id === "kd") git({ ...st, d: v.target.value }, false);
+    if (v.target.id === "fd") {
+      oku();
+      st.f.konu = "";
+      ciz();
+    }
+  });
+  addEventListener("visibilitychange", yenile);
+  setInterval(yenile, window.YKS_SURE || 45e3);
+  window.YKS = {
+    async basla() {
+      const m = location.hash.match(/^#k=([A-Za-z0-9-]+)$/);
+      if (m) history.replaceState(null, "", location.pathname);
+      const k = m ? m[1] : A.al("kod");
+      if (k) try {
+        return await kodGir(k);
+      } catch (x) {
+        if ((x == null ? void 0 : x.code) !== "28000" && A.al("son")) {
+          try {
+            D = JSON.parse(A.al("son"));
+            if (pzt(D.bugun) === pzt(bugun())) {
+              D.bugun = bugun();
+              D.eski = true;
+              return git({ v: "prg", g: D.bugun }, false);
+            }
+          } catch {
+          }
+        }
+        rol = null;
+        kod = null;
+        if ((x == null ? void 0 : x.code) === "28000") A.koy("kod", null);
+        return giris(mesaj(x));
+      }
+      if (await OTURUM()) {
+        rol = "hoca";
+        st = { v: "liste" };
+        try {
+          await yukle();
+          return git({ v: "liste" }, false);
+        } catch (x) {
+          if ((x == null ? void 0 : x.code) === "42501") {
+            await CIK();
+            rol = null;
+            return giris(mesaj(x), true);
+          }
+          rol = null;
+          M.innerHTML = '<h1>Akdeğirmen YKS</h1><p class="hata">' + mesaj(x) + '</p><button class="ana" onclick="location.reload()">Tekrar dene</button>';
+          return;
+        }
+      }
+      giris();
+    },
+    async demo(r, k) {
+      bz = false;
+      $("#bil").hidden = true;
+      D = null;
+      if (r === "hoca") {
+        rol = "hoca";
+        kod = null;
+        st = { v: "liste" };
+        await yukle();
+        git({ v: "liste" }, false);
+      } else await kodGir(k);
+    }
+  };
 })();
-YKS.basla();</script></body></html>
+YKS.basla();
+</script></body></html>
