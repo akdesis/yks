@@ -30,6 +30,7 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(420px,calc(100% - 32px
 .kart .nt{color:var(--ink)}.hi{width:100%;margin-top:6px;border:2px solid var(--ok);color:var(--ok)}.hi.y{border-color:var(--line);color:var(--ink);font-weight:500}
 
 h3{font-size:17px;margin:18px 0 8px}.uy{background:#fff3d6;border:1px solid #ecd9a6;border-radius:12px;padding:11px 14px;color:#7a5200;font-weight:600;margin:4px 0 10px}
+.vg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 4px;text-align:center;font-size:14.5px;font-weight:600;color:var(--mut)}.vg span{display:block;background:#e9edf2;color:var(--ink);border-radius:10px;padding:9px 0;margin-top:4px;font-size:17px}.vg .t{background:#d5ecdf}.vg .k{background:#fff0c9}.vg .b{background:#fbdedb}.vo b{font-size:20px}.vo i{font-size:26px;font-weight:700;color:var(--blue)}.hf{margin-bottom:10px}textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #c3ccd8;border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
 </style></head><body><main id="m"><p>Yükleniyor.</p></main><div id="bil" role="status" hidden></div><script src="supabase.js"></script><script>if (!Array.prototype.at) Object.defineProperty(Array.prototype, "at", { value(i) {
   i = Math.trunc(i) || 0;
   return this[i < 0 ? this.length + i : i];
@@ -344,7 +345,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       await f();
       return true;
     } catch (x) {
-      if ((x == null ? void 0 : x.code) === "28000" && rol === "talebe") {
+      if ((x == null ? void 0 : x.code) === "28000" && rol !== "hoca") {
         cikis(mesaj(x));
         return false;
       }
@@ -355,25 +356,30 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     }
   }
   async function yukle() {
-    if (rol === "talebe") {
+    if (rol === "veli") {
+      D = await RPC("yr_velim", { p_kod: kod, p_hafta: st.h || null });
+      if (D.hafta === pzt(D.bugun)) A.koy("son", JSON.stringify(D));
+    } else if (rol === "talebe") {
       D = await RPC("yr_programim", { p_kod: kod });
       A.koy("son", JSON.stringify(D));
     } else {
       const b = bugun(), h = st.h || pzt(b), a = [ek(h, -14), pzt(b), ek(b, -1)].sort()[0], s = [ek(h, 13), ek(pzt(b), 13)].sort()[1];
-      D = await RPC("yr_oku", { p_bas: a < ek(s, -62) ? ek(h, -7) : a, p_son: s });
+      const [o, v] = await Promise.all([RPC("yr_oku", { p_bas: a < ek(s, -62) ? ek(h, -7) : a, p_son: s }), RPC("yr_veliler", {})]);
+      D = o;
+      D.veliler = v || [];
       D.bas = a < ek(s, -62) ? ek(h, -7) : a;
       D.son = s;
     }
   }
   async function yenile() {
-    if (!rol || bz || !D || ["form", "talebe", "karne", "etut", "gun", "dform", "oner", "tkon", "tden", "kduz", "dis"].includes(st.v) || document.hidden) return;
+    if (!rol || bz || !D || ["form", "talebe", "karne", "etut", "gun", "dform", "oner", "tkon", "tden", "kduz", "dis", "veli"].includes(st.v) || document.hidden) return;
     try {
       const s = await RPC("yr_surum", {});
-      if (s === D.surum && D.bugun === bugun() && !D.eski && (rol === "talebe" || D.bas <= ek(st.h || pzt(D.bugun), -7) && D.son >= ek(st.h || pzt(D.bugun), 6))) return;
+      if (s === D.surum && D.bugun === bugun() && !D.eski && (rol !== "hoca" || D.bas <= ek(st.h || pzt(D.bugun), -7) && D.son >= ek(st.h || pzt(D.bugun), 6))) return;
       await yukle();
       ciz();
     } catch (x) {
-      if ((x == null ? void 0 : x.code) === "28000" && rol === "talebe") cikis(mesaj(x));
+      if ((x == null ? void 0 : x.code) === "28000" && rol !== "hoca") cikis(mesaj(x));
     }
   }
   function git(n, yeni = true) {
@@ -426,6 +432,28 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     }
     return o;
   };
+  const VL = () => D.veliler.find((x) => x.talebe === st.t), veliY = async (a, k, m) => {
+    const t = st.t;
+    if (await is(async () => {
+      await RPC("yr_veli_yaz", { p_talebe: t, p_aktif: a, p_yenikod: k });
+      await yukle();
+    })) {
+      ciz();
+      bil(m);
+    }
+  }, metinG = async (y) => {
+    if (navigator.share) try {
+      return await navigator.share({ text: y });
+    } catch (x) {
+      if (x.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(y);
+      bil("Kopyalandı, WhatsApp’a yapıştırabilirsiniz.");
+    } catch {
+      bil("Kodu elle yazıp gönderin.");
+    }
+  }, adres = () => window.DEMO ? "(site açılınca burada yazacak)" : location.origin + location.pathname;
   const DL = () => D.denemeler.filter((x) => x.talebe === st.t), KL = () => D.konular.filter((x) => x.talebe === st.t), TD = () => (D.denemeler || []).find((x) => x.id === st.i), onc = () => oncelik({ denemeler: DL(), konular: KL(), bugun: D.bugun, gunEk: ek, tarih: tr });
   const kalanlar = (t) => {
     const h = pzt(D.bugun), v = isl(t, (c) => c.gun >= h && c.gun < ek(h, 7)), g = /* @__PURE__ */ new Set();
@@ -566,7 +594,24 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     },
     talebe() {
       const t = st.t && T();
-      return `<div class="ust"><h1>${t ? "Kod ve bilgiler" : "Talebe ekle"}</h1><button class="duz" data-a="geri">Geri</button></div><label for="ta">Adı soyadı</label><input id="ta" maxlength="60" autocomplete="off" value="${e(t ? t.ad : "")}"><p class="hata" id="fh" role="alert"></p>` + (t ? `<button class="ana" data-a="tkay">İsmi kaydet</button><h2>Giriş kodu</h2><div class="kod">${kg(t.kod)}</div><p class="mut">Talebe bu kodu telefonuna bir kez yazar, sonra hep açık kalır. Kodu yalnız kendisine verin.</p><div class="iki"><button data-a="gon">Kodu gönder</button><button data-a="ykod">Kodu yenile</button></div><button class="kir" data-a="ars1">Arşive kaldır</button>` : '<div class="alt"><button class="ana" data-a="tkay">Ekle</button></div>');
+      return `<div class="ust"><h1>${t ? "Kod ve bilgiler" : "Talebe ekle"}</h1><button class="duz" data-a="geri">Geri</button></div><label for="ta">Adı soyadı</label><input id="ta" maxlength="60" autocomplete="off" value="${e(t ? t.ad : "")}"><p class="hata" id="fh" role="alert"></p>` + (t ? `<button class="ana" data-a="tkay">İsmi kaydet</button><h2>Giriş kodu</h2><div class="kod">${kg(t.kod)}</div><p class="mut">Talebe bu kodu telefonuna bir kez yazar, sonra hep açık kalır. Kodu yalnız kendisine verin.</p><div class="iki"><button data-a="gon">Kodu gönder</button><button data-a="ykod">Kodu yenile</button></div><h2>Veli</h2><button style="width:100%" data-a="veli">Veli kodu ve notu</button><button class="kir" data-a="ars1">Arşive kaldır</button>` : '<div class="alt"><button class="ana" data-a="tkay">Ekle</button></div>');
+    },
+    veli() {
+      const t = T(), v = VL(), c = v == null ? void 0 : v.aktif;
+      return `<div class="ust"><h1>Veli</h1><button class="duz" data-a="geri">Geri</button></div><p class="mut">${e(t.ad)}. Veli haftalık durumu, günün programını, deneme netlerini ve notunuzu görür, hiçbir şeyi değiştiremez. Yanlış konuları ve başka talebeleri görmez.</p>` + (c ? `<h2>Veli kodu</h2><div class="kod">${kg(v.kod)}</div><div class="iki"><button data-a="vgon">Veliye gönder</button><button data-a="vyen">Kodu yenile</button></div><label for="vn">Veliye not (boş kalabilir)</label><textarea id="vn" rows="4" maxlength="300">${e(v.nott)}</textarea><button class="ana" style="margin-top:10px" data-a="vnot">Notu kaydet</button><button class="kir" data-a="vkap">Veli ekranını kapat</button>` : '<p>Kodu vermeden önce talebeye söyleyin, velisinin gördüğünü bilsin.</p><div class="alt"><button class="ana" data-a="vac">Veli kodu oluştur</button></div>');
+    },
+    vel() {
+      const b = D.bugun, h = D.hafta, bu = h === pzt(b), gx = GK.map((a, i) => {
+        const d = ek(h, i);
+        return { a, d, ...gunE(null, d) };
+      }), sy = gx.filter((x) => x.n && (x.d < b || x.d === b && x.y === x.n)), n = sy.reduce((a, x) => a + x.n, 0), y = sy.reduce((a, x) => a + x.y, 0), bg = bu && gx[gi(b)];
+      const renk = (x) => !x.n || x.d > b || x.d === b && !x.y ? "" : x.y === x.n ? "t" : x.y ? "k" : "b", nt1 = (x) => x.g.map((q) => q.a + " " + q.n + " " + q.br).concat(x.c.map((c) => c.ders + (c.konu ? ", " + c.konu : ""))).join(", ");
+      return (D.eski ? '<p class="hata">İnternet yok, son görülen bilgiler gösteriliyor.</p>' : "") + `<p class="mut">${tr(b)} ${GU[gi(b)]}</p><h1>${e(D.ad)}</h1><div class="hf"><button data-a="vhf" data-n="-7" aria-label="Önceki hafta" ${h <= ek(pzt(b), -49) ? "disabled" : ""}>‹</button>${ha(h)}<button data-a="vhf" data-n="7" aria-label="Sonraki hafta" ${bu ? "disabled" : ""}>›</button></div>` + (n ? `<div class="kart vo"><div><b>${n} etütten ${y} tanesi yapıldı</b><span>${bu ? bg.n && bg.y === bg.n ? "Bugün dâhil" : "Düne kadar, bugün sayılmadı" : "Haftanın tamamı"}</span></div><i>%${Math.round(y / n * 100)}</i></div>` : `<div class="kart"><div><span>${bu && gx.some((x) => x.n) ? "Hafta yeni başladı, durum gün bittikçe görünür." : "Bu hafta için program yazılmamış."}</span></div></div>`) + `<div class="vg">${gx.map((x) => `<div>${x.a}<span class="${renk(x)}">${!x.n || x.d > b ? "–" : x.y + "/" + x.n}</span></div>`).join("")}</div>` + (bu ? "<h2>Bugünkü programı</h2>" + (bg.r.length ? bg.r.map((x) => `<div class="kart ${x.y ? "y" : ""}"><div><b>${eAd(x)}</b><span>${e(nt1(x))}</span></div>${x.y ? '<i class="y">Yapıldı</i>' : ""}</div>`).join("") : '<p class="mut">Bugün için program yok.</p>') : "") + Object.keys(SORU).map((tu) => {
+        const l = D.netler.filter((x) => x.tur === tu).map((x) => ({ ...x, sonuc: { x: { d: +x.net, y: 0, b: 0 } } })).reverse(), a = l[0];
+        if (!a) return "";
+        const s = l.filter((x) => x.ders === a.ders), f = s[1] ? a.net - s[1].net : null;
+        return `<h2>${tu === "TYT" ? "TYT denemeleri" : tu + " denemeleri"}</h2>` + cizgi(l.filter((x) => x.ders === Object.keys(SORU[tu]).length).slice(0, 6).reverse()) + `<div class="kart"><div><b>${nk(a.net).replace("-", "−")} net</b><span>Son deneme, ${tr(a.gun)}${a.yayin ? ", " + e(a.yayin) : ""}</span></div>${f == null ? "" : `<i class="${f < 0 ? "n" : "y"}">${f < 0 ? "−" : "+"}${nk(Math.abs(f))}</i>`}</div>`;
+      }).join("") + (D.nott ? `<h2>Hocasının notu</h2><div class="kart"><div>${e(D.nott)}<span>${tr(D.notGun)}</span></div></div>` : "") + '<p class="mut" style="margin-top:22px"><button class="duz" data-a="cik">Çıkış</button></p>';
     },
     etut() {
       const t = st.e.reduce((a, b) => a + b, 0);
@@ -651,11 +696,12 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   function ciz() {
     if (!rol) return giris();
     if (D) konuKur();
-    if (rol === "talebe") {
+    if (rol === "veli") M.innerHTML = G.vel();
+    else if (rol === "talebe") {
       if (["tden", "tkon"].includes(st.v) && !TD() || !["prg", "tden", "tkon", "tnet", "dis"].includes(st.v)) st = { v: "prg", g: D.bugun };
       M.innerHTML = (G[st.v] || G.prg)();
     } else {
-      if (["tden", "tkon"].includes(st.v) && !TD() || ["prog", "karne", "etut", "gun", "den", "dform", "oner", "kon"].includes(st.v) && !T() || st.v === "talebe" && st.t && !T()) st = { v: "liste" };
+      if (["tden", "tkon"].includes(st.v) && !TD() || ["prog", "karne", "etut", "gun", "den", "dform", "oner", "kon", "veli"].includes(st.v) && !T() || st.v === "talebe" && st.t && !T()) st = { v: "liste" };
       M.innerHTML = G[st.v]();
       if (st.v === "karne") karne($("#kc"));
       if (st.v === "dform") nets();
@@ -663,7 +709,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     if (st.v === "tkon") suz();
   }
   function giris(m = "", hoca = false) {
-    M.innerHTML = `<div style="padding-top:9vh"><h1>Akdeğirmen YKS</h1>` + (hoca ? `<form id="gf"><p class="mut">E-posta ve şifreniz YKS Koçum ile aynıdır.</p><label for="g1">E-posta</label><input id="g1" type="email" autocomplete="username" required><label for="g2">Şifre</label><input id="g2" type="password" autocomplete="current-password" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Giriş yap</button></form><button class="duz" id="gh">Talebe girişi</button>` : `<form id="gf"><label for="g1">Hocanın verdiği kod</label><input id="g1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="ABCDE-FGHJK" style="font-size:22px;letter-spacing:2px" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Programımı aç</button></form><button class="duz" id="gh">Hoca girişi</button>`) + "</div>";
+    M.innerHTML = `<div style="padding-top:9vh"><h1>Akdeğirmen YKS</h1>` + (hoca ? `<form id="gf"><p class="mut">E-posta ve şifreniz YKS Koçum ile aynıdır.</p><label for="g1">E-posta</label><input id="g1" type="email" autocomplete="username" required><label for="g2">Şifre</label><input id="g2" type="password" autocomplete="current-password" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Giriş yap</button></form><button class="duz" id="gh">Talebe veya veli girişi</button>` : `<form id="gf"><label for="g1">Hocanın verdiği kod</label><input id="g1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="ABCDE-FGHJK" style="font-size:22px;letter-spacing:2px" required><p class="hata" role="alert">${e(m)}</p><button class="ana">Giriş yap</button></form><button class="duz" id="gh">Hoca girişi</button>`) + "</div>";
     $("#gh").onclick = () => giris("", !hoca);
     $("#gf").onsubmit = async (v) => {
       v.preventDefault();
@@ -686,10 +732,18 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     if (k.length !== 10) throw { code: "28000" };
     rol = "talebe";
     kod = k;
-    await yukle();
+    st = {};
+    try {
+      await yukle();
+    } catch (x) {
+      if ((x == null ? void 0 : x.code) !== "28000") throw x;
+      rol = "veli";
+      await yukle();
+    }
     A.koy("kod", k);
-    git({ v: "prg", g: D.bugun }, false);
+    acil();
   }
+  const acil = () => git(rol === "veli" ? { v: "vel", h: pzt(D.bugun) } : { v: "prg", g: D.bugun }, false);
   async function hocaGir(p, s) {
     await GIR(p, s);
     rol = "hoca";
@@ -841,7 +895,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   const E = {
     geri,
     async cik() {
-      if (await sor(rol === "talebe" ? "Çıkarsan tekrar girmek için kod gerekir. Çıkılsın mı?" : "Çıkış yapılsın mı?", "Çıkış yap")) cikis();
+      if (await sor(rol === "hoca" ? "Çıkış yapılsın mı?" : rol === "veli" ? "Çıkarsanız tekrar girmek için kod gerekir. Çıkılsın mı?" : "Çıkarsan tekrar girmek için kod gerekir. Çıkılsın mı?", "Çıkış yap")) cikis();
     },
     is() {
       git({ ...st, is: !st.is }, false);
@@ -934,19 +988,40 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
         bil("Yeni kod hazır");
       }
     },
-    async gon() {
-      const t = T(), y = "Akdeğirmen YKS programın hazır.\nAdres: " + (window.DEMO ? "(site açılınca burada yazacak)" : location.origin + location.pathname) + "\nGiriş kodun: " + kg(t.kod) + "\nKodu kimseyle paylaşma.";
-      if (navigator.share) try {
-        return await navigator.share({ text: y });
-      } catch (x) {
-        if (x.name === "AbortError") return;
-      }
-      try {
-        await navigator.clipboard.writeText(y);
-        bil("Kopyalandı, WhatsApp’a yapıştırabilirsiniz.");
-      } catch {
-        bil("Kodu elle yazıp gönderin.");
-      }
+    gon() {
+      return metinG("Akdeğirmen YKS programın hazır.\nAdres: " + adres() + "\nGiriş kodun: " + kg(T().kod) + "\nKodu kimseyle paylaşma.");
+    },
+    veli() {
+      git({ v: "veli", t: st.t });
+    },
+    vac() {
+      return veliY(true, true, "Veli kodu hazır");
+    },
+    async vyen() {
+      if (await sor("Kod yenilenirse velinin telefonu kapanır ve yeni kodu yazması gerekir. Yenilensin mi?", "Yenile")) return veliY(true, true, "Yeni kod hazır");
+    },
+    async vkap() {
+      if (await sor("Veli ekranı kapatılsın mı? Verdiğiniz kod artık çalışmaz.", "Kapat")) return veliY(false, false, "Veli ekranı kapatıldı");
+    },
+    vgon() {
+      return metinG(T().ad + " için veli takip ekranı hazır.\nAdres: " + adres() + "\nVeli kodu: " + kg(VL().kod) + "\nKodu bir kez yazmanız yeterli. Lütfen kimseyle paylaşmayın.");
+    },
+    async vnot(b) {
+      const t = st.t, n = $("#vn").value;
+      b.disabled = true;
+      if (await is(async () => {
+        await RPC("yr_veli_not", { p_talebe: t, p_not: n });
+        await yukle();
+      })) {
+        ciz();
+        bil("Not kaydedildi, veli görebilir.");
+      } else b.disabled = false;
+    },
+    async vhf(b) {
+      const es = st, h = ek(D.hafta, +b.dataset.n);
+      st = { ...st, h };
+      if (await is(yukle)) git(st, false);
+      else if (rol) st = es;
     },
     async ars1() {
       const t = T();
@@ -1340,7 +1415,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
             if (pzt(D.bugun) === pzt(bugun())) {
               D.bugun = bugun();
               D.eski = true;
-              return git({ v: "prg", g: D.bugun }, false);
+              rol = D.veli ? "veli" : "talebe";
+              return acil();
             }
           } catch {
           }
