@@ -114,18 +114,56 @@ function oncelik({ denemeler, konular, bugun, gunEk, tarih }) {
   }
   return { L, Z: Object.values(Z).filter((z) => z.puan > 0).sort((a, b) => b.puan - a.puan), turler: [...new Set(yeni.map((x) => x.tur))] };
 }
+const TEM = (() => {
+  const M = "TYT Matematik", G = "TYT Geometri", F = "TYT Fizik", K = "TYT Kimya", B = "TYT Biyoloji", f = (d, o) => Object.fromEntries(Object.entries(o).map(([k, l]) => [k, l.map((x) => Array.isArray(x) ? x : [d, x])]));
+  return {
+    "AYT Matematik": f(M, { "Fonksiyonlar (İleri)": ["Fonksiyonlar"], "Polinomlar": ["Polinomlar", "Çarpanlara Ayırma", "Üslü Sayılar"], "İkinci Dereceden Denklem ve Eşitsizlikler": ["İkinci Dereceden Denklemler", "Çarpanlara Ayırma", "Basit Eşitsizlikler"], "Parabol": ["Fonksiyonlar", "İkinci Dereceden Denklemler"], "Permütasyon - Kombinasyon - Olasılık": ["Permütasyon", "Kombinasyon", "Olasılık"], "Trigonometri": [[G, "Dik Üçgen ve Trigonometrik Bağıntılar"], "Fonksiyonlar"], "Üstel ve Logaritmik Fonksiyonlar": ["Üslü Sayılar", "Fonksiyonlar"], "Diziler": ["Fonksiyonlar"], "Limit ve Süreklilik": ["Fonksiyonlar", "Çarpanlara Ayırma"], "Türev": ["Fonksiyonlar", "Çarpanlara Ayırma"], "Türevin Uygulamaları": ["Fonksiyonlar"], "İntegral": ["Fonksiyonlar"], "Belirli İntegral ve Alan": ["Fonksiyonlar"], "Karmaşık Sayılar": ["Fonksiyonlar", "Çarpanlara Ayırma", "İkinci Dereceden Denklemler"] }),
+    "AYT Geometri": f(G, { "Üçgenler (Tekrar)": ["Doğruda ve Üçgende Açılar", "Dik Üçgen ve Trigonometrik Bağıntılar"], "Çokgenler ve Dörtgenler": ["Çokgenler", "Dörtgenler"], "Çember ve Daire": ["Çember ve Daire", "Doğruda ve Üçgende Açılar"], "Analitik Geometri: Nokta ve Doğru": ["Analitik Geometri (Nokta ve Doğru)", "Dik Üçgen ve Trigonometrik Bağıntılar"], "Dönüşüm Geometrisi": ["Analitik Geometri (Nokta ve Doğru)"], "Çemberin Analitik İncelenmesi": ["Çember ve Daire", "Analitik Geometri (Nokta ve Doğru)"], "Katı Cisimler": ["Katı Cisimler"] }),
+    "AYT Fizik": f(F, { "Vektörler": [[G, "Dik Üçgen ve Trigonometrik Bağıntılar"]], "Kuvvet, Tork ve Denge": ["Hareket ve Kuvvet"], "Bağıl Hareket": ["Hareket ve Kuvvet"], "Newton'un Hareket Yasaları": ["Hareket ve Kuvvet", "Dinamik"], "Bir Boyutta Sabit İvmeli Hareket": ["Hareket ve Kuvvet"], "Atışlar": ["Hareket ve Kuvvet"], "İş, Güç ve Enerji": ["İş, Güç ve Enerji"], "Elektriksel Kuvvet ve Alan": ["Elektrostatik"], "Elektriksel Potansiyel": ["Elektrostatik"], "Manyetizma ve Elektromanyetik İndüksiyon": ["Manyetizma", "Elektrik Akımı ve Devreler"], "Dalga Mekaniği": ["Dalgalar"] }),
+    "AYT Kimya": f(K, { "Modern Atom Teorisi": ["Atom ve Periyodik Sistem"], "Gazlar": ["Mol Kavramı", "Maddenin Halleri"], "Sıvı Çözeltiler ve Çözünürlük": ["Karışımlar", "Mol Kavramı"], "Kimyasal Tepkimelerde Enerji": ["Mol Kavramı", "Kimyasal Tepkimeler ve Hesaplamalar"], "Kimyasal Tepkimelerde Hız": ["Mol Kavramı", "Kimyasal Tepkimeler ve Hesaplamalar"], "Kimyasal Denge": ["Mol Kavramı", "Kimyasal Tepkimeler ve Hesaplamalar"], "Asit - Baz Dengesi": ["Asitler, Bazlar ve Tuzlar", "Mol Kavramı"], "Çözünürlük Dengesi": ["Mol Kavramı", "Karışımlar"], "Kimya ve Elektrik": ["Mol Kavramı", "Kimyasal Tepkimeler ve Hesaplamalar"], "Karbon Kimyasına Giriş": ["Kimyasal Türler Arası Etkileşimler", "Atom ve Periyodik Sistem"], "Organik Bileşikler": ["Kimyasal Türler Arası Etkileşimler"] }),
+    "AYT Biyoloji": f(B, { "Nükleik Asitler ve Genetik Şifre": ["Canlıların Temel Bileşenleri", "Hücre ve Organeller"], "Protein Sentezi": ["Canlıların Temel Bileşenleri", "Hücre ve Organeller"], "Biyoteknoloji ve Gen Mühendisliği": ["Kalıtım"], "Canlılık ve Enerji (ATP)": ["Canlıların Temel Bileşenleri"], "Fotosentez": ["Hücre ve Organeller"], "Kemosentez": ["Hücre ve Organeller"], "Hücresel Solunum": ["Hücre ve Organeller", "Canlıların Temel Bileşenleri"], "Komünite ve Popülasyon Ekolojisi": ["Ekosistem Ekolojisi"], "Canlılar ve Çevre": ["Ekosistem Ekolojisi"], "Üreme Sistemi ve Embriyonik Gelişim": ["Mayoz ve Eşeyli Üreme"] })
+  };
+})();
+const TYTS = { "AYT Türk Dili ve Edebiyatı": "TYT Türkçe", "AYT Felsefe Grubu": "TYT Felsefe" }, sonT = (den) => den.filter((x) => x.tur === "TYT").sort((a, b) => a.gun < b.gun ? 1 : -1), netOrt = (den) => {
+  const l = sonT(den).filter((x) => Object.keys(x.sonuc).length === Object.keys(SORU.TYT).length).slice(0, 3);
+  return l.length ? l.reduce((a, x) => a + toplamNet(x), 0) / l.length : null;
+};
+const temelVar = (den, d, k) => {
+  var _a, _b, _c;
+  const l = sonT(den), kk = (_a = KOK[d + "|" + k]) != null ? _a : k, sr = KONU0[d] || [], P = ((_b = TEM[d]) == null ? void 0 : _b[kk]) || ((_c = TEM[d]) == null ? void 0 : _c[sr.slice(0, Math.max(0, sr.indexOf(kk))).reverse().find((q) => TEM[d][q])]) || [], ds = [...new Set(P.length ? P.map((p) => p[0]) : [TYTS[d] || d.replace("AYT", "TYT")])], or = (q) => {
+    const x = l.filter((x2) => x2.sonuc[q]).slice(0, 3);
+    return x.length ? x.reduce((a, z) => a + NT(z.sonuc[q]), 0) / x.length / SORU.TYT[q] : 0;
+  };
+  if (ds.some((q) => or(q) < 1 / 3)) return false;
+  if (!P.length) return ds.every((q) => or(q) >= 0.4);
+  return P.every(([q, t]) => {
+    const x = l.filter((x2) => {
+      var _a2;
+      return Object.keys(((_a2 = x2.konular) == null ? void 0 : _a2[q]) || {}).length;
+    }).slice(0, 5);
+    return x.length < 2 ? or(q) >= 0.5 : x.filter((z) => Object.entries(z.konular[q]).some(([a, v]) => {
+      var _a2;
+      return ((_a2 = KOK[q + "|" + a]) != null ? _a2 : a) === t && v.y + v.b > 0;
+    })).length < x.length / 2;
+  });
+};
+const aytPay = ({ hafta, denemeler, elle = null, once = 0 }) => {
+  const a = +hafta.slice(5, 7), net = netOrt(denemeler), b = net == null || net < 40 ? 0 : net < 60 ? 1 : net < 80 ? 2 : 3, hedef = (a > 2 && a < 7 ? [4, 6, 8, 9] : [2, 4, 6, 8])[b];
+  return { net, hedef, elle: elle != null, erken: a > 6 && a < 12, n: elle != null ? elle : Math.min(hedef, Math.max(0, once) + 2) };
+};
+const PAYLAR = (alan, n) => [...alan === "AYT Sayısal" ? [[["TYT Matematik"], 0.5 * (12 - n)], [["TYT Geometri"], 0.2 * (12 - n)], [["TYT Fizik", "TYT Kimya", "TYT Biyoloji"], 0.3 * (12 - n)]] : [[Object.keys(SORU.TYT), 12 - n]], ...n ? [[Object.keys(SORU[alan]), n, true]] : []];
 function programOner(g) {
-  const { etut, mevcut, hafta, bugun, gunEk, tarih, konular, gunluk = [], gunL = () => [] } = g, o0 = oncelik(g), { Z, turler } = o0, her = (d, k) => {
+  const { etut, mevcut, hafta, bugun, gunEk, tarih, konular, gunluk = [], gunL = () => [], alan = null, yakin = [], ayt = { n: 0 } } = g, o0 = oncelik(g), { Z, turler } = o0, her = (d, k) => {
     var _a;
     const q = (_a = KOK[d + "|" + k]) != null ? _a : k;
     return q === "Paragraf" && gunluk.includes("Paragraf") || q === "Problemler" && gunluk.includes("Problem");
   }, L = o0.L.filter((o) => {
     var _a;
-    return ((_a = KONU[o.ders]) == null ? void 0 : _a.includes(o.konu)) && (!her(o.ders, o.konu) || o.l[0].y + o.l[0].b > 4);
+    return ((_a = KONU[o.ders]) == null ? void 0 : _a.includes(o.konu)) && (!alan || ayt.n || o.ders.startsWith("TYT")) && (!her(o.ders, o.konu) || o.l[0].y + o.l[0].b > 4);
   }), kul = {}, ders = {}, cik = [];
   const nk0 = (d, k) => d + "|" + k;
   for (const c of mevcut) kul[nk0(c.ders, c.konu)] = (kul[nk0(c.ders, c.konu)] || 0) + 1;
-  const eksik = new Set(L.map((o) => nk0(o.ders, o.konu))), ay = turler.find((t) => t !== "TYT"), liste = Object.keys({ ...SORU.TYT, ...ay ? SORU[ay] : {} }), kn = (d, k) => konular.find((x) => x.ders === d && x.konu === k);
+  const eksik = new Set(L.map((o) => nk0(o.ders, o.konu))), ay = alan || turler.find((t) => t !== "TYT"), liste = Object.keys({ ...SORU.TYT, ...ay && !alan ? SORU[ay] : {} }), kn = (d, k) => konular.find((x) => x.ders === d && x.konu === k);
   const sirada = (d) => {
     const a = (KONU[d] || []).filter((k) => !kul[nk0(d, k)] && !her(d, k));
     const y = a.find((k) => !kn(d, k) && !eksik.has(nk0(d, k)));
@@ -134,6 +172,55 @@ function programOner(g) {
     return e ? { konu: e, son: kn(d, e).son } : null;
   };
   const sayisal = (d) => /Matematik|Geometri|Fizik|Kimya/.test(d);
+  const pay = alan ? PAYLAR(alan, ayt.n) : [], tem = (d, k) => temelVar(g.denemeler, d, k), var0 = mevcut.reduce((a, c) => (a[c.ders] = (a[c.ders] || 0) + 1, a), {}), bek = [], atla = /* @__PURE__ */ new Set();
+  for (const c of [...yakin, ...mevcut]) {
+    if (!c.konu || her(c.ders, c.konu)) continue;
+    const a = nk0(c.ders, c.konu);
+    if (atla.has(a)) continue;
+    atla.add(a);
+    const l = [...yakin, ...mevcut].filter((q) => nk0(q.ders, q.konu) === a);
+    if (l.every((q) => !q.soru)) bek.push({ ders: c.ders, konu: c.konu, gun: l.reduce((m, q) => q.gun > m ? q.gun : m, "") });
+  }
+  const sec = (dl, bg, gun, uyg = () => true) => {
+    var _a, _b, _c;
+    const say = (d) => (ders[d] || 0) + (var0[d] || 0), nd = (d, k) => {
+      var _a2;
+      return (_a2 = L.find((x) => x.ders === d && x.konu === k)) == null ? void 0 : _a2.neden;
+    }, sn = (d) => sayisal(d) ? 20 : 30;
+    for (const zor of [false, true]) {
+      const uy = (d) => dl.includes(d) && (zor || !bg.has(d)), b = bek.find((x) => uy(x.ders) && x.gun < gun);
+      if (b) {
+        bek.splice(bek.indexOf(b), 1);
+        const n = nd(b.ders, b.konu);
+        return { ders: b.ders, konu: b.konu, soru: sn(b.ders), nott: "Soru çözümü", neden: { ...n, m: [["Konunun ikinci adımı", "Önce konusu, sonra sorusu. Konuyu pekiştirmek için."], ...n ? n.m.filter((x) => x[0] !== "Programda daha önce yapılmadı").slice(0, 3) : []] } };
+      }
+      let en = null;
+      for (const x of L) {
+        if (!uy(x.ders) || !uyg(x.ders, x.konu) || kul[nk0(x.ders, x.konu)] || atla.has(nk0(x.ders, x.konu)) || x.puan < 0.3) continue;
+        const l = KONU[x.ders], s = l.indexOf(x.konu), p = /Geometri/.test(x.ders) ? Math.max(...L.filter((z) => z.ders === x.ders).map((z) => z.puan)) / (1 + say(x.ders)) * (2 - s / l.length) : x.puan / (1 + say(x.ders)) * (kn(x.ders, x.konu) ? 1 : 2 - s / l.length);
+        if (!en || p > en.p) en = { p, x };
+      }
+      if (en) {
+        const x = en.x, y = !kn(x.ders, x.konu);
+        if (y) bek.push({ ders: x.ders, konu: x.konu, gun });
+        return { ders: x.ders, konu: x.konu, soru: y ? null : sn(x.ders), nott: y ? "Konu çalışması" : "Soru çözümü", neden: x.neden };
+      }
+      const u = dl.filter(uy).map((d) => {
+        var _a2;
+        const l = (KONU[d] || []).filter((k2) => uyg(d, k2) && !kul[nk0(d, k2)] && !atla.has(nk0(d, k2)) && !her(d, k2)), k = l.find((k2) => !kn(d, k2)), e = k ? null : l.filter((k2) => kn(d, k2).son <= gunEk(gun, -21)).sort((p, q) => kn(d, p).son < kn(d, q).son ? -1 : 1)[0];
+        return { d, k, e, p: (SORU.TYT[d] || ((_a2 = SORU[ay]) == null ? void 0 : _a2[d]) || 1) / (1 + 2 * say(d) + konular.filter((q) => q.ders === d).length) };
+      }).filter((x) => x.k || x.e).sort((a, b2) => b2.p - a.p)[0];
+      if (u) {
+        const m = !/^AYT/.test(u.d) ? [] : tem(u.d, u.k || u.e) ? [["TYT temeli var", ((_b = TEM[u.d]) == null ? void 0 : _b[(_a = KOK[u.d + "|" + (u.k || u.e)]) != null ? _a : u.k || u.e]) ? "Dayandığı TYT konularında son denemelerde fazla takılmadın: " + TEM[u.d][(_c = KOK[u.d + "|" + (u.k || u.e)]) != null ? _c : u.k || u.e].map((p) => p[1]).join(", ") + "." : "Bu dersin TYT netin AYT’ye başlamaya yeterli."]] : [["AYT artık beklemez", "Aralıktan sonra TYT temeli eksik olsa da AYT başlar. Eksik temel TYT etütlerinde çalışılır."]];
+        if (u.k) {
+          bek.push({ ders: u.d, konu: u.k, gun });
+          m.push(["Sıradaki konu", "Bu konu, buradaki programında daha önce yapılmadı."]);
+        } else m.push(["Tekrar zamanı", "Programında en son yapıldığı gün: " + tarih(kn(u.d, u.e).son) + "."]);
+        return { ders: u.d, konu: u.k || u.e, soru: u.k ? null : sn(u.d), nott: u.k ? "Konu çalışması" : "Tekrar", neden: { m } };
+      }
+    }
+    return null;
+  };
   for (let i = 0; i < 7; i++) {
     const gun = gunEk(hafta, i);
     if (gun < bugun) continue;
@@ -141,6 +228,10 @@ function programOner(g) {
     let bos = etut[i] - sonE(etutler(gunL(gun), var_));
     while (bos-- > 0) {
       let en = null;
+      if (pay.length) for (const p of pay.filter((p2) => p2[1] > 0).map(([dl, w, ay2]) => ({ dl, ay: ay2, k: w / (1 + 2 * dl.reduce((a2, d) => a2 + (ders[d] || 0) + (var0[d] || 0), 0)) })).sort((a2, b) => b.k - a2.k)) {
+        en = p.ay ? sec(p.dl, bg, gun, (d, k) => (ders[d] || 0) + (var0[d] || 0) < Math.max(2, ayt.n / 2) && tem(d, k)) || (ayt.erken && !ayt.elle ? null : sec(p.dl, bg, gun)) : sec(p.dl, bg, gun);
+        if (en) break;
+      }
       const bak = (tekrar) => {
         for (const o of L) {
           const n = kul[nk0(o.ders, o.konu)] || 0;
@@ -160,7 +251,7 @@ function programOner(g) {
           }
         }
       };
-      bak(false);
+      if (!en) bak(false);
       if (!en) {
         const u = liste.filter((d) => !bg.has(d)).map((d) => ({ d, n: ders[d] || 0, s: sirada(d) })).filter((x) => x.s).sort((a2, b) => {
           var _a, _b;
@@ -175,7 +266,7 @@ function programOner(g) {
       ders[en.ders] = (ders[en.ders] || 0) + 1;
       bg.add(en.ders);
       bg.add(a);
-      cik.push({ gun, ders: en.ders, konu: en.konu, dk: ETUT, soru: en.soru, neden: en.neden });
+      cik.push({ gun, ders: en.ders, konu: en.konu, dk: ETUT, soru: en.soru, nott: en.nott || "", neden: en.neden });
     }
   }
   return cik;
@@ -268,7 +359,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       D = await RPC("yr_programim", { p_kod: kod });
       A.koy("son", JSON.stringify(D));
     } else {
-      const b = bugun(), h = st.h || pzt(b), a = [ek(h, -7), pzt(b), ek(b, -1)].sort()[0], s = [ek(h, 13), ek(pzt(b), 13)].sort()[1];
+      const b = bugun(), h = st.h || pzt(b), a = [ek(h, -14), pzt(b), ek(b, -1)].sort()[0], s = [ek(h, 13), ek(pzt(b), 13)].sort()[1];
       D = await RPC("yr_oku", { p_bas: a < ek(s, -62) ? ek(h, -7) : a, p_son: s });
       D.bas = a < ek(s, -62) ? ek(h, -7) : a;
       D.son = s;
@@ -479,7 +570,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     },
     etut() {
       const t = st.e.reduce((a, b) => a + b, 0);
-      return `<div class="ust"><h1>Haftalık etüt düzeni</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, bir etüt ${ETUT} dakika. Yalnız YKS için ayrılan etütleri yazın. Her günkü çalışma da bu etütlerin içindedir.</p>` + GU.map((g, i) => `<div class="kr"><div><b>${g}</b><span>${st.e[i] ? sa(st.e[i] * ETUT) : "Etüt yok"}</span></div><button data-a="es" data-i="${i}" data-n="-1" aria-label="${g} azalt" ${st.e[i] ? "" : "disabled"}>−</button><em>${st.e[i]}</em><button data-a="es" data-i="${i}" data-n="1" aria-label="${g} artır" ${st.e[i] < 8 ? "" : "disabled"}>+</button></div>`).join("") + `<div class="ust"><b>Hafta toplamı</b><b>${t} etüt, ${sa(t * ETUT)}</b></div><div class="alt"><button class="ana" data-a="ekay">Kaydet</button></div>`;
+      return `<div class="ust"><h1>Haftalık etüt düzeni</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, bir etüt ${ETUT} dakika. Yalnız YKS için ayrılan etütleri yazın. Her günkü çalışma da bu etütlerin içindedir.</p>` + GU.map((g, i) => `<div class="kr"><div><b>${g}</b><span>${st.e[i] ? sa(st.e[i] * ETUT) : "Etüt yok"}</span></div><button data-a="es" data-i="${i}" data-n="-1" aria-label="${g} azalt" ${st.e[i] ? "" : "disabled"}>−</button><em>${st.e[i]}</em><button data-a="es" data-i="${i}" data-n="1" aria-label="${g} artır" ${st.e[i] < 8 ? "" : "disabled"}>+</button></div>`).join("") + `<div class="ust"><b>Hafta toplamı</b><b>${t} etüt, ${sa(t * ETUT)}</b></div><label for="al">Alanı</label><select id="al">${[["", "Seçilmedi"], ["AYT Sayısal", "Sayısal"], ["AYT Eşit Ağırlık", "Eşit Ağırlık"], ["AYT Sözel", "Sözel"]].map(([v, a]) => `<option value="${v}" ${v === (st.al || "") ? "selected" : ""}>${a}</option>`).join("")}</select><label for="ap">AYT payı</label><select id="ap">${[["", "Denemelere göre kendisi belirlesin"], ["0", "Kapalı, yalnız TYT"], ["2", "12 etütte 2"], ["4", "12 etütte 4"], ["6", "12 etütte 6"], ["8", "12 etütte 8"]].map(([v, a]) => `<option value="${v}" ${v === (st.ap || "") ? "selected" : ""}>${a}</option>`).join("")}</select><p class="mut">Alan seçilince “Program öner” AYT konularını da katar.</p><div class="alt"><button class="ana" data-a="ekay">Kaydet</button></div>`;
     },
     gun() {
       const o = st.l, g = T().gunluk, tk = o.filter((x) => x.n), td = gdk(tk), w = GO(g, D.gunlukler.filter((x) => x.talebe === st.t), pzt(D.bugun));
@@ -512,9 +603,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     },
     oner() {
       const o = st.o, n = o.filter((x) => x.s).length, g = [...new Set(o.map((x) => x.gun))];
-      return `<div class="ust"><h1>Program önerisi</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, ${ha(st.h)}</p>` + (o.length ? '<p class="mut">İstemediğinizin işaretini kaldırın.</p>' + g.map((d) => {
+      return `<div class="ust"><h1>Program önerisi</h1><button class="duz" data-a="geri">Vazgeç</button></div><p class="mut">${e(T().ad)}, ${ha(st.h)}</p>` + (o.length ? '<p class="mut">İstemediğinizin işaretini kaldırın.</p>' + (st.ayt ? '<p class="mut">' + (st.ayt.elle ? st.ayt.n ? "AYT payı 12 konu etüdünde " + st.ayt.n + ", siz seçtiniz." : "AYT kapalı, siz seçtiniz." : "AYT payı 12 konu etüdünde " + st.ayt.n + ". " + (st.ayt.net == null ? "TYT denemesi girilince netine göre belirlenir." : "Son TYT denemelerinde ortalama " + nk(Math.round(st.ayt.net)) + " net, hedef " + st.ayt.hedef + (st.ayt.n < st.ayt.hedef ? ". Haftada en çok 2 artar." : ".")) + (st.ayt.erken ? " Kasım sonuna kadar yalnız TYT temeli olan konular gelir." : "")) + "</p>" : "") + g.map((d) => {
         const l = o.filter((x) => x.gun === d);
-        return `<h2>${GU[gi(d)]}, ${l.length} etüt</h2>` + l.map((x) => `<button class="kart ok ${x.s ? "" : "so"}" data-a="osec" data-i="${o.indexOf(x)}" aria-pressed="${x.s}"><p>${x.s ? "✓" : ""}</p><div><b>${e(x.ders)}</b><span>${ay(x)}</span><span class="ne">${e(x.neden.y || x.neden.b ? soruAd(x.neden.y, x.neden.b) + ", " + nk(x.neden.net) + " nete kadar" : x.neden.m[0][0])}</span></div></button>`).join("");
+        return `<h2>${GU[gi(d)]}, ${l.length} etüt</h2>` + l.map((x) => `<button class="kart ok ${x.s ? "" : "so"}" data-a="osec" data-i="${o.indexOf(x)}" aria-pressed="${x.s}"><p>${x.s ? "✓" : ""}</p><div><b>${e(x.ders)}</b><span>${ay(x)}</span>${nt(x)}<span class="ne">${e(x.neden.y || x.neden.b ? soruAd(x.neden.y, x.neden.b) + ", " + nk(x.neden.net) + " nete kadar" : x.neden.m[0][0])}</span></div></button>`).join("");
       }).join("") : `<p style="margin-top:16px">${T().etut.some((x) => x) ? "Bu haftanın kalan etütleri dolu, eklenecek yer yok." : "Önce etüt düzenini girin, öneri ona göre dolar."}</p>` + (T().etut.some((x) => x) ? "" : '<button data-a="etut">Etüt düzeni</button>')) + (o.length ? `<div class="alt"><button class="ana" data-a="oek" ${n ? "" : "disabled"}>${n} çalışmayı programa ekle</button></div>` : "");
     },
     kon() {
@@ -909,7 +1000,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       const l = st.l.filter((x) => x.n), i = st.t, dg = st.dg;
       if (l.length > 5) return $("#fh").textContent = "En çok 5 çalışma olabilir.";
       if (l.length && !dg.some((x) => x)) return $("#fh").textContent = "En az bir gün seçin.";
-      const gl = { g: dg, l: l.map((x) => ({ a: x.a, n: x.n, br: x.br, b: x.b || D.bugun })) };
+      const gl = { ...T().gunluk, g: dg, l: l.map((x) => ({ a: x.a, n: x.n, br: x.br, b: x.b || D.bugun })) };
       b.disabled = true;
       if (await is(() => RPC("yr_gunluk_yaz", { p_id: i, p_gunluk: gl }))) await don("Kaydedildi");
       else b.disabled = false;
@@ -934,16 +1025,22 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       git({ v: "tnet", g: st.g });
     },
     etut() {
-      git({ v: "etut", t: st.t, h: st.h, g: st.g, e: T().etut.slice() });
+      var _a;
+      git({ v: "etut", t: st.t, h: st.h, g: st.g, e: T().etut.slice(), al: T().gunluk.alan || "", ap: String((_a = T().gunluk.ayt) != null ? _a : "") });
     },
     es(b) {
+      st.al = $("#al").value;
+      st.ap = $("#ap").value;
       st.e[+b.dataset.i] += +b.dataset.n;
       ciz();
     },
     async ekay(b) {
-      const i = st.t, x = st.e;
+      const i = st.t, x = st.e, a = $("#al").value, p = $("#ap").value, { alan, ayt, ...gl } = T().gunluk;
       b.disabled = true;
-      if (await is(() => RPC("yr_etut_yaz", { p_id: i, p_etut: x }))) await don("Etüt düzeni kaydedildi");
+      if (await is(async () => {
+        await RPC("yr_etut_yaz", { p_id: i, p_etut: x });
+        if (a !== (alan || "") || p !== String(ayt != null ? ayt : "")) await RPC("yr_gunluk_yaz", { p_id: i, p_gunluk: { ...gl, ...a ? { alan: a } : {}, ...p !== "" ? { ayt: +p } : {} } });
+      })) await don("Etüt düzeni kaydedildi");
       else b.disabled = false;
     },
     den() {
@@ -1002,8 +1099,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       else b.disabled = false;
     },
     oner() {
-      const t = T();
-      git({ v: "oner", t: st.t, h: st.h, g: st.g, o: programOner({ etut: t.etut, mevcut: isl(t.id, (c) => c.gun >= st.h && c.gun <= ek(st.h, 6)), hafta: st.h, bugun: D.bugun, gunEk: ek, tarih: tr, denemeler: DL(), konular: KL(), gunluk: t.gunluk.l.map((x) => x.a), gunL: (d) => gunL(t.gunluk, d) }).map((x) => ({ ...x, id: U(), s: true })) });
+      var _a;
+      const t = T(), al = t.gunluk.alan, top = t.etut.reduce((a, n, i) => a + Math.max(0, n - gunE({ id: "", gunluk: t.gunluk }, ek(st.h, i)).n), 0), on = isl(t.id, (c) => c.gun >= ek(st.h, -7) && c.gun < st.h && /^AYT/.test(c.ders)).length, ap = al ? aytPay({ hafta: st.h, denemeler: DL(), elle: (_a = t.gunluk.ayt) != null ? _a : null, once: top ? Math.round(on * 12 / top) : 0 }) : null;
+      git({ v: "oner", ayt: ap, t: st.t, h: st.h, g: st.g, o: programOner({ etut: t.etut, mevcut: isl(t.id, (c) => c.gun >= st.h && c.gun <= ek(st.h, 6)), hafta: st.h, bugun: D.bugun, gunEk: ek, tarih: tr, denemeler: DL(), konular: KL(), gunluk: t.gunluk.l.map((x) => x.a), gunL: (d) => gunL(t.gunluk, d), alan: al || null, ayt: ap || void 0, yakin: D.calismalar.filter((c) => c.talebe === t.id && c.gun >= ek(st.h, -14) && c.gun < st.h && (c.yapildi || !c.disi && c.gun >= D.bugun)) }).map((x) => ({ ...x, id: U(), s: true })) });
     },
     osec(b) {
       const y = scrollY, x = st.o[+b.dataset.i];
